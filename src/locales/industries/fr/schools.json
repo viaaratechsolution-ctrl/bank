@@ -1,0 +1,173 @@
+{
+  "name": "Écoles & Centres de Formation",
+  "shortDesc": "Admissions, présences, suivi parents, examens et maintenance.",
+  "seo": {
+    "title": "Viaara Tech — Démo Gestion Écoles & Centres de Formation",
+    "description": "Coordonnez inscriptions, alertes d'assiduité, échanges avec les parents, préparation d'examens et maintenance du campus."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Reliez vie scolaire, équipes pédagogiques et intendance",
+    "highlight": "dans un seul espace unifié.",
+    "description": "Testez la gestion d'écoles internationales et centres de formation à Tagamoa, Sheikh Zayed et Maadi : entretiens d'admission, relances parents, préparation des salles d'examen et maintenance informatique."
+  },
+  "trySteps": [
+    "Ouvrir un dossier admission ou examen",
+    "Valider les étapes de préparation",
+    "Consulter les KPI par campus"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "Vue d'ensemble des entretiens d'admission, absences du jour et demandes techniques."
+    },
+    "tasks": {
+      "title": "Liste des tâches et sites",
+      "description": "Filtrez les tâches par campus (Tagamoa, Zayed, Maadi) ou par département."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Suivez dossiers d'élèves ou salles d'examen avec responsables et justificatifs."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Ajoutez un entretien d'admission, un appel parent ou une réparation TNI en classe."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution terrain",
+      "description": "Liste d'exécution rapide pour coordinateurs et responsables d'intendance."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Canal unifié reliant secrétariat scolaire, enseignants et services techniques."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Mesurez le délai de réponse aux parents, la préparation des salles et le taux d'achèvement."
+    }
+  },
+  "workspace": {
+    "name": "Écoles Internationales Future",
+    "subtitle": "Admissions & Opérations Campus",
+    "aiInsight": "92 % des dossiers d'admission de Tagamoa sont vérifiés ; terminez le laboratoire informatique de Zayed.",
+    "quickActionTemplates": [
+      "Entretien d'admission élève",
+      "Appel parent sur absence",
+      "Réparation audiovisuelle classe"
+    ]
+  },
+  "groups": {
+    "all": "Tous",
+    "tagamoa": "Tagamoa",
+    "zayed": "Zayed",
+    "maadi": "Maadi"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "admissions": "Admissions",
+    "attendance": "Assiduité",
+    "parents": "Parents",
+    "exams": "Examens",
+    "maintenance": "Maintenance"
+  },
+  "team": {
+    "sc-1": { "name": "Hatem El-Sawy", "role": "Directeur opérations campus" },
+    "sc-2": { "name": "Lamiaa Rashwan", "role": "Responsable admissions" },
+    "sc-3": { "name": "Tamer Abdelghany", "role": "Coordinateur examens" },
+    "sc-4": { "name": "Ing. Ehab Mohsen", "role": "IT & Bâtiments campus" }
+  },
+  "tasks": {
+    "sc-t1": {
+      "title": "Préparation salles d'examen semestriel — Tagamoa",
+      "description": "Afficher les numéros de place, vérifier climatisation et éclairage dans 12 salles et sceller les sujets.",
+      "entityLabel": "Collège & Lycée",
+      "locationLabel": "Campus 5e District",
+      "steps": {
+        "ex1": "Afficher les étiquettes de place et affecter les surveillants",
+        "ex2": "Tester la sonorisation et les chronomètres",
+        "ex3": "Sceller et remettre les plis d'épreuves",
+        "ex4": "Signer la fiche de conformité des salles"
+      }
+    },
+    "sc-t2": {
+      "title": "Évaluations d'admission KG2 — Zayed",
+      "description": "Mener les entretiens de préparation pour 10 candidats en KG2 et vérifier actes de naissance et vaccins.",
+      "entityLabel": "10 familles candidates",
+      "locationLabel": "Campus Sheikh Zayed",
+      "steps": {
+        "ad1": "Confirmer les créneaux d'arrivée aux parents",
+        "ad2": "Collecter les originaux des dossiers élèves",
+        "ad3": "Saisir les résultats d'évaluation"
+      }
+    },
+    "sc-t3": {
+      "title": "Suivi parents pour absences répétées — Maadi",
+      "description": "Vérifier l'appel du matin et contacter les parents d'élèves absents 2 jours consécutifs ou plus.",
+      "entityLabel": "6 suivis d'absence",
+      "locationLabel": "Campus Maadi",
+      "steps": {
+        "pr1": "Exporter le rapport d'absences du système",
+        "pr2": "Consigner le motif et la date de retour prévue"
+      }
+    },
+    "sc-t4": {
+      "title": "En retard : Dépannage réseau labo info — Zayed",
+      "description": "Réparer le commutateur réseau alimentant 24 postes avant les séances de code et évaluations en ligne.",
+      "entityLabel": "Laboratoire IT principal",
+      "locationLabel": "Sheikh Zayed",
+      "steps": {
+        "mn1": "Tester le switch PoE et les câbles de brassage",
+        "mn2": "Vérifier la connectivité sur les 24 postes"
+      }
+    },
+    "sc-t5": {
+      "title": "Circuits des bus scolaires validés — Tagamoa",
+      "description": "Mise à jour de 14 itinéraires de bus, affectation des accompagnatrices et notification aux familles.",
+      "entityLabel": "Bureau des transports",
+      "locationLabel": "5e District",
+      "steps": {
+        "bs1": "Vérifier points de ramassage et horaires"
+      }
+    },
+    "sc-t6": {
+      "title": "Préparation rencontres parents-professeurs — Maadi",
+      "description": "Organiser des créneaux individuels de 15 minutes entre familles et enseignants en salle polyvalente.",
+      "entityLabel": "Parents & Enseignants",
+      "locationLabel": "Maadi",
+      "steps": {
+        "ptc1": "Envoyer le lien de prise de rendez-vous aux familles"
+      }
+    }
+  },
+  "chat": {
+    "sc-m1": {
+      "text": "Bonjour — finalisons aujourd'hui les salles d'examen de Tagamoa et les entretiens KG2 à Zayed.",
+      "time": "08:15"
+    },
+    "sc-m2": {
+      "text": "Numéros de place posés dans les 12 salles ; test des chronomètres en cours.",
+      "time": "08:20"
+    },
+    "sc-m3": {
+      "time": "08:22"
+    }
+  },
+  "scriptedReplies": [
+    "Remplacement du switch IT à Zayed en cours ; les 24 postes seront en ligne d'ici 1 heure.",
+    "7 familles candidates sur 10 ont passé l'évaluation sans encombre."
+  ],
+  "kpis": {
+    "k1": { "label": "Dossiers d'admission", "trend": "+7 % sur 1 an" },
+    "k2": { "label": "Salles d'examen prêtes", "trend": "12 salles actives" },
+    "k3": { "label": "Délai suivi parents", "trend": "Réponse le jour même" }
+  },
+  "notifications": {
+    "sc-n1": { "title": "En retard : réparation réseau labo info à Zayed", "time": "Il y a 25 min" },
+    "sc-n2": { "title": "12 salles d'examen à Tagamoa prévues aujourd'hui", "time": "Il y a 1 h" }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "name": "Facility Management & Maintenance",
+  "shortDesc": "Ordres de travail, visites terrain, pièces détachées et SLA.",
+  "seo": {
+    "title": "Viaara Tech — Démo Facility Management & Maintenance SLA",
+    "description": "Répartissez les bons d'intervention, suivez les visites terrain, gérez les pièces et garantissez le respect des SLA."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Clôturez chaque bon d'intervention avant rupture de SLA",
+    "highlight": "avec une traçabilité terrain totale.",
+    "description": "Testez les opérations de maintenance à Smart Village, Nouvelle Capitale et Tagamoa : ordres de travail CVC, sorties de pièces détachées et validations photo sur site."
+  },
+  "trySteps": [
+    "Ouvrir un bon d'intervention urgent",
+    "Valider réparation et pièces",
+    "Suivre le score SLA en direct"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "Bons ouverts, délai de réactivité terrain et alertes SLA prioritaires."
+    },
+    "tasks": {
+      "title": "Liste des tâches et sites",
+      "description": "Filtrez les interventions par site (Smart Village, Nouvelle Capitale, Tagamoa)."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Identifiant d'équipement, technicien assigné, pièces sorties et signature client."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Ouvrez un nouveau bon d'intervention, fixez la priorité SLA et dépêchez une équipe."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution terrain",
+      "description": "Application technicien pour saisir relevés, pièces consommées et clôturer l'intervention."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Salle d'opérations reliant techniciens terrain, magasin pièces détachées et managers."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Taux de respect SLA par site et productivité des ingénieurs et techniciens."
+    }
+  },
+  "workspace": {
+    "name": "Raya Facility & Ingénierie",
+    "subtitle": "Ordres de Travail & SLA",
+    "aiInsight": "Le SLA de Smart Village atteint 97 % ; validez l'envoi de pièces pour le groupe froid Capitale.",
+    "quickActionTemplates": [
+      "Réparation groupe froid CVC",
+      "Sortie pièces électriques",
+      "Visite préventive mensuelle"
+    ]
+  },
+  "groups": {
+    "all": "Tous",
+    "smart-village": "Smart Village",
+    "capital": "Nouvelle Capitale",
+    "tagamoa": "Tagamoa"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "workorder": "Bon de travail",
+    "visit": "Visite terrain",
+    "parts": "Pièces",
+    "sla": "Alerte SLA",
+    "pm": "Préventif"
+  },
+  "team": {
+    "fm-1": { "name": "Ing. Ashraf Shoukry", "role": "Resp. opérations terrain" },
+    "fm-2": { "name": "Ing. Islam Zaki", "role": "Ingénieur CVC senior" },
+    "fm-3": { "name": "Mahmoud Farid", "role": "Resp. magasin pièces" },
+    "fm-4": { "name": "Ing. Mohamed Adel", "role": "Électricité & Groupes" }
+  },
+  "tasks": {
+    "fm-t1": {
+      "title": "Bon P1 : Réparation groupe froid #4 — Smart Village",
+      "description": "Baisse de pression réfrigérant bâtiment B12 ; contrôler, remplacer le détendeur et relancer sous SLA 4 h.",
+      "entityLabel": "Tour Télécom B12",
+      "locationLabel": "Smart Village · 6 Octobre",
+      "steps": {
+        "wo1": "Détection fuite et test manomètre",
+        "wo2": "Installer le nouveau détendeur thermostatique",
+        "wo3": "Recharger en réfrigérant et tester en charge",
+        "wo4": "Obtenir la signature du gestionnaire d'immeuble"
+      },
+      "attachments": {
+        "fma1": "Rapport_Inspection_Chiller_B12.pdf"
+      }
+    },
+    "fm-t2": {
+      "title": "Envoi pièces tableau ATS — Nouvelle Capitale",
+      "description": "Préparer et sortir relais de protection et disjoncteurs pour le véhicule d'intervention du Quartier Financier.",
+      "entityLabel": "Tour Quartier Financier",
+      "locationLabel": "Quartier Financier · N. Capitale",
+      "steps": {
+        "pt1": "Vérifier les références SKU face au bon",
+        "pt2": "Enregistrer la sortie magasin au technicien"
+      }
+    },
+    "fm-t3": {
+      "title": "Visite préventive groupe électrogène — Tagamoa",
+      "description": "Remplacer filtres huile/carburant, vérifier batteries de démarrage et tester en charge le groupe 500 kVA.",
+      "entityLabel": "Cairo Business Park",
+      "locationLabel": "5e District",
+      "steps": {
+        "gn1": "Contrôler niveaux d'huile et liquide de refroidissement",
+        "gn2": "Essai de basculement automatique pendant 20 min"
+      }
+    },
+    "fm-t4": {
+      "title": "En retard : Dépassement SLA Ascenseur #2",
+      "description": "Finaliser le calibrage du capteur de porte et l'essai de sécurité après réception de la pièce.",
+      "entityLabel": "Bâtiment Admin C4",
+      "locationLabel": "Nouvelle Capitale",
+      "steps": {
+        "el1": "Installer le capteur optique de porte",
+        "el2": "Effectuer l'essai de sécurité et clôturer le ticket"
+      }
+    },
+    "fm-t5": {
+      "title": "Contrôle tableaux éclairage extérieur — Smart Village",
+      "description": "Horloges astronomiques réglées et 6 projecteurs LED remplacés.",
+      "entityLabel": "Esplanade principale",
+      "locationLabel": "Smart Village",
+      "steps": {
+        "lg1": "Tester les luminaires et l'horloge"
+      }
+    },
+    "fm-t6": {
+      "title": "Inspection mensuelle pompes incendie — Tagamoa",
+      "description": "Tester pompes diesel/électriques et pression collecteur selon les normes de protection civile.",
+      "entityLabel": "Équipe HSE",
+      "locationLabel": "5e District",
+      "steps": {
+        "fp1": "Relever les pressions de refoulement"
+      }
+    }
+  },
+  "chat": {
+    "fm-m1": {
+      "text": "Ingénieurs, ticket P1 groupe froid à Smart Village B12 — à clôturer sous 2 heures.",
+      "time": "09:30"
+    },
+    "fm-m2": {
+      "text": "Sur place — fuite isolée au détendeur, pose du remplacement en cours.",
+      "time": "09:36"
+    },
+    "fm-m3": {
+      "time": "09:38"
+    }
+  },
+  "scriptedReplies": [
+    "Pièces ATS sorties du magasin et en route vers la Nouvelle Capitale.",
+    "Charge réfrigérant effectuée, pression stable ; signature client en cours."
+  ],
+  "kpis": {
+    "k1": { "label": "Respect des SLA", "trend": "Réponse moy. 35 min" },
+    "k2": { "label": "Résolution 1re visite", "trend": "+6 % ce mois-ci" },
+    "k3": { "label": "Disponibilité pièces", "trend": "Couverture totale" }
+  },
+  "notifications": {
+    "fm-n1": { "title": "SLA en retard : Ascenseur #2 Admin Capitale", "time": "Il y a 16 min" },
+    "fm-n2": { "title": "Bon de travail P1 actif à Smart Village B12", "time": "Il y a 40 min" }
+  }
+}

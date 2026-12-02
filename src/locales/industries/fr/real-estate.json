@@ -1,0 +1,196 @@
+{
+  "name": "Immobilier",
+  "shortDesc": "Ventes de lots, livraisons, inspections de chantier et relation client.",
+  "seo": {
+    "title": "Viaara Tech — Démo Gestion des Ventes & Livraisons Immobilières",
+    "description": "Espace de travail interactif pour les ventes immobilières, livraisons de villas, inspections de chantier et suivi client."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Pilotez chaque réservation, visite et remise des clés",
+    "highlight": "en synchronisation temps réel.",
+    "description": "Explorez un espace en direct conçu pour les promoteurs immobiliers : suivez la livraison d'une villa à Villette, validez les étapes de remise, créez une tâche terrain et observez le Team IQ se mettre à jour."
+  },
+  "trySteps": [
+    "Ouvrir une tâche à Villette",
+    "Cocher les étapes de livraison",
+    "Voir les KPI se mettre à jour"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "Suivez les remises de clés, visites de site et taux d'avancement quotidiens par résidence."
+    },
+    "tasks": {
+      "title": "Liste des tâches et sites",
+      "description": "Filtrez les tâches par résidence (East Town, Villette, West Park), statut ou date."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Suivez chaque lot avec jalons d'avancement, responsables, pièces jointes et commentaires."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Assignez une réservation, visite technique ou livraison à vos ingénieurs et juristes."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution terrain",
+      "description": "Vue d'exécution rapide pour ingénieurs de site et conseillers commerciaux."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Canal unifié intégrant fiches de lots et création rapide de tâches depuis le chat."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Suivez le score Team IQ, les livraisons à l'heure et les relances en retard en direct."
+    }
+  },
+  "workspace": {
+    "name": "Afaq Immobilier",
+    "subtitle": "Ventes & Livraisons",
+    "aiInsight": "Les livraisons à Villette avancent avec 18 % d'avance ; traitez le contrat d'East Town aujourd'hui.",
+    "quickActionTemplates": [
+      "Nouvelle réservation de lot",
+      "Planifier une visite de site",
+      "Remise des clés d'une villa"
+    ]
+  },
+  "groups": {
+    "all": "Tous",
+    "east-town": "East Town",
+    "villette": "Villette",
+    "west-park": "West Park"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "handover": "Livraison",
+    "contracts": "Contrats",
+    "inspection": "Inspection",
+    "reservation": "Réservation",
+    "customer-care": "Relation client"
+  },
+  "team": {
+    "re-1": { "name": "Ahmed Hassan", "role": "Directeur des ventes" },
+    "re-2": { "name": "Nour Ahmed", "role": "Contrats & Livraisons" },
+    "re-3": { "name": "Omar Khaled", "role": "Ingénieur de site" },
+    "re-4": { "name": "Sara Mohamed", "role": "Service client" }
+  },
+  "tasks": {
+    "re-t1": {
+      "title": "Livraison Villa V28 — Villette",
+      "description": "Finaliser la remise au Nouveau Caire : contrôle des raccordements, signature du PV de réception et remise des clés.",
+      "entityLabel": "Mme Mona Adel",
+      "locationLabel": "Villette · 5e District",
+      "steps": {
+        "re-s1": "Vérifier dossier et pièce d'identité du client",
+        "re-s2": "Confirmer le règlement du solde de livraison",
+        "re-s3": "Visite des finitions avec le client",
+        "re-s4": "Signer le PV et remettre les clés"
+      },
+      "attachments": {
+        "a1": "PV_Reception_V28.pdf",
+        "a2": "Quitus_Financier.pdf"
+      },
+      "comments": {
+        "c1": {
+          "author": "Omar Khaled",
+          "text": "Toutes les réserves plomberie et peinture de la villa sont levées.",
+          "time": "Il y a 1 h"
+        }
+      }
+    },
+    "re-t2": {
+      "title": "Revue contrat Appt B14 — East Town",
+      "description": "Vérifier les clauses du contrat de réservation et l'échéancier trimestriel avant signature au Nouveau Caire.",
+      "entityLabel": "M. Karim Mansour",
+      "locationLabel": "East Town · Nouveau Caire",
+      "steps": {
+        "et-s1": "Valider fiche de réservation et acompte 10 %",
+        "et-s2": "Contrôler l'annexe financière et les chèques",
+        "et-s3": "Approuver la version finale et archiver"
+      },
+      "attachments": {
+        "a3": "Contrat_Reservation_ET302.pdf"
+      }
+    },
+    "re-t3": {
+      "title": "Inspection Phase 4 — West Park",
+      "description": "Contrôler façades, réseaux MEP et aménagements extérieurs des maisons de ville avant convocation des clients.",
+      "entityLabel": "Ing. Tarek El-Shenawy",
+      "locationLabel": "West Park · Sheikh Zayed",
+      "steps": {
+        "wp-s1": "Contrôler l'électricité et la pression d'eau",
+        "wp-s2": "Consigner les réserves avec photos",
+        "wp-s3": "Signer le rapport technique de disponibilité"
+      }
+    },
+    "re-t4": {
+      "title": "En retard : Signature avenant propriété",
+      "description": "Finaliser la signature de l'avenant et collecter les chèques postdatés pour le Duplex Jardin A09.",
+      "entityLabel": "M. Sherif El-Desouky",
+      "locationLabel": "East Town · 5e District",
+      "steps": {
+        "oc-s1": "Appeler le client pour confirmer sa venue",
+        "oc-s2": "Faire signer l'avenant et encaisser les chèques",
+        "oc-s3": "Mettre à jour la fiche relation client"
+      }
+    },
+    "re-t5": {
+      "title": "Réservation lot S12 finalisée — Villette",
+      "description": "Dépôt de réservation encaissé, attribution confirmée et reçu envoyé au client.",
+      "entityLabel": "Dr Haitham Fouad",
+      "locationLabel": "Villette · Nouveau Caire",
+      "steps": {
+        "v1": "Bloquer la disponibilité du lot",
+        "v2": "Encaisser l'acompte et émettre le reçu"
+      }
+    },
+    "re-t6": {
+      "title": "Transfert compteur électrique — West Park",
+      "description": "Récupérer la procuration client et déposer le dossier de transfert de compteur après livraison.",
+      "entityLabel": "Mme Dalia Mohsen",
+      "locationLabel": "West Park · Sheikh Zayed",
+      "steps": {
+        "w1": "Collecter procuration et PV de remise",
+        "w2": "Déposer le dossier auprès de la régie"
+      }
+    }
+  },
+  "chat": {
+    "re-m1": {
+      "text": "Bonjour l'équipe — priorité aujourd'hui sur la livraison Villette V28 et le contrat East Town.",
+      "time": "09:15"
+    },
+    "re-m2": {
+      "text": "Le PV de réception et le quitus financier sont prêts pour Mme Mona Adel.",
+      "time": "09:18"
+    },
+    "re-m3": {
+      "time": "09:20"
+    },
+    "re-m4": {
+      "text": "Inspection West Park conforme — il ne manque plus que la validation finale.",
+      "time": "09:25"
+    }
+  },
+  "scriptedReplies": [
+    "Rendez-vous confirmé avec le client aujourd'hui à 14:00.",
+    "La version actualisée du contrat a été ajoutée aux pièces jointes."
+  ],
+  "kpis": {
+    "k1": { "label": "Livraisons à l'heure", "trend": "+6 % ce mois-ci" },
+    "k2": { "label": "Levée des réserves", "trend": "Villette & West Park" },
+    "k3": { "label": "Encaissements contrats", "trend": "Stable" }
+  },
+  "notifications": {
+    "re-n1": { "title": "En retard : avenant propriété East Town A09", "time": "Il y a 15 min" },
+    "re-n2": { "title": "Remise de la Villa V28 à Villette prévue aujourd'hui", "time": "Il y a 1 h" },
+    "re-n3": { "title": "Omar a importé les photos d'inspection West Park", "time": "Il y a 3 h" }
+  }
+}

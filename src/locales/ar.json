@@ -1,0 +1,442 @@
+{
+  "seo": {
+    "homeTitle": "Viaara Tech — منصة إدارة فرق العمل والعمليات الميدانية لجميع القطاعات",
+    "homeDescription": "جرّب منصة فيارا تك تفاعلياً عبر 10 قطاعات أعمال في مصر: العقارات، الكافيهات، العيادات، الصالونات، المطاعم، المدارس، الفنادق، الصيانة، شركات التأمين، والبنوك."
+  },
+  "nav": {
+    "homeAria": "فيارا تك — الرئيسية",
+    "mainNavAria": "التنقل الرئيسي",
+    "mobileNavAria": "قائمة الجوال",
+    "overview": "الرئيسية",
+    "about": "عن فيارا تك",
+    "howItWorks": "كيف يعمل",
+    "download": "حمّل التطبيق",
+    "team": "فريق العمل",
+    "liveDemo": "التجربة الحية",
+    "industries": "القطاعات",
+    "allIndustries": "جميع القطاعات",
+    "allTenIndustries": "جميع القطاعات الـ 10",
+    "industriesMenuAria": "قائمة القطاعات",
+    "switchIndustry": "اختر القطاع",
+    "bookDemo": "احجز عرضاً",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "lightMode": "الوضع الفاتح",
+    "darkMode": "الوضع الداكن",
+    "switchToLight": "التبديل إلى الوضع الفاتح",
+    "switchToDark": "التبديل إلى الوضع الداكن"
+  },
+  "langSwitcher": {
+    "ariaLabel": "تغيير اللغة",
+    "menuAriaLabel": "اختر اللغة"
+  },
+  "home": {
+    "heroBadge": "منصة واحدة تتكيّف مع تشغيل 10 قطاعات أعمال في مصر",
+    "heroTitlePrefix": "نظام تشغيل ومهام موحّد",
+    "heroTitleHighlight": "يتشكّل حسب طبيعة عملك.",
+    "heroSubtitle": "اختر قطاعك من البطاقات أدناه لتجربة نموذج تفاعلي حي يعرض المهام الميدانية، الموافقات، محادثة الفريق، ومؤشرات الأداء اللحظية بلغة قطاعك.",
+    "exploreCta": "استكشف القطاعات الـ 10",
+    "bookCta": "تواصل مع فريق المبيعات",
+    "marqueeAria": "شريط القطاعات المدعومة",
+    "gridKicker": "اختر قطاعك للتجربة الحية",
+    "gridTitlePrefix": "نفس القوة التشغيلية،",
+    "gridTitleHighlight": "مصممة لتفاصيل 10 قطاعات.",
+    "gridSubtitle": "كل بطاقة تفتح تجربة هاتف تفاعلية كاملة بمسميات وسير عمل ومؤشرات حقيقية لقطاعك.",
+    "launchDemo": "تجربة حية",
+    "readyWorkflows": "مهام جاهزة"
+  },
+  "about": {
+    "kicker": "عن فيارا تك",
+    "titlePrefix": "هندسة برمجية تصنع",
+    "titleHighlight": "تميّزًا رقميًا حقيقيًا.",
+    "p1Bold": "فيارا تك (VIAARA TECH)",
+    "p1Rest": " شركة متخصصة في تطوير الحلول البرمجية المؤسسية، نحول تحديات التشغيل المعقدة إلى منتجات رقمية سلسة وآمنة وقابلة للتوسع.",
+    "p2": "نعمل منذ عام 2021 على بناء أنظمة تشغيل وتطبيقات مخصصة لكبرى الشركات والمطورين العقاريين، ونجمع بين الخبرة الهندسية العميقة وفهم تفاصيل العمل الميداني — من مرحلة التحليل والتصميم وحتى التشغيل والدعم المستمر.",
+    "services": [
+      {
+        "title": "برمجيات مخصصة للمشروعات",
+        "desc": "أنظمة مرنة مصممة خصيصًا لتتوافق مع دورة العمل الفعلية داخل إدارات المبيعات والتسليم.",
+        "icon": "code"
+      },
+      {
+        "title": "تطبيقات الويب والموبايل",
+        "desc": "تطبيقات سريعة تعمل بسلاسة على iOS وAndroid والويب لمتابعة الفرق الميدانية والمكتبية.",
+        "icon": "smartphone"
+      },
+      {
+        "title": "تصميم تجربة وواجهة المستخدم",
+        "desc": "واجهات متعددة اللغات واضحة ومريحة للعين ترفع سرعة الإنجاز وتقلل أخطاء الإدخال اليومية.",
+        "icon": "palette"
+      },
+      {
+        "title": "البنية السحابية والتكامل",
+        "desc": "ربط آمن ومستقر مع أنظمة ERP وCRM وإدارة علاقات العملاء وقواعد البيانات الحالية.",
+        "icon": "cloud"
+      },
+      {
+        "title": "الأتمتة واستمرارية التشغيل",
+        "desc": "بيئات نشر مؤتمتة وإدارة تشغيلية تضمن استقرار المنصة أثناء ذروة الإطلاقات العقارية.",
+        "icon": "workflow"
+      },
+      {
+        "title": "الذكاء الاصطناعي وتحليل البيانات",
+        "desc": "تنبيهات استباقية ومؤشرات أداء ذكية تساعد الإدارة على رصد الاختناقات قبل حدوثها.",
+        "icon": "brain"
+      }
+    ]
+  },
+  "howItWorks": {
+    "kicker": "كيف يعمل التطبيق",
+    "titlePrefix": "من التكليف حتى اعتماد الأداء في",
+    "titleHighlight": "ثلاث خطوات واضحة.",
+    "subtitle": "سير عمل موحد يربط المكتب الرئيسي بالفرق الميدانية دون تعقيد أو تطبيقات متفرقة.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "أنشئ المهمة وعيّن المسؤول",
+        "desc": "حدد الفرع أو المشروع، أضف خطوات التحقق والمرفقات، ووجّه المهمة لعضو الفريق المختص في ثوانٍ."
+      },
+      {
+        "num": "02",
+        "title": "نفّذ وتابع من الميدان",
+        "desc": "يُنفّذ الفريق الخطوات من الجوال ويرفع الصور والملاحظات مع تزامن فوري داخل قناة المحادثة."
+      },
+      {
+        "num": "03",
+        "title": "راقب الأداء ومؤشر الفريق",
+        "desc": "تتحدث نسب الإنجاز ومؤشر كفاءة الفريق وتقارير الفروع لحظياً لاكتشاف أي تأخير قبل تفاقمه."
+      }
+    ]
+  },
+  "getApp": {
+    "label": "حمّل التطبيق",
+    "headingPrefix": "حمّل",
+    "headingSuffix": "على جهازك",
+    "subtitleBeforeIos": "تطبيق واحد لمهامك وفريقك وأدائك. متاح على أندرويد و",
+    "subtitleIos": "iOS",
+    "subtitleAfterIos": " والويب.",
+    "androidEyebrow": "احصل عليه من",
+    "androidLabel": "Google Play",
+    "androidFooter": "Google Play",
+    "iosEyebrow": "حمّله من",
+    "iosLabel": "App Store",
+    "iosFooter": "App Store",
+    "webEyebrow": "افتحه على",
+    "webLabel": "المتصفح",
+    "webFooter": "افتح على الويب",
+    "chips": {
+      "tasks": "المهام وقوائم المراجعة",
+      "chat": "محادثة الفريق",
+      "voice": "التسجيل الصوتي",
+      "performance": "متابعة الأداء"
+    },
+    "qr": {
+      "androidAria": "رمز QR لتطبيق Zeky على Google Play",
+      "androidCaption": "أندرويد",
+      "iosAria": "رمز QR لتطبيق Zeky على App Store",
+      "iosCaption": "iOS",
+      "heading": "امسح الرمز للتحميل",
+      "desc": "وجّه كاميرا هاتفك لفتح Google Play أو App Store."
+    }
+  },
+  "teamSection": {
+    "kicker": "فريق الهندسة والتصميم",
+    "titlePrefix": "شغف بالتنفيذ الدقيق،",
+    "titleHighlight": "وتصميم يخدم الأعمال.",
+    "subtitle": "مهندسو برمجيات ومصممو تجربة مستخدم يعملون معًا لبناء منصات تشغيل موثوقة وسريعة الاستجابة لكبرى شركات التطوير العقاري.",
+    "photoAltPrefix": "صورة",
+    "compactTitle": "فريق الهندسة والتصميم في فيارا تك",
+    "sectionAria": "فريق فيارا تك",
+    "prevAria": "الأعضاء السابقون",
+    "nextAria": "الأعضاء التالون",
+    "members": {
+      "yasser-elfassi": {
+        "name": "ياسر الفاسي",
+        "role": "الرئيس التنفيذي والمؤسس",
+        "description": "مستثمر عقاري ذو خبرة ومؤسس صاحب رؤية، يقود رؤية الشركة ونموها."
+      },
+      "amr-hossam": {
+        "name": "عمرو حسام",
+        "role": "مهندس تطبيقات الموبايل",
+        "description": "مهندس موبايل محترف، متميز في تطوير تطبيقات موبايل عالية الجودة."
+      },
+      "abdelrahman-tarek": {
+        "name": "عبدالرحمن طارق",
+        "role": "مصمم UI/UX",
+        "description": "مصمم UI/UX وجرافيك متفانٍ، يصنع واجهات وتصاميم واضحة وسهلة الاستخدام."
+      },
+      "ahmed-ali": {
+        "name": "أحمد علي",
+        "role": "مهندس Backend",
+        "description": "مهندس Backend ماهر، يركز على بناء معمارية قوية وخدمات موثوقة تدعم منتجاتنا."
+      },
+      "abdaulluh-essam": {
+        "name": "عبدالله عصام",
+        "role": "المدير التقني والمؤسس",
+        "description": "مؤسس والمدير التقني، يقود الرؤية التقنية والهندسة وراء منتجاتنا."
+      },
+      "mohamed-reda": {
+        "name": "محمد رضا",
+        "role": "مطور Frontend",
+        "description": "مطور Frontend خبير، مكرّس لبناء واجهات سريعة ومصقولة."
+      }
+    }
+  },
+  "cta": {
+    "kicker": "ابدأ الآن",
+    "titlePrefix": "جاهز لتوحيد تشغيل فرقك",
+    "titleWithIndustryTemplate": "في قطاع {industry}؟",
+    "titleAllBranches": "عبر جميع فروعك؟",
+    "subtitle": "نجهز لك مساحة عمل مخصصة بمسميات فروعك وفرقك ومؤشرات الأداء الخاصة بنشاطك مع تدريب كامل للفريق خلال أيام.",
+    "whatsappBtn": "تواصل عبر واتساب",
+    "whatsappDefaultMsg": "مرحباً فيارا تك، أرغب في حجز عرض تجريبي لتطبيق إدارة فرق العمل",
+    "whatsappIndustryMsgTemplate": "مرحباً فيارا تك، أرغب في حجز عرض تجريبي لقطاع: {industry}",
+    "bookBtn": "احجز عرضاً مخصصاً"
+  },
+  "footer": {
+    "homeAria": "فيارا تك — الرئيسية",
+    "tagline": "منصة موحدة لإدارة فرق العمل، المهام الميدانية، ومؤشرات الأداء عبر مختلف قطاعات الأعمال.",
+    "industriesHeading": "القطاعات المتاحة",
+    "contactHeading": "تواصل مباشر",
+    "appHeadingPrefix": "تطبيق ",
+    "appHeadingSuffix": "",
+    "copyright": "© 2026 فيارا تك (VIAARA TECH). جميع الحقوق محفوظة.",
+    "requestDemo": "احجز عرضاً مخصصاً"
+  },
+  "industryPage": {
+    "allBtn": "الكل",
+    "allAria": "الرئيسية",
+    "tryItYourself": "جرّب بنفسك الآن",
+    "prevScreenAria": "الشاشة السابقة",
+    "nextScreenAria": "الشاشة التالية",
+    "resetDemo": "إعادة ضبط البيانات",
+    "compactPhone": "حجم قياسي",
+    "expandPhone": "تكبير الهاتف",
+    "sevenScreensAria": "شاشات التطبيق السبع"
+  },
+  "demo": {
+    "screens": {
+      "homeTitle": "الرئيسية",
+      "tasksTitle": "المهام اليومية",
+      "taskDetailsTitle": "تفاصيل المهمة",
+      "createTaskTitle": "مهمة جديدة",
+      "myTaskTitle": "مهامي",
+      "teamChatTitle": "محادثة الفريق",
+      "performanceTitle": "تقارير الأداء"
+    },
+    "bottomNav": {
+      "aria": "شريط التنقل السفلي للتطبيق",
+      "home": "الرئيسية",
+      "tasks": "المهام",
+      "chat": "المحادثة",
+      "performance": "الأداء"
+    },
+    "header": {
+      "backAria": "رجوع",
+      "taskBadge": "مهمة",
+      "execute": "تنفيذ",
+      "notificationsAria": "الإشعارات",
+      "notificationsTitle": "التنبيهات",
+      "markRead": "تحديد كمقروء",
+      "syncAria": "تحديث"
+    },
+    "periods": {
+      "all": "الكل",
+      "today": "اليوم",
+      "week": "هذا الأسبوع",
+      "month": "هذا الشهر"
+    },
+    "statusFilters": {
+      "all": "الكل",
+      "active": "جاري التنفيذ",
+      "pending": "معلق",
+      "done": "مكتمل"
+    },
+    "priority": {
+      "low": "عادي",
+      "medium": "متوسط",
+      "high": "عاجل"
+    },
+    "home": {
+      "workspaceDetailsAria": "تفاصيل مساحة العمل",
+      "workspaceMembersTemplate": "{workspace} · {count} أعضاء نشطين",
+      "done": "الإنجاز",
+      "open": "مفتوحة",
+      "overdue": "متأخرة",
+      "members": "الأعضاء",
+      "teamSnapshot": "ملخص الفريق",
+      "memberOpenSuffix": "مفتوحة",
+      "viewReports": "عرض التقارير",
+      "invite": "دعوة عضو",
+      "priorityTasks": "المهام ذات الأولوية",
+      "allTasks": "كل المهام",
+      "newTaskAria": "مهمة جديدة",
+      "inviteTitle": "دعوة أعضاء الفريق",
+      "inviteSubtitle": "تعاون مع فريقك داخل مساحة العمل",
+      "closeAria": "إغلاق",
+      "emailLabel": "البريد الإلكتروني للعضو",
+      "emailPlaceholder": "أدخل البريد الإلكتروني...",
+      "permissionLabel": "مستوى الصلاحية",
+      "roles": {
+        "viewer": { "label": "مشاهد", "sub": "قراءة فقط دون تعديل" },
+        "member": { "label": "عضو", "sub": "تنفيذ المهام والتعاون" },
+        "manager": { "label": "مشرف", "sub": "إدارة المهام والتقارير" },
+        "admin": { "label": "مدير", "sub": "إدارة الأعضاء والإعدادات" }
+      },
+      "copyCode": "نسخ الكود",
+      "codeCopiedToast": "تم نسخ كود الدعوة بنجاح",
+      "sendInvite": "إرسال الدعوة",
+      "inviteSentToast": "تم إرسال الدعوة لفريق العمل"
+    },
+    "tasks": {
+      "list": "قائمة",
+      "calendar": "تقويم",
+      "pending": "معلق",
+      "active": "نشط",
+      "done": "مكتمل",
+      "today": "اليوم",
+      "noMatchingTasks": "لا توجد مهام مطابقة",
+      "showAllTasks": "عرض كل المهام",
+      "newTaskAria": "مهمة جديدة"
+    },
+    "taskDetails": {
+      "workspaceLabel": "مساحة العمل",
+      "assignment": "التكليف",
+      "assignedBy": "مُسنَدة من",
+      "assignedTo": "مُسنَدة إلى",
+      "stageTodo": "للتنفيذ",
+      "stageInProgress": "جاري التنفيذ",
+      "stageDone": "مكتمل",
+      "progress": "التقدم",
+      "milestoneStart": "البداية",
+      "milestoneDone": "مكتمل",
+      "created": "تاريخ الإنشاء",
+      "checklistSteps": "خطوات التنفيذ",
+      "attachments": "المرفقات",
+      "upload": "رفع",
+      "noAttachments": "لا توجد مرفقات حتى الآن",
+      "comments": "التعليقات",
+      "noComments": "لا توجد تعليقات حتى الآن",
+      "addCommentPlaceholder": "أضف تعليقاً...",
+      "sendCommentAria": "إرسال التعليق",
+      "reminderSchedule": "جدولة التذكير",
+      "oneReminder": "1 تذكير",
+      "oneAlarm": "1 تنبيه",
+      "deleteTaskAria": "حذف المهمة",
+      "start": "ابدأ",
+      "completedCheck": "✓ مكتملة",
+      "completeTask": "إتمام المهمة"
+    },
+    "createTask": {
+      "typeTask": "مهمة",
+      "typeTaskSub": "عمل للتنفيذ",
+      "typeAppointment": "موعد",
+      "typeAppointmentSub": "موقع أو لقاء",
+      "typeTodo": "قائمة",
+      "typeTodoSub": "بند تحقق",
+      "titleLabel": "العنوان",
+      "titleRequiredError": "يرجى كتابة عنوان المهمة",
+      "titlePlaceholder": "مثال: اجتماع متابعة الفريق",
+      "whereLabel": "المكان والمسؤول",
+      "branchAria": "الفرع أو القسم",
+      "workspaceTask": "مهمة مساحة العمل",
+      "assigneeAria": "المسؤول عن المهمة",
+      "assignedTo": "مُسندة إلى",
+      "dateTimeLabel": "التاريخ والوقت",
+      "pickDayAria": "اختر اليوم",
+      "pickTimeAria": "اختر الوقت",
+      "categoryLabel": "التصنيف",
+      "priorityLabel": "الأولوية",
+      "detailsLabel": "التفاصيل",
+      "detailsPlaceholder": "أي تفاصيل مفيدة (اختياري)",
+      "addTask": "إضافة المهمة",
+      "voiceToast": "الإدخال الصوتي متاح في تطبيق الجوال",
+      "voiceAria": "إملاء صوتي",
+      "defaultDescTemplate": "مهمة في {branch}",
+      "defaultStep1": "مراجعة المتطلبات والبيانات",
+      "defaultStep2": "التنفيذ وإرفاق التأكيد",
+      "timeSlots": ["09:30 ص", "11:00 ص", "02:00 م", "05:00 م"]
+    },
+    "myTask": {
+      "assignedExecution": "تنفيذ المهمة المسندة",
+      "stepsDoneTemplate": "تم إنجاز {done} من {total} خطوات",
+      "checklistSteps": "خطوات قائمة المراجعة",
+      "executionNote": "ملاحظة ميدانية",
+      "addNotePlaceholder": "أضف ملاحظة التنفيذ...",
+      "saveNoteAria": "حفظ الملاحظة",
+      "completedCheck": "✓ مكتملة",
+      "completeTask": "إتمام المهمة",
+      "reports": "التقارير"
+    },
+    "teamChat": {
+      "info": "المعلومات",
+      "channelSuffix": "القناة",
+      "membersCountSuffix": "أعضاء",
+      "groupBadge": "مجموعة",
+      "tasks": "المهام",
+      "members": "الأعضاء",
+      "groupMembers": "أعضاء المجموعة",
+      "you": "أنت",
+      "backAria": "رجوع",
+      "channelInfoAria": "معلومات القناة",
+      "secureChatTitle": "محادثة آمنة",
+      "secureChatDesc": "محمية أثناء النقل والتخزين.",
+      "hideAria": "إخفاء",
+      "teamTaskAdded": "تمت إضافة مهمة للفريق",
+      "view": "عرض",
+      "typingAria": "جاري الكتابة",
+      "emojiAria": "إيموجي",
+      "recordingTemplate": "جاري التسجيل... 0:{seconds}",
+      "voiceNoteTemplate": "🎤 رسالة صوتية ({duration})",
+      "typeMessagePlaceholder": "اكتب رسالة...",
+      "attachAria": "كاميرا أو مرفق",
+      "stopRecordAria": "إيقاف وإرسال التسجيل الصوتي",
+      "recordAria": "تسجيل رسالة صوتية",
+      "sendAria": "إرسال",
+      "sendOrCreate": "إرسال أو إنشاء",
+      "sendOrCreateSub": "وسائط ومهام سريعة من نفس الشاشة",
+      "close": "إغلاق",
+      "gallery": "معرض",
+      "camera": "كاميرا",
+      "video": "فيديو",
+      "file": "ملف",
+      "openedMediaTemplate": "تم فتح: {label}",
+      "quickActions": "إجراءات سريعة",
+      "addTask": "إضافة مهمة",
+      "addAppointment": "إضافة موعد",
+      "quickReminder": "تذكير سريع",
+      "quickReminderToast": "تم ضبط تذكير سريع للقناة"
+    },
+    "performance": {
+      "teamIqTitle": "مؤشر كفاءة الفريق",
+      "teamIqDesc": "مقياس مركب من نسبة الإنجاز وتوازن المهام وتقليل التأخيرات.",
+      "metricsTitle": "مقاييس الأداء",
+      "completion": "الإنجاز",
+      "done": "مكتمل",
+      "open": "مفتوح",
+      "overdue": "متأخر",
+      "memberPerformanceTitle": "أداء الأعضاء",
+      "memberOpenSuffix": "مفتوحة",
+      "exportTitle": "تصدير التقرير",
+      "exportDesc": "يتضمن التصدير الفترة المحددة أعلاه مع رصد التأخيرات وملخصات الأداء.",
+      "exportButton": "تصدير التقرير",
+      "exportToastTemplate": "تم تصدير تقرير {industry} ({pct}%)"
+    },
+    "toasts": {
+      "demoReset": "تمت إعادة ضبط التجربة بنجاح",
+      "taskCompletedKpis": "تم إتمام المهمة وتحديث مؤشرات الأداء!",
+      "reportsAction": "الأداء",
+      "progressUpdated": "تم تحديث نسبة الإنجاز ومؤشر الأداء",
+      "commentAdded": "تمت إضافة الملاحظة",
+      "documentAttached": "تم إرفاق المستند بنجاح",
+      "reminderUpdated": "تم تحديث إعدادات التذكير",
+      "taskApproved": "تم اعتماد المهمة وإغلاقها بنجاح",
+      "cannotDeleteLast": "لا يمكن حذف آخر مهمة في العرض",
+      "taskDeleted": "تم حذف المهمة",
+      "taskCreatedChat": "تم إنشاء المهمة وإرسالها للقناة",
+      "workspaceSynced": "تم تحديث البيانات لحظياً",
+      "allMarkedRead": "تم تحديد كل الإشعارات كمقروءة",
+      "newTaskChatTemplate": "تمت إضافة مهمة جديدة: {title}"
+    }
+  }
+}

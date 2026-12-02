@@ -1,0 +1,177 @@
+{
+  "name": "Hospitales y Clínicas",
+  "shortDesc": "Esterilización, seguimiento a pacientes, laboratorio y control sanitario.",
+  "seo": {
+    "title": "Viaara Tech — Demo de Operaciones para Hospitales y Clínicas",
+    "description": "Operación clínica diaria para esterilización, control de infecciones, tiempos de laboratorio y seguimiento por sucursal."
+  },
+  "hero": {
+    "label": "Experiencia interactiva en vivo",
+    "title": "Eleva la seguridad clínica y la atención médica",
+    "highlight": "en cada clínica y departamento.",
+    "description": "Descubre cómo redes de clínicas en Mohandessin, Heliopolis y Tagamoa gestionan ciclos de autoclave, entrega de resultados de laboratorio y seguimiento posoperatorio."
+  },
+  "trySteps": [
+    "Abre la tarea de esterilización",
+    "Verifica pasos de bioseguridad",
+    "Monitorea la disponibilidad clínica"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Resumen y panel general",
+      "description": "Monitorea preparación de consultorios, estado de esterilización y análisis urgentes."
+    },
+    "tasks": {
+      "title": "Lista de tareas y sucursales",
+      "description": "Filtra flujos de enfermería y laboratorio por sede (Mohandessin, Heliopolis, Tagamoa)."
+    },
+    "task-details": {
+      "title": "Detalle y pasos de la tarea",
+      "description": "Revisa bitácoras de esterilización, enfermería asignada y registros sanitarios firmados."
+    },
+    "create-task": {
+      "title": "Crear y asignar tarea",
+      "description": "Asigna seguimiento a paciente, toma de muestra o auditoría de control de infecciones."
+    },
+    "my-task": {
+      "title": "Mis tareas y ejecución",
+      "description": "Checklist ágil para personal de enfermería y calidad para firmar protocolos."
+    },
+    "team-chat": {
+      "title": "Canal de chat de equipo",
+      "description": "Coordinación directa entre recepción, enfermería y laboratorio con tarjetas clínicas."
+    },
+    "performance": {
+      "title": "Desempeño y Team IQ",
+      "description": "Cumplimiento de bioseguridad y tiempos de entrega de estudios en tiempo real."
+    }
+  },
+  "workspace": {
+    "name": "Clínicas Especializadas del Nilo",
+    "subtitle": "Operación y Bioseguridad",
+    "aiInsight": "La esterilización dental en Mohandessin está al 100 %; revisa los análisis de Heliopolis.",
+    "quickActionTemplates": [
+      "Ciclo de esterilización autoclave",
+      "Validación de resultados lab.",
+      "Seguimiento posoperatorio"
+    ]
+  },
+  "groups": {
+    "all": "Todas",
+    "mohandessin": "Mohandessin",
+    "heliopolis": "Heliopolis",
+    "tagamoa": "Tagamoa"
+  },
+  "statuses": {
+    "all": "Todas",
+    "in-progress": "Activas",
+    "completed": "Hechas",
+    "pending": "Pendientes"
+  },
+  "categories": {
+    "sterilization": "Esterilización",
+    "followup": "Pacientes",
+    "labs": "Laboratorio",
+    "infection": "Bioseguridad",
+    "inventory": "Insumos"
+  },
+  "team": {
+    "cl-1": { "name": "Dr. Tarek Ezzat", "role": "Director médico" },
+    "cl-2": { "name": "Nesma Ibrahim", "role": "Líder control sanitario" },
+    "cl-3": { "name": "Dr. Sherif Gamal", "role": "Supervisor de laboratorio" },
+    "cl-4": { "name": "Heba Salah", "role": "Coord. atención pacientes" }
+  },
+  "tasks": {
+    "cl-t1": {
+      "title": "Esterilización instrumental dental — Mohandessin",
+      "description": "Ejecutar prueba biológica de esporas del autoclave y registrar el sellado estéril antes del turno vespertino.",
+      "entityLabel": "Consultorios dentales 1 y 2",
+      "locationLabel": "Gamaet El-Dewal · Mohandessin",
+      "steps": {
+        "cs1": "Ciclo de prelimpieza ultrasónica",
+        "cs2": "Sellado en bolsa con indicador químico",
+        "cs3": "Ciclo de autoclave 134 °C (18 min)",
+        "cs4": "Firmar bitácora diaria de bioseguridad"
+      },
+      "attachments": {
+        "cla1": "Bitacora_Diaria_Autoclave.pdf"
+      }
+    },
+    "cl-t2": {
+      "title": "Emisión urgente de resultados lab. — Heliopolis",
+      "description": "Revisar perfiles preoperatorios de 8 pacientes y enviar reportes firmados a los médicos tratantes.",
+      "entityLabel": "Unidad de cirugía ambulatoria",
+      "locationLabel": "Korba · Heliopolis",
+      "steps": {
+        "lb1": "Verificar códigos de barras de muestras",
+        "lb2": "Firma médica de paneles clínicos",
+        "lb3": "Subir reportes al portal del paciente"
+      }
+    },
+    "cl-t3": {
+      "title": "Seguimiento posoperatorio 24 h — Tagamoa",
+      "description": "Llamada de control a las 24 horas para tamizaje de síntomas y confirmación de cita de curación.",
+      "entityLabel": "14 pacientes · Ortopedia",
+      "locationLabel": "Medical Park · Tagamoa",
+      "steps": {
+        "pt1": "Obtener lista de altas de ayer",
+        "pt2": "Completar llamadas y registrar síntomas"
+      }
+    },
+    "cl-t4": {
+      "title": "Atrasada: Auditoría residuos RPBI — Heliopolis",
+      "description": "Entregar contenedores sellados de residuos biológicos al proveedor autorizado y firmar manifiesto.",
+      "entityLabel": "Cuarto de residuos seguros",
+      "locationLabel": "Heliopolis",
+      "steps": {
+        "bf1": "Pesar y sellar contenedores rojos RPBI",
+        "bf2": "Firmar manifiesto de recolección externa"
+      }
+    },
+    "cl-t5": {
+      "title": "Revisión carro de paro e insumos de urgencias",
+      "description": "Verificar caducidad de medicamentos de emergencia y carga del desfibrilador en Tagamoa.",
+      "entityLabel": "Área de urgencias",
+      "locationLabel": "5.º Distrito",
+      "steps": {
+        "cr1": "Probar carga del desfibrilador",
+        "cr2": "Colocar sello numerado de seguridad"
+      }
+    },
+    "cl-t6": {
+      "title": "Calibración de ecógrafo — Mohandessin",
+      "description": "Calibración preventiva programada para precisión de transductores de imagen.",
+      "entityLabel": "Imagen diagnóstica",
+      "locationLabel": "Mohandessin",
+      "steps": {
+        "us1": "Revisión por ingeniero biomédico"
+      }
+    }
+  },
+  "chat": {
+    "cl-m1": {
+      "text": "Buenos días — hoy prioricen esterilización en Mohandessin y análisis preoperatorios de Heliopolis.",
+      "time": "09:00"
+    },
+    "cl-m2": {
+      "text": "Limpieza ultrasónica finalizada; el ciclo de autoclave está en marcha ahora.",
+      "time": "09:06"
+    },
+    "cl-m3": {
+      "time": "09:08"
+    }
+  },
+  "scriptedReplies": [
+    "6 de 8 paneles de laboratorio aprobados; los últimos 2 en revisión final.",
+    "Contactamos a 10 pacientes — todos estables y sin complicaciones."
+  ],
+  "kpis": {
+    "k1": { "label": "Control de infecciones", "trend": "Cumple GAHAR" },
+    "k2": { "label": "SLA de laboratorio", "trend": "Prom. 45 min" },
+    "k3": { "label": "Seguimiento 24 h", "trend": "+8 % satisfacción" }
+  },
+  "notifications": {
+    "cl-n1": { "title": "Atrasada: manifiesto RPBI de Heliopolis", "time": "Hace 18 min" },
+    "cl-n2": { "title": "Resultados de cirugía ambulatoria listos para firma", "time": "Hace 45 min" }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "name": "Cafeterías y Cadenas de Café",
+  "shortDesc": "Calibración espresso, higiene HACCP, inventario FIFO y pedidos B2B.",
+  "seo": {
+    "title": "Viaara Tech — Demo de Operaciones para Cafeterías y Cadenas",
+    "description": "Operación diaria para cadenas de café: auditorías HACCP y FIFO, calibración de espresso, tienda en línea y pedidos B2B."
+  },
+  "hero": {
+    "label": "Experiencia interactiva en vivo",
+    "title": "Estandariza cada taza y cada sucursal",
+    "highlight": "de la calibración al envío.",
+    "description": "Opera una cadena multisucursal en Zamalek, Maadi y Tagamoa: valida la calibración matutina de espresso, ejecuta controles HACCP/FIFO y sigue pedidos B2B en tiempo real."
+  },
+  "trySteps": [
+    "Abre la calibración de sucursal",
+    "Marca pasos HACCP y FIFO",
+    "Sigue el cumplimiento por sede"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Resumen y panel general",
+      "description": "Vista al instante de aperturas, controles de extracción y pedidos online y B2B."
+    },
+    "tasks": {
+      "title": "Lista de tareas y sucursales",
+      "description": "Alterna entre Zamalek, Maadi y Tagamoa para tareas de inventario e higiene."
+    },
+    "task-details": {
+      "title": "Detalle y pasos de la tarea",
+      "description": "Revisa ajustes de espresso, fechas de vencimiento FIFO y notas de calidad."
+    },
+    "create-task": {
+      "title": "Crear y asignar tarea",
+      "description": "Asigna mantenimiento urgente de molino, cajas corporativas de café o conteo de grano."
+    },
+    "my-task": {
+      "title": "Mis tareas y ejecución",
+      "description": "Checklist práctico para baristas y jefes de turno en apertura y cierre."
+    },
+    "team-chat": {
+      "title": "Canal de chat de equipo",
+      "description": "Coordinación instantánea entre barras y tostaduría con tarjetas de pedido integradas."
+    },
+    "performance": {
+      "title": "Desempeño y Team IQ",
+      "description": "Puntaje de cumplimiento HACCP por sucursal y SLA de envíos en línea."
+    }
+  },
+  "workspace": {
+    "name": "Centago Café · Egipto",
+    "subtitle": "Operación y Calidad",
+    "aiInsight": "La calibración en Zamalek alcanzó 98 %; revisa hoy la reposición de leche de almendras en Maadi.",
+    "quickActionTemplates": [
+      "Calibración de espresso",
+      "Auditoría FIFO e inventario",
+      "Pedido corporativo de café"
+    ]
+  },
+  "groups": {
+    "all": "Todas",
+    "zamalek": "Zamalek",
+    "maadi": "Maadi",
+    "tagamoa": "Tagamoa"
+  },
+  "statuses": {
+    "all": "Todas",
+    "in-progress": "Activas",
+    "completed": "Hechas",
+    "pending": "Pendientes"
+  },
+  "categories": {
+    "calibration": "Calibración",
+    "haccp": "HACCP",
+    "fifo": "Stock FIFO",
+    "estore": "Tienda online",
+    "corporate": "Corporativo"
+  },
+  "team": {
+    "cf-1": { "name": "Karim El-Shazly", "role": "Líder de operaciones" },
+    "cf-2": { "name": "Yara Nabil", "role": "Líder calidad HACCP" },
+    "cf-3": { "name": "Hossam Atef", "role": "Barista principal" },
+    "cf-4": { "name": "Mariam Tarek", "role": "Coordinadora B2B" }
+  },
+  "tasks": {
+    "cf-t1": {
+      "title": "Calibración matutina de espresso — Zamalek",
+      "description": "Ajustar molienda, dosis/extracción (18 g / 36 g en 28 s) y temperatura de caldera antes de abrir.",
+      "entityLabel": "Lote tostaduría · Etiopía",
+      "locationLabel": "Calle Brazil · Zamalek",
+      "steps": {
+        "c1": "Medir TDS del agua filtrada (90 ppm)",
+        "c2": "Ajustar molino Mahlkönig en 2,4",
+        "c3": "Catar y aprobar espresso doble",
+        "c4": "Registrar temperatura de caldera (93 °C)"
+      },
+      "attachments": {
+        "ca1": "Guia_Calibracion_Mezcla_Firma.pdf"
+      }
+    },
+    "cf-t2": {
+      "title": "Auditoría FIFO neveras lácteas — Maadi",
+      "description": "Revisar fechas de caducidad, rotar lácteos y bebidas vegetales según FIFO y registrar temperatura.",
+      "entityLabel": "Almacén sucursal Degla",
+      "locationLabel": "Calle 9 · Maadi",
+      "steps": {
+        "f1": "Registrar temperatura de neveras (< 4 °C)",
+        "f2": "Pasar al frente envases próximos a vencer",
+        "f3": "Actualizar etiquetas de fecha de apertura"
+      }
+    },
+    "cf-t3": {
+      "title": "Pedido B2B: 60 cajas de café — Tagamoa",
+      "description": "Preparar y empacar 60 termos de café caliente y bollería para cumbre tecnológica a las 09:00.",
+      "entityLabel": "Nile Digital Solutions",
+      "locationLabel": "North 90th St · Tagamoa",
+      "steps": {
+        "b1": "Confirmar cantidades y hora de entrega",
+        "b2": "Preparar dispensadores térmicos y vasos",
+        "b3": "Entregar pedido y recabar firma de recibido"
+      }
+    },
+    "cf-t4": {
+      "title": "Atrasada: 25 envíos café molido tienda online",
+      "description": "Moler, sellar y entregar los 25 pedidos de tienda en línea al mensajero antes del cierre.",
+      "entityLabel": "Clientes tienda online",
+      "locationLabel": "Zamalek · Centro de empaque",
+      "steps": {
+        "e1": "Imprimir las 25 guías de envío",
+        "e2": "Sellar bolsas y estampar fecha de tueste",
+        "e3": "Entregar lote al repartidor de mensajería"
+      }
+    },
+    "cf-t5": {
+      "title": "Auditoría semanal HACCP barra y máquina de hielo",
+      "description": "Desinfectar máquina de hielo, revisar filtros de agua y enviar hoja semanal HACCP.",
+      "entityLabel": "Equipo interno de calidad",
+      "locationLabel": "Maadi · Degla",
+      "steps": {
+        "h1": "Desinfectar depósito y pala de hielo",
+        "h2": "Probar sanitizante y superficies"
+      }
+    },
+    "cf-t6": {
+      "title": "Limpieza backflush grupos espresso — Tagamoa",
+      "description": "Ejecutar ciclo químico de limpieza Cafiza en los 3 grupos de espresso en Tagamoa.",
+      "entityLabel": "Turno vespertino · Tagamoa",
+      "locationLabel": "Point 90 · Tagamoa",
+      "steps": {
+        "bck1": "Ejecutar ciclo de retrolavado Cafiza",
+        "bck2": "Enjuagar portafiltros y revisar empaques"
+      }
+    }
+  },
+  "chat": {
+    "cf-m1": {
+      "text": "Buenos días — empecemos con la calibración en Zamalek y los controles FIFO en Maadi.",
+      "time": "08:30"
+    },
+    "cf-m2": {
+      "text": "TDS de agua aprobado en Zamalek; calibrando ahora el nuevo lote de Etiopía.",
+      "time": "08:35"
+    },
+    "cf-m3": {
+      "time": "08:37"
+    },
+    "cf-m4": {
+      "text": "Pedido de Nile Digital confirmado por 60 cajas de café para mañana a las 09:00.",
+      "time": "08:42"
+    }
+  },
+  "scriptedReplies": [
+    "Registros de frío de Maadi verificados — todas las unidades por debajo de 4 °C.",
+    "Extracción de espresso estabilizada en 28 segundos, sabor limpio."
+  ],
+  "kpis": {
+    "k1": { "label": "Cumplimiento HACCP", "trend": "+4 % esta semana" },
+    "k2": { "label": "Precisión FIFO", "trend": "15 % menos merma" },
+    "k3": { "label": "SLA Web y B2B", "trend": "Despacho a tiempo" }
+  },
+  "notifications": {
+    "cf-n1": { "title": "Atrasada: 25 pedidos online pendientes de envío", "time": "Hace 10 min" },
+    "cf-n2": { "title": "Calibración matutina activa en Zamalek", "time": "Hace 40 min" },
+    "cf-n3": { "title": "Auditoría HACCP de Maadi completada", "time": "Hace 2 h" }
+  }
+}

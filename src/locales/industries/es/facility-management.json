@@ -1,0 +1,175 @@
+{
+  "name": "Gestión de Instalaciones y Mantenimiento",
+  "shortDesc": "Órdenes de trabajo, visitas técnicas, repuestos y cumplimiento SLA.",
+  "seo": {
+    "title": "Viaara Tech — Demo de Mantenimiento y Gestión de Instalaciones SLA",
+    "description": "Asigna órdenes de trabajo, sigue visitas en campo, gestiona repuestos y asegura el cumplimiento de contratos SLA."
+  },
+  "hero": {
+    "label": "Experiencia interactiva en vivo",
+    "title": "Cierra cada orden de trabajo antes de vencer el SLA",
+    "highlight": "con visibilidad total en campo.",
+    "description": "Prueba la operación de mantenimiento en Smart Village, Nueva Capital y Tagamoa: órdenes HVAC, salida de refacciones y cierres verificados con fotografía."
+  },
+  "trySteps": [
+    "Abre una orden urgente",
+    "Completa reparación y repuestos",
+    "Sigue el puntaje SLA en vivo"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Resumen y panel general",
+      "description": "Órdenes abiertas, velocidad de respuesta técnica y temporizadores SLA críticos."
+    },
+    "tasks": {
+      "title": "Lista de tareas y sucursales",
+      "description": "Filtra órdenes de trabajo por sitio (Smart Village, Nueva Capital, Tagamoa)."
+    },
+    "task-details": {
+      "title": "Detalle y pasos de la tarea",
+      "description": "ID del activo, técnico asignado, repuestos entregados y firma del cliente."
+    },
+    "create-task": {
+      "title": "Crear y asignar tarea",
+      "description": "Registra una nueva orden, fija prioridad SLA y despacha cuadrilla técnica."
+    },
+    "my-task": {
+      "title": "Mis tareas y ejecución",
+      "description": "App del técnico para registrar lecturas, piezas usadas y completar la reparación."
+    },
+    "team-chat": {
+      "title": "Canal de chat de equipo",
+      "description": "Canal operativo que une técnicos de campo, almacén de refacciones y gerencia."
+    },
+    "performance": {
+      "title": "Desempeño y Team IQ",
+      "description": "Cumplimiento SLA por complejo y productividad de ingenieros en campo."
+    }
+  },
+  "workspace": {
+    "name": "Raya Instalaciones e Ingeniería",
+    "subtitle": "Órdenes de Trabajo y SLA",
+    "aiInsight": "El SLA en Smart Village está en 97 %; aprueba hoy el envío de repuestos para la Nueva Capital.",
+    "quickActionTemplates": [
+      "Reparación chiller HVAC",
+      "Repuestos eléctricos",
+      "Visita preventiva mensual"
+    ]
+  },
+  "groups": {
+    "all": "Todos",
+    "smart-village": "Smart Village",
+    "capital": "Nueva Capital",
+    "tagamoa": "Tagamoa"
+  },
+  "statuses": {
+    "all": "Todas",
+    "in-progress": "Activas",
+    "completed": "Hechas",
+    "pending": "Pendientes"
+  },
+  "categories": {
+    "workorder": "Orden trabajo",
+    "visit": "Visita campo",
+    "parts": "Repuestos",
+    "sla": "Alerta SLA",
+    "pm": "Preventivo"
+  },
+  "team": {
+    "fm-1": { "name": "Ing. Ashraf Shoukry", "role": "Gerente de campo" },
+    "fm-2": { "name": "Ing. Islam Zaki", "role": "Ingeniero HVAC senior" },
+    "fm-3": { "name": "Mahmoud Farid", "role": "Líder de repuestos" },
+    "fm-4": { "name": "Ing. Mohamed Adel", "role": "Eléctrica y plantas" }
+  },
+  "tasks": {
+    "fm-t1": {
+      "title": "Orden P1: Reparación Chiller #4 — Smart Village",
+      "description": "Baja presión de refrigerante en edificio B12; inspeccionar, cambiar válvula de expansión y restablecer en SLA 4 h.",
+      "entityLabel": "Torre Telecom B12",
+      "locationLabel": "Smart Village · 6 de Octubre",
+      "steps": {
+        "wo1": "Prueba de fuga y manómetro de presión",
+        "wo2": "Instalar nueva válvula de expansión",
+        "wo3": "Recargar refrigerante y probar con carga",
+        "wo4": "Obtener firma de cierre del administrador"
+      },
+      "attachments": {
+        "fma1": "Reporte_Inspeccion_Chiller_B12.pdf"
+      }
+    },
+    "fm-t2": {
+      "title": "Envío repuestos tablero ATS — Nueva Capital",
+      "description": "Surtir relevadores de protección e interruptores termomagnéticos para cuadrilla del Distrito Financiero.",
+      "entityLabel": "Torre Distrito Financiero",
+      "locationLabel": "Distrito Financiero · N. Capital",
+      "steps": {
+        "pt1": "Validar códigos SKU con orden de trabajo",
+        "pt2": "Registrar salida de almacén al técnico"
+      }
+    },
+    "fm-t3": {
+      "title": "Visita preventiva generador de respaldo — Tagamoa",
+      "description": "Cambiar filtros de aceite y diésel, revisar baterías de arranque y probar bajo carga el equipo de 500 kVA.",
+      "entityLabel": "Cairo Business Park",
+      "locationLabel": "5.º Distrito",
+      "steps": {
+        "gn1": "Revisar niveles de aceite y refrigerante",
+        "gn2": "Prueba de transferencia automática por 20 min"
+      }
+    },
+    "fm-t4": {
+      "title": "Atrasada: Revisión incumplimiento SLA Elevador #2",
+      "description": "Completar calibración del sensor óptico de puertas y prueba de seguridad tras recibir la pieza.",
+      "entityLabel": "Edificio Admin C4",
+      "locationLabel": "Nueva Capital",
+      "steps": {
+        "el1": "Instalar sensor óptico de puerta",
+        "el2": "Ejecutar prueba de seguridad y cerrar ticket"
+      }
+    },
+    "fm-t5": {
+      "title": "Tableros de iluminación exterior revisados — Smart Village",
+      "description": "Se ajustaron temporizadores astronómicos y se reemplazaron 6 reflectores LED.",
+      "entityLabel": "Plaza principal",
+      "locationLabel": "Smart Village",
+      "steps": {
+        "lg1": "Probar luminarias y temporizador"
+      }
+    },
+    "fm-t6": {
+      "title": "Inspección mensual bombas contra incendio — Tagamoa",
+      "description": "Probar bombas diésel/eléctricas y presión de cabezal según normativa de protección civil.",
+      "entityLabel": "Equipo HSE",
+      "locationLabel": "5.º Distrito",
+      "steps": {
+        "fp1": "Registrar lecturas de presión de bombas"
+      }
+    }
+  },
+  "chat": {
+    "fm-m1": {
+      "text": "Ingenieros, ticket P1 de chiller en Smart Village B12 — cerrémoslo en menos de 2 horas.",
+      "time": "09:30"
+    },
+    "fm-m2": {
+      "text": "En sitio — fuga aislada en la válvula de expansión, instalando repuesto ahora.",
+      "time": "09:36"
+    },
+    "fm-m3": {
+      "time": "09:38"
+    }
+  },
+  "scriptedReplies": [
+    "Refacciones ATS liberadas de almacén y en camino a la Nueva Capital.",
+    "Refrigerante cargado y presión estable; recabando firma de conformidad."
+  ],
+  "kpis": {
+    "k1": { "label": "Cumplimiento SLA", "trend": "Prom. 35 min resp." },
+    "k2": { "label": "Arreglo 1.ª visita", "trend": "+6 % este mes" },
+    "k3": { "label": "Stock de repuestos", "trend": "Cobertura total" }
+  },
+  "notifications": {
+    "fm-n1": { "title": "SLA vencido: Elevador #2 Admin Nueva Capital", "time": "Hace 16 min" },
+    "fm-n2": { "title": "Orden P1 activa en Smart Village B12", "time": "Hace 40 min" }
+  }
+}

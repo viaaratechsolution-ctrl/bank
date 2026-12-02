@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "real-estate",
+    "name": "Bienes Raíces",
+    "shortDesc": "Venta de unidades, entregas, inspecciones de obra y atención al cliente.",
+    "icon": "building2",
+    "seo": {
+      "title": "Viaara Tech — Demo de Ventas Inmobiliarias y Entregas",
+      "description": "Espacio operativo interactivo para ventas inmobiliarias, entrega de villas, inspecciones de obra y seguimiento a clientes.",
+      "ogImage": "/og/real-estate.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "cafes",
+    "name": "Cafeterías y Cadenas de Café",
+    "shortDesc": "Calibración espresso, higiene HACCP, inventario FIFO y pedidos B2B.",
+    "icon": "coffee",
+    "seo": {
+      "title": "Viaara Tech — Demo de Operaciones para Cafeterías y Cadenas",
+      "description": "Operación diaria para cadenas de café: auditorías HACCP y FIFO, calibración de espresso, tienda en línea y pedidos B2B.",
+      "ogImage": "/og/cafes.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "clinics",
+    "name": "Hospitales y Clínicas",
+    "shortDesc": "Esterilización, seguimiento a pacientes, laboratorio y control sanitario.",
+    "icon": "stethoscope",
+    "seo": {
+      "title": "Viaara Tech — Demo de Operaciones para Hospitales y Clínicas",
+      "description": "Operación clínica diaria para esterilización, control de infecciones, tiempos de laboratorio y seguimiento por sucursal.",
+      "ogImage": "/og/clinics.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "salons",
+    "name": "Salones de Belleza y Spas",
+    "shortDesc": "Confirmación de citas, stock de insumos, desinfección y turnos.",
+    "icon": "sparkles",
+    "seo": {
+      "title": "Viaara Tech — Demo de Operaciones para Salones de Belleza y Spas",
+      "description": "Organiza confirmaciones de clientas, inventario capilar y facial, desinfección de herramientas y horarios de especialistas.",
+      "ogImage": "/og/salons.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "restaurants",
+    "name": "Restaurantes y Cocinas Ocultas",
+    "shortDesc": "Higiene en cocina, líneas de preparación, proveedores y merma.",
+    "icon": "utensils",
+    "seo": {
+      "title": "Viaara Tech — Demo para Restaurantes y Cocinas Ocultas",
+      "description": "Controla higiene en cocina, estaciones de preparación, recepción de proveedores y merma en salón y dark kitchens.",
+      "ogImage": "/og/restaurants.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "schools",
+    "name": "Escuelas y Centros de Formación",
+    "shortDesc": "Admisiones, asistencia, contacto con familias, exámenes y planta física.",
+    "icon": "graduationCap",
+    "seo": {
+      "title": "Viaara Tech — Demo para Escuelas y Centros de Formación",
+      "description": "Coordina admisiones, alertas de asistencia, seguimiento con padres, exámenes y solicitudes de mantenimiento escolar.",
+      "ogImage": "/og/schools.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "hotels",
+    "name": "Hoteles y Resorts",
+    "shortDesc": "Housekeeping, inspección de habitaciones, huéspedes y mantenimiento.",
+    "icon": "hotel",
+    "seo": {
+      "title": "Viaara Tech — Demo de Operaciones para Hoteles y Resorts",
+      "description": "Sincronización instantánea entre Recepción, Housekeeping, Ingeniería y Atención al Huésped en resorts y hoteles.",
+      "ogImage": "/og/hotels.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "facility-management",
+    "name": "Gestión de Instalaciones y Mantenimiento",
+    "shortDesc": "Órdenes de trabajo, visitas técnicas, repuestos y cumplimiento SLA.",
+    "icon": "wrench",
+    "seo": {
+      "title": "Viaara Tech — Demo de Mantenimiento y Gestión de Instalaciones SLA",
+      "description": "Asigna órdenes de trabajo, sigue visitas en campo, gestiona repuestos y asegura el cumplimiento de contratos SLA.",
+      "ogImage": "/og/facility-management.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "insurance",
+    "name": "Compañías de seguros",
+    "shortDesc": "Gestión de siniestros, inspecciones, renovaciones de pólizas y reclamos.",
+    "icon": "shieldCheck",
+    "seo": {
+      "title": "Viaara Tech — Demo de Operaciones para Compañías de Seguros",
+      "description": "Agiliza siniestros, peritajes en campo, renovaciones de pólizas y resolución de quejas de asegurados por sucursal.",
+      "ogImage": "/og/insurance.svg"
+    },
+    "taskCount": 8
+  },
+  {
+    "slug": "banks",
+    "name": "Bancos",
+    "shortDesc": "Apertura de cuentas, solicitudes de crédito, mantenimiento ATM y KYC.",
+    "icon": "landmark",
+    "seo": {
+      "title": "Viaara Tech — Demo de Operaciones para Bancos y Sucursales",
+      "description": "Coordina apertura de cuentas, revisión de expedientes de crédito, mantenimiento de cajeros ATM, quejas y rutinas de sucursal.",
+      "ogImage": "/og/banks.svg"
+    },
+    "taskCount": 8
+  }
+]

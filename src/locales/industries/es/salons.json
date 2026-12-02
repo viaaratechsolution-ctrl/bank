@@ -1,0 +1,174 @@
+{
+  "name": "Salones de Belleza y Spas",
+  "shortDesc": "Confirmación de citas, stock de insumos, desinfección y turnos.",
+  "seo": {
+    "title": "Viaara Tech — Demo de Operaciones para Salones de Belleza y Spas",
+    "description": "Organiza confirmaciones de clientas, inventario capilar y facial, desinfección de herramientas y horarios de especialistas."
+  },
+  "hero": {
+    "label": "Experiencia interactiva en vivo",
+    "title": "Coordina cada cita y estación de belleza",
+    "highlight": "sin cruces ni quiebres de stock.",
+    "description": "Explora la operación de salones en Zamalek, Sheikh Zayed y Heliopolis: confirmación VIP de novias, conteo de tintes y keratina y esterilización UV diaria."
+  },
+  "trySteps": [
+    "Abre la reserva VIP de novia",
+    "Revisa stock e higiene",
+    "Verifica estado de sucursales"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Resumen y panel general",
+      "description": "Carga diaria de citas, alertas de inventario bajo y preparación de cabinas."
+    },
+    "tasks": {
+      "title": "Lista de tareas y sucursales",
+      "description": "Filtra tareas de sucursal entre Zamalek, Sheikh Zayed y Heliopolis."
+    },
+    "task-details": {
+      "title": "Detalle y pasos de la tarea",
+      "description": "Datos de la reserva de la clienta, especialista asignada y kit requerido."
+    },
+    "create-task": {
+      "title": "Crear y asignar tarea",
+      "description": "Crea citas VIP, órdenes de reposición de insumos o rotación de turnos."
+    },
+    "my-task": {
+      "title": "Mis tareas y ejecución",
+      "description": "Checklist previo de estilista asegurando herramientas desinfectadas y kits listos."
+    },
+    "team-chat": {
+      "title": "Canal de chat de equipo",
+      "description": "Coordinación ordenada entre recepción, estilistas e inventario."
+    },
+    "performance": {
+      "title": "Desempeño y Team IQ",
+      "description": "Tasa de asistencia confirmada, cumplimiento higiénico y ocupación de especialistas."
+    }
+  },
+  "workspace": {
+    "name": "La Vie Belleza y Spa",
+    "subtitle": "Salones y Reservas",
+    "aiInsight": "Los horarios del fin de semana en Zamalek están al 95 %; revisa stock Olaplex en Zayed.",
+    "quickActionTemplates": [
+      "Confirmar paquete novia VIP",
+      "Auditoría de tintes capilares",
+      "Desinfección mani y pedi"
+    ]
+  },
+  "groups": {
+    "all": "Todas",
+    "zamalek": "Zamalek",
+    "zayed": "Zayed",
+    "heliopolis": "Heliopolis"
+  },
+  "statuses": {
+    "all": "Todas",
+    "in-progress": "Activas",
+    "completed": "Hechas",
+    "pending": "Pendientes"
+  },
+  "categories": {
+    "appointments": "Citas",
+    "stock": "Inventario",
+    "hygiene": "Higiene",
+    "roster": "Turnos",
+    "care": "Atención"
+  },
+  "team": {
+    "sl-1": { "name": "Nadine El-Sherif", "role": "Directora de salones" },
+    "sl-2": { "name": "Rania Fathy", "role": "Colorista senior" },
+    "sl-3": { "name": "Yasmine Alaa", "role": "Líder de recepción" },
+    "sl-4": { "name": "Dina Hossam", "role": "Líder stock e higiene" }
+  },
+  "tasks": {
+    "sl-t1": {
+      "title": "Preparación suite VIP de novia — Zamalek",
+      "description": "Preparar suite privada, verificar kits de cuidado facial y pestañas y confirmar equipo de peinado y maquillaje.",
+      "entityLabel": "Srta. Salma El-Gendy",
+      "locationLabel": "Zamalek · Suite Novia",
+      "steps": {
+        "sb1": "Confirmar llegada a las 11:00 con la novia",
+        "sb2": "Desinfectar suite y herramientas de peinado",
+        "sb3": "Preparar kit completo de piel y cabello",
+        "sb4": "Disponer bebidas de bienvenida"
+      }
+    },
+    "sl-t2": {
+      "title": "Conteo de tintes y keratina — Zayed",
+      "description": "Contar inventario de L'Oréal y Olaplex antes del fin de semana y generar pedido de reposición.",
+      "entityLabel": "Bodega Arkan Plaza",
+      "locationLabel": "Sheikh Zayed",
+      "steps": {
+        "st1": "Contar tubos de tonos rubios y castaños",
+        "st2": "Conciliar conteo físico con sistema POS",
+        "st3": "Enviar orden de reposición al proveedor"
+      }
+    },
+    "sl-t3": {
+      "title": "Control esterilización UV pedicure — Heliopolis",
+      "description": "Limpiar y esterilizar con UV todo el instrumental de uñas en bolsas selladas individuales.",
+      "entityLabel": "Estación de uñas",
+      "locationLabel": "Calle El-Thawra · Heliopolis",
+      "steps": {
+        "hg1": "Desinfectar tinas de pedicure",
+        "hg2": "Sellar estuches con etiqueta de fecha de hoy"
+      }
+    },
+    "sl-t4": {
+      "title": "Atrasada: Confirmar citas de mañana",
+      "description": "Confirmar 18 citas de cabello y faciales para mañana y evitar ausencias de último minuto.",
+      "entityLabel": "18 clientas reservadas",
+      "locationLabel": "Zamalek · Recepción",
+      "steps": {
+        "bk1": "Enviar recordatorios de confirmación por WhatsApp",
+        "bk2": "Cubrir espacios cancelados con lista de espera"
+      }
+    },
+    "sl-t5": {
+      "title": "Rol de turnos de fin de semana publicado",
+      "description": "Cerrar turnos de especialistas de viernes y sábado y cobertura de descansos.",
+      "entityLabel": "16 especialistas",
+      "locationLabel": "Zayed y Zamalek",
+      "steps": {
+        "r1": "Asignar especialistas de novias",
+        "r2": "Publicar rol de turnos al equipo"
+      }
+    },
+    "sl-t6": {
+      "title": "Seguimiento de satisfacción HydraFacial",
+      "description": "Enviar consejos pos-tratamiento y encuesta de satisfacción a las clientas de la semana.",
+      "entityLabel": "Clientas cuidado facial",
+      "locationLabel": "Heliopolis",
+      "steps": {
+        "gc1": "Enviar guía de cuidado en casa"
+      }
+    }
+  },
+  "chat": {
+    "sl-m1": {
+      "text": "Buenos días equipo — hoy prioricemos la suite de novia en Zamalek y el conteo en Zayed.",
+      "time": "10:00"
+    },
+    "sl-m2": {
+      "text": "Suite de novia desinfectada y lista — preparando ahora el kit de peinado.",
+      "time": "10:04"
+    },
+    "sl-m3": {
+      "time": "10:05"
+    }
+  },
+  "scriptedReplies": [
+    "Confirmadas 15 de 18 citas; quedan 3 respuestas pendientes.",
+    "Lista de reposición de tintes de Zayed enviada a compras."
+  ],
+  "kpis": {
+    "k1": { "label": "Tasa de asistencia", "trend": "+11 % con avisos" },
+    "k2": { "label": "Nivel de higiene", "trend": "Excelente" },
+    "k3": { "label": "Stock disponible", "trend": "Sin quiebres" }
+  },
+  "notifications": {
+    "sl-n1": { "title": "Atrasada: confirmar 18 citas en Zamalek", "time": "Hace 12 min" },
+    "sl-n2": { "title": "Llegada paquete novia VIP a las 11:00", "time": "Hace 30 min" }
+  }
+}

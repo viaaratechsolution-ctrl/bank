@@ -1,0 +1,208 @@
+{
+  "name": "Bancos",
+  "shortDesc": "Apertura de cuentas, solicitudes de crédito, mantenimiento ATM y KYC.",
+  "seo": {
+    "title": "Viaara Tech — Demo de Operaciones para Bancos y Sucursales",
+    "description": "Coordina apertura de cuentas, revisión de expedientes de crédito, mantenimiento de cajeros ATM, quejas y rutinas de sucursal."
+  },
+  "hero": {
+    "label": "Experiencia interactiva en vivo",
+    "title": "Coordina tareas de sucursal y solicitudes de clientes",
+    "highlight": "desde ventanilla hasta cajeros ATM.",
+    "description": "Explora flujos bancarios en Maadi, Heliópolis, Sheikh Zayed y Atención al Cliente: apertura de cuentas, revisión de créditos, servicio a ATM y seguimiento de quejas."
+  },
+  "trySteps": [
+    "Abre un trámite o falla de ATM",
+    "Completa pasos de verificación",
+    "Consulta métricas demo de sucursal"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Resumen y panel general",
+      "description": "Resumen de solicitudes abiertas por sucursal, fallas ATM y avance del equipo."
+    },
+    "tasks": {
+      "title": "Lista de tareas y sucursales",
+      "description": "Filtra por sucursal (Maadi, Heliópolis, Sheikh Zayed, Atención al Cliente) o estado."
+    },
+    "task-details": {
+      "title": "Detalle y pasos de la tarea",
+      "description": "Revisa documentos de cuenta, pasos de verificación y notas técnicas de campo."
+    },
+    "create-task": {
+      "title": "Crear y asignar tarea",
+      "description": "Asigna un nuevo expediente de apertura, revisión crediticia o ticket ATM."
+    },
+    "my-task": {
+      "title": "Mis tareas y ejecución",
+      "description": "Checklist claro para ejecutivos de atención y técnicos de campo ATM."
+    },
+    "team-chat": {
+      "title": "Canal de chat de equipo",
+      "description": "Canal directo entre Gerencia de Sucursal, Atención, Crédito y Técnicos ATM."
+    },
+    "performance": {
+      "title": "Desempeño y Team IQ",
+      "description": "Métricas demo de solicitudes atendidas, tiempo promedio y disponibilidad ATM."
+    }
+  },
+  "workspace": {
+    "name": "Banco Comercial Al-Waha",
+    "subtitle": "Operación de Sucursales y Clientes",
+    "aiInsight": "El cajero ATM de Sheikh Zayed requiere servicio en impresora térmica; prioriza la queja de tarjeta vencida.",
+    "quickActionTemplates": [
+      "Completar documentos de cuenta",
+      "Revisar expediente de crédito",
+      "Registrar ticket de ATM"
+    ]
+  },
+  "groups": {
+    "all": "Todas",
+    "maadi": "Maadi",
+    "heliopolis": "Heliópolis",
+    "sheikh-zayed": "Sheikh Zayed",
+    "customer-care": "Atención"
+  },
+  "statuses": {
+    "all": "Todas",
+    "in-progress": "Activas",
+    "completed": "Hechas",
+    "pending": "Pendientes"
+  },
+  "categories": {
+    "accounts": "Cuentas",
+    "loans": "Créditos",
+    "atm": "Soporte ATM",
+    "complaints": "Quejas",
+    "compliance": "Control KYC"
+  },
+  "team": {
+    "bnk-1": { "name": "Mostafa El-Kady", "role": "Gerente de sucursal senior" },
+    "bnk-2": { "name": "Heba Abdelrahman", "role": "Ejecutiva atención clientes" },
+    "bnk-3": { "name": "Ziad El-Sherbiny", "role": "Especialista crédito y KYC" },
+    "bnk-4": { "name": "Karim Mounir", "role": "Técnico de campo ATM" }
+  },
+  "tasks": {
+    "bnk-t1": {
+      "title": "Verificación apertura de cuenta #312 — Maadi",
+      "description": "Validar tarjeta de firmas, comprobante de domicilio y activar cuenta y banca digital.",
+      "entityLabel": "Ing. Shady Abdelaziz",
+      "locationLabel": "Maadi · Mesa de Aperturas",
+      "steps": {
+        "ba1": "Verificar identificación y comprobante de domicilio",
+        "ba2": "Digitalizar muestra de firma autorizada",
+        "ba3": "Activar cuenta y notificar al cliente"
+      },
+      "attachments": {
+        "bnka1": "Expediente_Apertura_Cuenta_312.pdf"
+      }
+    },
+    "bnk-t2": {
+      "title": "Revisión documental crédito personal #618 — Heliópolis",
+      "description": "Validar recibo de nómina, carta laboral y checklist completo antes de revisión de crédito.",
+      "entityLabel": "Ramy El-Serougy",
+      "locationLabel": "Heliópolis · Mesa de Crédito",
+      "steps": {
+        "bl1": "Verificar recibo de nómina sellado",
+        "bl2": "Confirmar llamada de validación laboral",
+        "bl3": "Turnar expediente completo a revisión"
+      }
+    },
+    "bnk-t3": {
+      "title": "Falla de impresora y casete ATM #104 — Sheikh Zayed",
+      "description": "Despejar atasco de papel de recibos y revisar sensores del dispensador en ATM #104.",
+      "entityLabel": "Cajero ATM #104",
+      "locationLabel": "Sheikh Zayed · Vestíbulo",
+      "steps": {
+        "bm1": "Revisar cabezal térmico y recargar rollo",
+        "bm2": "Ejecutar prueba de dispensación y casete",
+        "bm3": "Restablecer servicio ATM y cerrar ticket"
+      },
+      "comments": {
+        "bnkc1": {
+          "author": "Karim Mounir",
+          "text": "Equipo abierto y rollo reemplazado; ejecutando prueba diagnóstica de dispensación.",
+          "time": "11:05"
+        }
+      }
+    },
+    "bnk-t4": {
+      "title": "Atrasada: Queja por cargo en tarjeta sin liquidar",
+      "description": "Revisar bitácora pendiente de terminal POS, actualizar estado a la clienta y cerrar ticket #709.",
+      "entityLabel": "Sra. Nermine Tawfik",
+      "locationLabel": "Atención al Cliente · Quejas",
+      "steps": {
+        "bc1": "Revisar registro diario de autorizaciones",
+        "bc2": "Notificar al cliente y cerrar aclaración"
+      }
+    },
+    "bnk-t5": {
+      "title": "Checklist diario de apertura — Maadi",
+      "description": "Verificar terminales de ventanilla, sistema de turnos y cajeros antes de abrir puertas.",
+      "entityLabel": "Operación Sucursal Maadi",
+      "locationLabel": "Maadi · Área de Cajas",
+      "steps": {
+        "bo1": "Probar terminales de caja y pantalla de turnos",
+        "bo2": "Confirmar bitácora de apertura de sucursal"
+      }
+    },
+    "bnk-t6": {
+      "title": "Validación KYC transferencia alta — Heliópolis",
+      "description": "Cotejar factura comercial de respaldo y realizar llamada de confirmación con la empresa.",
+      "entityLabel": "Al-Rowad Trading Co.",
+      "locationLabel": "Heliópolis · Cumplimiento",
+      "steps": {
+        "bk1": "Cotejar factura comercial y poder de firma",
+        "bk2": "Registrar llamada de confirmación y liberar"
+      }
+    },
+    "bnk-t7": {
+      "title": "Rol de turnos fin de semana — Sheikh Zayed",
+      "description": "Asignar turnos de ventanilla y atención al cliente para la sucursal en centro comercial.",
+      "entityLabel": "Equipo Sheikh Zayed",
+      "locationLabel": "Sheikh Zayed",
+      "steps": {
+        "bw1": "Confirmar disponibilidad de jueves y sábado",
+        "bw2": "Publicar rol y notas de entrega de turno"
+      }
+    },
+    "bnk-t8": {
+      "title": "Checklist de inducción para nuevo cajero",
+      "description": "Completar guía de recepción de clientes y confidencialidad de datos en la primera semana.",
+      "entityLabel": "Inducción de Sucursal",
+      "locationLabel": "Atención al Cliente · Capacitación",
+      "steps": {
+        "bt1": "Firmar guía de procedimientos diarios"
+      }
+    }
+  },
+  "chat": {
+    "bnk-m1": {
+      "text": "Buenos días equipo — hoy priorizamos la apertura #312 en Maadi y el cajero ATM #104 en Sheikh Zayed.",
+      "time": "08:55"
+    },
+    "bnk-m2": {
+      "text": "Ya frente al ATM #104 en Sheikh Zayed; rollo reemplazado y revisando sensores.",
+      "time": "09:08"
+    },
+    "bnk-m3": {
+      "time": "09:10"
+    }
+  },
+  "scriptedReplies": [
+    "Ticket de tarjeta #709 verificado; liquidación programada y clienta notificada.",
+    "El expediente de crédito #618 de Heliópolis completó documentación y espera revisión final."
+  ],
+  "kpis": {
+    "k1": { "label": "Solicitudes procesadas", "trend": "Datos demo" },
+    "k2": { "label": "Tiempo prom. atención", "trend": "Datos demo" },
+    "k3": { "label": "Quejas abiertas", "trend": "Datos demo" },
+    "k4": { "label": "Cajeros ATM activos", "trend": "Datos demo" }
+  },
+  "notifications": {
+    "bnk-n1": { "title": "Atrasada: cargo en tarjeta sin liquidar #709", "time": "Hace 14 min" },
+    "bnk-n2": { "title": "Actualización técnica registrada en ATM #104", "time": "Hace 25 min" },
+    "bnk-n3": { "title": "Expediente #618 listo para revisión en Heliópolis", "time": "Hace 48 min" },
+    "bnk-n4": { "title": "Apertura de cuenta #312 en espera de activación", "time": "Hace 1 h" }
+  }
+}

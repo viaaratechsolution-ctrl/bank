@@ -1,0 +1,174 @@
+{
+  "name": "Restaurants & Cuisines Cloud",
+  "shortDesc": "Hygiène cuisine, postes de préparation, réceptions et pertes.",
+  "seo": {
+    "title": "Viaara Tech — Démo Opérations Restaurants & Cuisines Cloud",
+    "description": "Pilotez l'hygiène cuisine, la mise en place, la réception fournisseurs et le suivi du gaspillage en salle et dark kitchens."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Maîtrisez chaque poste de cuisine et les pertes",
+    "highlight": "avant le coup de feu.",
+    "description": "Testez le pilotage de restaurants et cuisines cloud à Maadi, Nasr City et Tagamoa : contrôle réception protéines, audits d'hygiène et pesée quotidienne des pertes."
+  },
+  "trySteps": [
+    "Ouvrir l'audit hygiène cuisine",
+    "Valider réception et mise en place",
+    "Suivre les KPI pertes & qualité"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "État du service du matin, livraisons fournisseurs et suivi journalier du gaspillage."
+    },
+    "tasks": {
+      "title": "Liste des tâches et sites",
+      "description": "Filtrez les opérations cuisine entre Maadi, Nasr City et Tagamoa."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Vérifiez températures à cœur, bons de livraison et étapes de préparation."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Assignez une mise en place poste chaud, un relevé des pertes ou une maintenance hottes."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution terrain",
+      "description": "Liste rapide pour chef exécutif et réceptionnaire afin de valider les contrôles."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Canal en direct reliant cuisine centrale, restaurants et service achats."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Indicateurs d'hygiène, rapidité d'envoi et réduction des pertes alimentaires."
+    }
+  },
+  "workspace": {
+    "name": "Cuisines El-Mazaq",
+    "subtitle": "Cuisine Centrale & Points de Vente",
+    "aiInsight": "Pertes légumes à Nasr City réduites de 22 % cette semaine ; contrôlez la réception viandes à Maadi.",
+    "quickActionTemplates": [
+      "Contrôle hygiène avant service",
+      "Réception viandes fraîches",
+      "Relevé pertes de clôture"
+    ]
+  },
+  "groups": {
+    "all": "Tous",
+    "maadi": "Maadi",
+    "nasr-city": "Nasr City",
+    "tagamoa": "Tagamoa"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "hygiene": "Hygiène",
+    "prep": "Mise en place",
+    "receiving": "Réception",
+    "waste": "Pertes",
+    "equip": "Équipement"
+  },
+  "team": {
+    "rs-1": { "name": "Chef Walid Samy", "role": "Chef exécutif" },
+    "rs-2": { "name": "Mostafa Badr", "role": "Resp. cuisine cloud" },
+    "rs-3": { "name": "Eman Abdelhamid", "role": "Contrôle qualité" },
+    "rs-4": { "name": "Ramy Galal", "role": "Réception & Stocks" }
+  },
+  "tasks": {
+    "rs-t1": {
+      "title": "Audit hygiène & postes cuisine — Maadi",
+      "description": "Vérifier planches à code couleur, températures des chambres froides et désinfection du grill avant le déjeuner.",
+      "entityLabel": "Postes chaud & froid",
+      "locationLabel": "Maadi · Cuisine principale",
+      "steps": {
+        "kh1": "Relever les températures réfrigérateurs et congélateurs",
+        "kh2": "Tester la concentration en ppm du désinfectant légumes",
+        "kh3": "Vérifier le code couleur des couteaux et planches",
+        "kh4": "Signer la fiche qualité avant le coup de feu"
+      }
+    },
+    "rs-t2": {
+      "title": "Réception viandes & volailles — Nasr City",
+      "description": "Contrôler température camion (< 4 °C), poids net et étanchéité sous vide avant mise en chambre froide.",
+      "entityLabel": "Fournisseur Delta Meats",
+      "locationLabel": "Abbas El-Akkad · Nasr City",
+      "steps": {
+        "rc1": "Sonder la température à cœur (0–3 °C)",
+        "rc2": "Vérifier la conformité du poids face au bon",
+        "rc3": "Étiqueter les DLC et ranger en chambre froide"
+      }
+    },
+    "rs-t3": {
+      "title": "Mise en place livraison cuisine cloud — Tagamoa",
+      "description": "Préparer les sauces maison en portion et disposer les emballages isothermes pour le rush du soir.",
+      "entityLabel": "Ligne conditionnement & envoi",
+      "locationLabel": "Tagamoa · Hub Cloud",
+      "steps": {
+        "pr1": "Portionner les sauces selon les fiches techniques",
+        "pr2": "Préparer les scellés d'inviolabilité livraison"
+      }
+    },
+    "rs-t4": {
+      "title": "En retard : Relevé quotidien des pertes — Maadi",
+      "description": "Peser et classer les parures et invendus afin d'ajuster la mise en place du lendemain.",
+      "entityLabel": "Contrôle des coûts",
+      "locationLabel": "Maadi",
+      "steps": {
+        "ws1": "Peser les pertes de préparation et retours",
+        "ws2": "Ajuster les quantités cibles du lendemain"
+      }
+    },
+    "rs-t5": {
+      "title": "Dégraissage filtres hottes & bac à graisse",
+      "description": "Filtres dégraissés et buses de sécurité incendie contrôlées à Nasr City.",
+      "entityLabel": "Maintenance sécurité",
+      "locationLabel": "Nasr City",
+      "steps": {
+        "eq1": "Tremper et dégraisser les filtres de hotte",
+        "eq2": "Joindre la photo de validation finale"
+      }
+    },
+    "rs-t6": {
+      "title": "Calibrage fours mixtes — Tagamoa",
+      "description": "Vérifier les sondes vapeur et température sur les fours mixtes de la cuisine cloud.",
+      "entityLabel": "Techniciens cuisine",
+      "locationLabel": "Tagamoa",
+      "steps": {
+        "ov1": "Contrôler la température réelle de l'enceinte"
+      }
+    }
+  },
+  "chat": {
+    "rs-m1": {
+      "text": "L'équipe, priorité avant midi sur la réception viandes à Nasr City et l'audit Maadi.",
+      "time": "09:10"
+    },
+    "rs-m2": {
+      "text": "Chambres froides à Maadi stables à 2 °C ; vérification des postes couleur en cours.",
+      "time": "09:14"
+    },
+    "rs-m3": {
+      "time": "09:15"
+    }
+  },
+  "scriptedReplies": [
+    "Camion de viandes arrivé à 1,8 °C ; poids nets conformes à 100 % au bon.",
+    "La cuisine cloud de Tagamoa est prête pour le service livraison du soir."
+  ],
+  "kpis": {
+    "k1": { "label": "Hygiène cuisine", "trend": "+3 % cette semaine" },
+    "k2": { "label": "Maîtrise des pertes", "trend": "22 % économisés" },
+    "k3": { "label": "Prêt avant rush", "trend": "Préparation à l'heure" }
+  },
+  "notifications": {
+    "rs-n1": { "title": "En retard : relevé quotidien des pertes Maadi", "time": "Il y a 20 min" },
+    "rs-n2": { "title": "Livraison de viandes fraîches arrivée à Nasr City", "time": "Il y a 35 min" }
+  }
+}

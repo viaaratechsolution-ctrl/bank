@@ -1,0 +1,208 @@
+{
+  "name": "Banques",
+  "shortDesc": "Ouvertures de comptes, dossiers de crédit, maintenance DAB et KYC.",
+  "seo": {
+    "title": "Viaara Tech — Démo Opérations Banques & Agences",
+    "description": "Coordonnez ouvertures de comptes, revue de dossiers de crédit, maintenance des DAB, réclamations et contrôles d'agence."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Coordonnez opérations d'agence et demandes clients",
+    "highlight": "du guichet jusqu'aux automates DAB.",
+    "description": "Explorez les flux bancaires à Maadi, Héliopolis, Sheikh Zayed et au Service Client : ouvertures de comptes, dossiers de prêt, maintenance DAB et suivi des incidents."
+  },
+  "trySteps": [
+    "Ouvrir un dossier client ou DAB",
+    "Valider les étapes de contrôle",
+    "Suivre les KPI démo par agence"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "Vue d'ensemble des demandes d'agence ouvertes, tickets DAB et progression d'équipe."
+    },
+    "tasks": {
+      "title": "Liste des tâches et agences",
+      "description": "Filtrez par agence (Maadi, Héliopolis, Sheikh Zayed, Service Client) ou par statut."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Vérifiez pièces justificatives, étapes de contrôle et notes d'intervention sur site."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Assignez un nouveau dossier d'ouverture, contrôle crédit ou ticket DAB en un clic."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution",
+      "description": "Liste de contrôle claire pour chargés de clientèle et techniciens automates."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Canal direct reliant Direction d'agence, Service Client, Crédit et Maintenance DAB."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Indicateurs démo pour demandes traitées, délai de traitement et disponibilité DAB."
+    }
+  },
+  "workspace": {
+    "name": "Banque Commerciale Al-Waha",
+    "subtitle": "Opérations Agences & Clients",
+    "aiInsight": "Le DAB de Sheikh Zayed attend une intervention sur l'imprimante de reçus ; traitez la réclamation carte en priorité.",
+    "quickActionTemplates": [
+      "Finaliser pièces ouverture compte",
+      "Vérifier dossier crédit perso",
+      "Créer ticket maintenance DAB"
+    ]
+  },
+  "groups": {
+    "all": "Toutes",
+    "maadi": "Maadi",
+    "heliopolis": "Héliopolis",
+    "sheikh-zayed": "Sheikh Zayed",
+    "customer-care": "Service Client"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "accounts": "Comptes",
+    "loans": "Crédits",
+    "atm": "DAB / ATM",
+    "complaints": "Réclamations",
+    "compliance": "Audit KYC"
+  },
+  "team": {
+    "bnk-1": { "name": "Mostafa El-Kady", "role": "Directeur d'agence senior" },
+    "bnk-2": { "name": "Heba Abdelrahman", "role": "Chargée de clientèle" },
+    "bnk-3": { "name": "Ziad El-Sherbiny", "role": "Spécialiste crédit & KYC" },
+    "bnk-4": { "name": "Karim Mounir", "role": "Technicien terrain DAB" }
+  },
+  "tasks": {
+    "bnk-t1": {
+      "title": "Validation ouverture compte #312 — Maadi",
+      "description": "Vérifier fiche spécimen de signature, justificatif de domicile et activer les accès digitaux.",
+      "entityLabel": "Ing. Shady Abdelaziz",
+      "locationLabel": "Maadi · Accueil Clientèle",
+      "steps": {
+        "ba1": "Vérifier pièce d'identité et justificatif d'adresse",
+        "ba2": "Numériser le carton de signature certifié",
+        "ba3": "Activer le compte et informer le client"
+      },
+      "attachments": {
+        "bnka1": "Dossier_Ouverture_Compte_312.pdf"
+      }
+    },
+    "bnk-t2": {
+      "title": "Contrôle dossier prêt personnel #618 — Héliopolis",
+      "description": "Vérifier attestation de salaire, lettre employeur et complétude avant transmission pour revue.",
+      "entityLabel": "Ramy El-Serougy",
+      "locationLabel": "Héliopolis · Pôle Crédit",
+      "steps": {
+        "bl1": "Vérifier l'attestation de salaire tamponnée",
+        "bl2": "Confirmer l'appel de vérification employeur",
+        "bl3": "Transmettre le dossier complet en revue"
+      }
+    },
+    "bnk-t3": {
+      "title": "Panne imprimante reçus DAB #104 — Sheikh Zayed",
+      "description": "Débloquer le rouleau thermique et contrôler les capteurs distributeur sur le DAB hall #104.",
+      "entityLabel": "Automate DAB #104",
+      "locationLabel": "Sheikh Zayed · Hall Principal",
+      "steps": {
+        "bm1": "Contrôler tête d'impression et recharger rouleau",
+        "bm2": "Effectuer un retrait test et vérifier cassette",
+        "bm3": "Remettre le DAB en ligne et clôturer"
+      },
+      "comments": {
+        "bnkc1": {
+          "author": "Karim Mounir",
+          "text": "Automate ouvert et bobine remplacée ; test diagnostic de distribution en cours.",
+          "time": "11:05"
+        }
+      }
+    },
+    "bnk-t4": {
+      "title": "En retard : Réclamation transaction carte en attente",
+      "description": "Consulter le journal de compensation TPE, informer la titulaire de la carte et clore le ticket #709.",
+      "entityLabel": "Mme Nermine Tawfik",
+      "locationLabel": "Service Client · Réclamations",
+      "steps": {
+        "bc1": "Vérifier le journal d'autorisation quotidien",
+        "bc2": "Notifier la cliente et clôturer le ticket"
+      }
+    },
+    "bnk-t5": {
+      "title": "Checklist d'ouverture quotidienne — Maadi",
+      "description": "Vérifier postes guichet, système de file d'attente et automates avant l'ouverture au public.",
+      "entityLabel": "Opérations Agence Maadi",
+      "locationLabel": "Maadi · Hall Guichets",
+      "steps": {
+        "bo1": "Tester terminaux guichet et affichage file d'attente",
+        "bo2": "Valider le registre d'ouverture d'agence"
+      }
+    },
+    "bnk-t6": {
+      "title": "Vérification KYC virement élevé — Héliopolis",
+      "description": "Contrôler la facture commerciale justificative et effectuer l'appel de confirmation client.",
+      "entityLabel": "Al-Rowad Trading Co.",
+      "locationLabel": "Héliopolis · Conformité",
+      "steps": {
+        "bk1": "Rapprocher facture commerciale et mandat",
+        "bk2": "Consigner l'appel de confirmation et valider"
+      }
+    },
+    "bnk-t7": {
+      "title": "Planning week-end & relève — Sheikh Zayed",
+      "description": "Répartir les équipes guichet et accueil client pour l'agence galerie marchande ce week-end.",
+      "entityLabel": "Équipe Sheikh Zayed",
+      "locationLabel": "Sheikh Zayed",
+      "steps": {
+        "bw1": "Confirmer présences jeudi et samedi",
+        "bw2": "Publier le planning et consignes de relève"
+      }
+    },
+    "bnk-t8": {
+      "title": "Checklist intégration nouveau conseiller",
+      "description": "Valider l'accueil client semaine 1 et le guide de confidentialité des données pour la nouvelle recrue.",
+      "entityLabel": "Parcours Intégration Agence",
+      "locationLabel": "Service Client · Formation",
+      "steps": {
+        "bt1": "Signer le guide des procédures quotidiennes"
+      }
+    }
+  },
+  "chat": {
+    "bnk-m1": {
+      "text": "Bonjour l'équipe — priorité aujourd'hui sur l'ouverture de compte #312 à Maadi et le DAB #104 à Sheikh Zayed.",
+      "time": "08:55"
+    },
+    "bnk-m2": {
+      "text": "Sur place devant le DAB #104 à Sheikh Zayed ; bobine remplacée, contrôle capteurs en cours.",
+      "time": "09:08"
+    },
+    "bnk-m3": {
+      "time": "09:10"
+    }
+  },
+  "scriptedReplies": [
+    "Ticket carte #709 vérifié ; régularisation programmée et cliente informée.",
+    "Le dossier crédit #618 d'Héliopolis a passé le contrôle pièces et attend la revue finale."
+  ],
+  "kpis": {
+    "k1": { "label": "Demandes traitées", "trend": "Données démo" },
+    "k2": { "label": "Délai moyen traitement", "trend": "Données démo" },
+    "k3": { "label": "Réclamations ouvertes", "trend": "Données démo" },
+    "k4": { "label": "DAB en ligne", "trend": "Données démo" }
+  },
+  "notifications": {
+    "bnk-n1": { "title": "En retard : incident carte non régularisé #709", "time": "Il y a 14 min" },
+    "bnk-n2": { "title": "Mise à jour technique enregistrée sur DAB #104", "time": "Il y a 25 min" },
+    "bnk-n3": { "title": "Dossier prêt #618 prêt pour revue à Héliopolis", "time": "Il y a 48 min" },
+    "bnk-n4": { "title": "Ouverture de compte #312 en attente d'activation", "time": "Il y a 1 h" }
+  }
+}

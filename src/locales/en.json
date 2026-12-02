@@ -1,0 +1,442 @@
+{
+  "seo": {
+    "homeTitle": "Viaara Tech — Field Teams & Operations Management Platform for All Sectors",
+    "homeDescription": "An all-in-one operations platform for managing tasks, approvals, team communication, and live performance metrics across 10 sectors."
+  },
+  "nav": {
+    "homeAria": "Viaara Tech Home",
+    "mainNavAria": "Main navigation",
+    "mobileNavAria": "Mobile navigation",
+    "overview": "Overview",
+    "about": "About",
+    "howItWorks": "How it works",
+    "download": "Download",
+    "team": "Team",
+    "liveDemo": "Live Demo",
+    "industries": "Industries",
+    "allIndustries": "All Industries",
+    "allTenIndustries": "All 10 Industries",
+    "industriesMenuAria": "Industries menu",
+    "switchIndustry": "Switch Industry",
+    "bookDemo": "Book a Demo",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "langSwitcher": {
+    "ariaLabel": "Change language",
+    "menuAriaLabel": "Select language"
+  },
+  "home": {
+    "heroBadge": "One Workspace App Built to Adapt to Any Industry",
+    "heroTitlePrefix": "A Smart Workspace App That",
+    "heroTitleHighlight": "Adapts to Your Industry.",
+    "heroSubtitle": "Pick your industry below to launch a live interactive workspace demo with realistic tasks, checklists, team chat, and dynamic Team IQ analytics.",
+    "exploreCta": "Explore 10 Industries",
+    "bookCta": "Book a Live Demo",
+    "marqueeAria": "Supported industries strip",
+    "gridKicker": "Interactive Industry Demos",
+    "gridTitlePrefix": "One platform,",
+    "gridTitleHighlight": "10 tailored live experiences.",
+    "gridSubtitle": "Each card opens an interactive mobile workspace tailored with real workflows and KPIs.",
+    "launchDemo": "Launch Demo",
+    "readyWorkflows": "ready workflows"
+  },
+  "about": {
+    "kicker": "About VIAARA TECH",
+    "titlePrefix": "Software engineering built for",
+    "titleHighlight": "measurable operational impact.",
+    "p1Bold": "VIAARA TECH",
+    "p1Rest": " is an enterprise software engineering studio turning complex field and commercial workflows into fast, secure, and scalable digital products.",
+    "p2": "Since 2021, we have architected bespoke operating platforms and mobile apps for leading enterprises and real estate developers—combining deep engineering rigor with practical field understanding from discovery to rollout and ongoing support.",
+    "services": [
+      {
+        "title": "Custom Enterprise Software",
+        "desc": "Flexible platforms tailored to match the exact reservation, contract, and handover workflows inside your teams.",
+        "icon": "code"
+      },
+      {
+        "title": "Web & Mobile Applications",
+        "desc": "High-speed iOS, Android, and web apps keeping site engineers and sales offices aligned on the move.",
+        "icon": "smartphone"
+      },
+      {
+        "title": "Product & UX Design",
+        "desc": "Intuitive multilingual interfaces engineered for clarity, faster execution, and minimal input errors.",
+        "icon": "palette"
+      },
+      {
+        "title": "Cloud Infrastructure & Integrations",
+        "desc": "Secure, resilient API integrations connecting seamlessly with your existing ERP, CRM, and client databases.",
+        "icon": "cloud"
+      },
+      {
+        "title": "Automation & Reliability",
+        "desc": "Automated deployment pipelines and resilient cloud operations built to handle peak launch demand.",
+        "icon": "workflow"
+      },
+      {
+        "title": "AI & Operational Analytics",
+        "desc": "Proactive bottleneck alerts and smart KPIs that help leadership spot delays before they affect handover.",
+        "icon": "brain"
+      }
+    ]
+  },
+  "howItWorks": {
+    "kicker": "How It Works",
+    "titlePrefix": "From task assignment to verified KPIs in",
+    "titleHighlight": "three simple steps.",
+    "subtitle": "A unified loop connecting headquarters and field teams without scattered spreadsheets.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Assign & Configure",
+        "desc": "Pick the branch or project, add checklist steps and files, and assign the responsible team member in seconds."
+      },
+      {
+        "num": "02",
+        "title": "Execute & Align Live",
+        "desc": "Field teams check off steps on mobile, attach photos and notes, and coordinate inside the linked team chat."
+      },
+      {
+        "num": "03",
+        "title": "Track KPIs & Team IQ",
+        "desc": "Completion percentages, Team IQ scores, and branch KPIs update live so leadership spots bottlenecks immediately."
+      }
+    ]
+  },
+  "getApp": {
+    "label": "Download",
+    "headingPrefix": "Get",
+    "headingSuffix": "on your device",
+    "subtitleBeforeIos": "One app for your tasks, your team, and your performance. Available on Android, ",
+    "subtitleIos": "iOS",
+    "subtitleAfterIos": ", and the web.",
+    "androidEyebrow": "Get it on",
+    "androidLabel": "Google Play",
+    "androidFooter": "Google Play",
+    "iosEyebrow": "Download on the",
+    "iosLabel": "App Store",
+    "iosFooter": "App Store",
+    "webEyebrow": "Open in your",
+    "webLabel": "Web Browser",
+    "webFooter": "Open on Web",
+    "chips": {
+      "tasks": "Tasks & checklists",
+      "chat": "Team chat",
+      "voice": "Voice recording",
+      "performance": "Live performance"
+    },
+    "qr": {
+      "androidAria": "QR code for Zeky on Google Play",
+      "androidCaption": "Android",
+      "iosAria": "QR code for Zeky on App Store",
+      "iosCaption": "iOS",
+      "heading": "Scan to download",
+      "desc": "Point your camera to open Google Play or the App Store."
+    }
+  },
+  "teamSection": {
+    "kicker": "Engineering & Design Team",
+    "titlePrefix": "Driven by craft,",
+    "titleHighlight": "engineered for scale.",
+    "subtitle": "Software engineers and product designers partnering closely to ship reliable, high-speed operational platforms for leading real estate developers.",
+    "photoAltPrefix": "Portrait of",
+    "compactTitle": "Engineered & Designed by Viaara Tech",
+    "sectionAria": "Viaara Tech Team",
+    "prevAria": "Scroll team previous",
+    "nextAria": "Scroll team next",
+    "members": {
+      "yasser-elfassi": {
+        "name": "Yasser ElFassi",
+        "role": "CEO & Founder",
+        "description": "A seasoned real estate investor and visionary founder, leading the company's vision and growth."
+      },
+      "amr-hossam": {
+        "name": "Amr Hossam",
+        "role": "Mobile Engineer",
+        "description": "A proficient mobile engineer who excels at developing high-quality mobile applications."
+      },
+      "abdelrahman-tarek": {
+        "name": "Abdelrahman Tarek",
+        "role": "UI/UX Designer",
+        "description": "A dedicated UI/UX and graphic designer crafting clear, user-friendly interfaces and visuals."
+      },
+      "ahmed-ali": {
+        "name": "Ahmed Ali",
+        "role": "Backend Engineer",
+        "description": "A skilled backend engineer focused on solid architecture and reliable services behind our products."
+      },
+      "abdaulluh-essam": {
+        "name": "Abdalluh Essam",
+        "role": "CTO & Founder",
+        "description": "Founder and CTO, leading the technology vision and engineering behind our products."
+      },
+      "mohamed-reda": {
+        "name": "Mohamed Reda",
+        "role": "Frontend Developer",
+        "description": "An expert frontend developer dedicated to creating fast, polished user interfaces."
+      }
+    }
+  },
+  "cta": {
+    "kicker": "Get Started",
+    "titlePrefix": "Ready to unify your team operations",
+    "titleWithIndustryTemplate": "across {industry}?",
+    "titleAllBranches": "across every branch?",
+    "subtitle": "We tailor a dedicated workspace with your branches, workflows, and team KPIs—ready to launch across your branches within days.",
+    "whatsappBtn": "Contact via WhatsApp",
+    "whatsappDefaultMsg": "Hi Viaara Tech, I would like to book a workspace app demo",
+    "whatsappIndustryMsgTemplate": "Hi Viaara Tech, I would like to book a live demo for: {industry}",
+    "bookBtn": "Book a Custom Demo"
+  },
+  "footer": {
+    "homeAria": "Viaara Tech Home",
+    "tagline": "A unified workspace platform for field operations, team alignment, and live KPIs.",
+    "industriesHeading": "Industry Demos",
+    "contactHeading": "Contact",
+    "appHeadingPrefix": "",
+    "appHeadingSuffix": " App",
+    "copyright": "© 2026 VIAARA TECH. All rights reserved.",
+    "requestDemo": "Request a Custom Demo"
+  },
+  "industryPage": {
+    "allBtn": "All",
+    "allAria": "Home",
+    "tryItYourself": "Try it yourself",
+    "prevScreenAria": "Previous screen",
+    "nextScreenAria": "Next screen",
+    "resetDemo": "Reset Demo",
+    "compactPhone": "Compact Phone",
+    "expandPhone": "Expand Phone",
+    "sevenScreensAria": "Seven app screens"
+  },
+  "demo": {
+    "screens": {
+      "homeTitle": "Home",
+      "tasksTitle": "Tasks",
+      "taskDetailsTitle": "Task Details",
+      "createTaskTitle": "New task",
+      "myTaskTitle": "My Tasks",
+      "teamChatTitle": "Team Chat",
+      "performanceTitle": "Performance"
+    },
+    "bottomNav": {
+      "aria": "App bottom navigation",
+      "home": "Home",
+      "tasks": "Tasks",
+      "chat": "Chat",
+      "performance": "Performance"
+    },
+    "header": {
+      "backAria": "Back",
+      "taskBadge": "Task",
+      "execute": "Execute",
+      "notificationsAria": "Notifications",
+      "notificationsTitle": "Notifications",
+      "markRead": "Mark read",
+      "syncAria": "Sync"
+    },
+    "periods": {
+      "all": "All Time",
+      "today": "Today",
+      "week": "This Week",
+      "month": "This Month"
+    },
+    "statusFilters": {
+      "all": "All",
+      "active": "Active",
+      "pending": "Pending",
+      "done": "Done"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "home": {
+      "workspaceDetailsAria": "Workspace summary",
+      "workspaceMembersTemplate": "{workspace} · {count} active members",
+      "done": "Done",
+      "open": "Open",
+      "overdue": "Overdue",
+      "members": "Members",
+      "teamSnapshot": "Team Snapshot",
+      "memberOpenSuffix": "open",
+      "viewReports": "View Reports",
+      "invite": "Invite",
+      "priorityTasks": "Priority Tasks",
+      "allTasks": "All tasks",
+      "newTaskAria": "New task",
+      "inviteTitle": "Invite teammates",
+      "inviteSubtitle": "Collaborate with your team on this workspace",
+      "closeAria": "Close",
+      "emailLabel": "Add people",
+      "emailPlaceholder": "name@company.com",
+      "permissionLabel": "Permission level",
+      "roles": {
+        "viewer": { "label": "Viewer", "sub": "Read-only — cannot edit" },
+        "member": { "label": "Member", "sub": "Create tasks & collaborate" },
+        "manager": { "label": "Manager", "sub": "Manage tasks & reports" },
+        "admin": { "label": "Admin", "sub": "Manage members & settings" }
+      },
+      "copyCode": "Copy code",
+      "codeCopiedToast": "Invite code copied",
+      "sendInvite": "Send invite",
+      "inviteSentToast": "Workspace invite sent"
+    },
+    "tasks": {
+      "list": "List",
+      "calendar": "Calendar",
+      "pending": "Pending",
+      "active": "Active",
+      "done": "Done",
+      "today": "Today",
+      "noMatchingTasks": "No matching tasks",
+      "showAllTasks": "Show all tasks",
+      "newTaskAria": "New task"
+    },
+    "taskDetails": {
+      "workspaceLabel": "Workspace",
+      "assignment": "Assignment",
+      "assignedBy": "Assigned by",
+      "assignedTo": "Assigned to",
+      "stageTodo": "To do",
+      "stageInProgress": "In progress",
+      "stageDone": "Done",
+      "progress": "Progress",
+      "milestoneStart": "Start",
+      "milestoneDone": "Done",
+      "created": "Created",
+      "checklistSteps": "Checklist Steps",
+      "attachments": "Attachments",
+      "upload": "Upload",
+      "noAttachments": "No attachments yet",
+      "comments": "Comments",
+      "noComments": "No comments yet",
+      "addCommentPlaceholder": "Add a comment...",
+      "sendCommentAria": "Send comment",
+      "reminderSchedule": "Reminder Schedule",
+      "oneReminder": "1 reminder",
+      "oneAlarm": "1 alarm",
+      "deleteTaskAria": "Delete task",
+      "start": "Start",
+      "completedCheck": "✓ Completed",
+      "completeTask": "Complete Task"
+    },
+    "createTask": {
+      "typeTask": "Task",
+      "typeTaskSub": "Action item",
+      "typeAppointment": "Appointment",
+      "typeAppointmentSub": "Scheduled",
+      "typeTodo": "To-do",
+      "typeTodoSub": "Checklist",
+      "titleLabel": "Title",
+      "titleRequiredError": "Please enter a task title",
+      "titlePlaceholder": "e.g. Team meeting",
+      "whereLabel": "Where",
+      "branchAria": "Workspace branch",
+      "workspaceTask": "Workspace task",
+      "assigneeAria": "Assigned to",
+      "assignedTo": "Assigned to",
+      "dateTimeLabel": "Date & time",
+      "pickDayAria": "Pick a day",
+      "pickTimeAria": "Pick a time",
+      "categoryLabel": "Category",
+      "priorityLabel": "Priority",
+      "detailsLabel": "Details",
+      "detailsPlaceholder": "Anything useful (optional)",
+      "addTask": "Add task",
+      "voiceToast": "Voice input ready in mobile app",
+      "voiceAria": "Voice input",
+      "defaultDescTemplate": "Task in {branch}",
+      "defaultStep1": "Verify requirements",
+      "defaultStep2": "Execute & confirm",
+      "timeSlots": ["09:30 AM", "11:00 AM", "02:00 PM", "05:00 PM"]
+    },
+    "myTask": {
+      "assignedExecution": "Assigned Task Execution",
+      "stepsDoneTemplate": "{done} of {total} steps done",
+      "checklistSteps": "Checklist Steps",
+      "executionNote": "Execution Note",
+      "addNotePlaceholder": "Add execution note...",
+      "saveNoteAria": "Save note",
+      "completedCheck": "✓ Completed",
+      "completeTask": "Complete Task",
+      "reports": "Reports"
+    },
+    "teamChat": {
+      "info": "Info",
+      "channelSuffix": "Channel",
+      "membersCountSuffix": "members",
+      "groupBadge": "Group",
+      "tasks": "Tasks",
+      "members": "Members",
+      "groupMembers": "Group Members",
+      "you": "You",
+      "backAria": "Back",
+      "channelInfoAria": "Channel info",
+      "secureChatTitle": "Secure chat",
+      "secureChatDesc": "Protected in transit and storage.",
+      "hideAria": "Hide",
+      "teamTaskAdded": "Team task added",
+      "view": "View",
+      "typingAria": "Typing",
+      "emojiAria": "Emoji",
+      "recordingTemplate": "Recording... 0:{seconds}",
+      "voiceNoteTemplate": "🎤 Voice note ({duration})",
+      "typeMessagePlaceholder": "Type a message...",
+      "attachAria": "Attach or quick action",
+      "stopRecordAria": "Stop and send voice note",
+      "recordAria": "Record voice message",
+      "sendAria": "Send",
+      "sendOrCreate": "Send or Create",
+      "sendOrCreateSub": "Media & quick tasks from same screen",
+      "close": "Close",
+      "gallery": "Gallery",
+      "camera": "Camera",
+      "video": "Video",
+      "file": "File",
+      "openedMediaTemplate": "Opened: {label}",
+      "quickActions": "Quick Actions",
+      "addTask": "Add Task",
+      "addAppointment": "Add Appointment",
+      "quickReminder": "Quick Reminder",
+      "quickReminderToast": "Quick reminder set"
+    },
+    "performance": {
+      "teamIqTitle": "Team IQ Score",
+      "teamIqDesc": "Composite of completion rate, workload balance, and delays for this period.",
+      "metricsTitle": "Performance Metrics",
+      "completion": "Completion",
+      "done": "Done",
+      "open": "Open",
+      "overdue": "Overdue",
+      "memberPerformanceTitle": "Member Performance",
+      "memberOpenSuffix": "open",
+      "exportTitle": "Export",
+      "exportDesc": "Export includes the period selected above, plus conflict detection and recent summaries.",
+      "exportButton": "Export Report",
+      "exportToastTemplate": "{industry} PDF exported ({pct}%)"
+    },
+    "toasts": {
+      "demoReset": "Interactive demo reset",
+      "taskCompletedKpis": "Task completed — KPIs updated!",
+      "reportsAction": "Reports",
+      "progressUpdated": "Progress & Team IQ updated",
+      "commentAdded": "Comment added",
+      "documentAttached": "Document attached",
+      "reminderUpdated": "Reminder schedule updated",
+      "taskApproved": "Task approved & completed",
+      "cannotDeleteLast": "Cannot delete last demo task",
+      "taskDeleted": "Task deleted",
+      "taskCreatedChat": "Task created & posted to chat",
+      "workspaceSynced": "Workspace synced",
+      "allMarkedRead": "All marked as read",
+      "newTaskChatTemplate": "New task assigned: {title}"
+    }
+  }
+}

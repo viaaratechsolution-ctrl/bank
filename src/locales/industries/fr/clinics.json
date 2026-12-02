@@ -1,0 +1,177 @@
+{
+  "name": "Hôpitaux & Cliniques",
+  "shortDesc": "Stérilisation, suivi des patients, résultats labo et hygiène clinique.",
+  "seo": {
+    "title": "Viaara Tech — Démo Opérations Hôpitaux & Cliniques",
+    "description": "Opérations cliniques quotidiennes pour stérilisation, prévention des infections, délais de laboratoire et suivi patient multi-sites."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Renforcez la sécurité clinique et la qualité des soins",
+    "highlight": "dans chaque clinique et service.",
+    "description": "Découvrez comment les réseaux de cliniques gèrent les cycles d'autoclave, la remise des résultats de laboratoire et les appels post-opératoires à Mohandessin, Héliopolis et Tagamoa."
+  },
+  "trySteps": [
+    "Ouvrir la tâche de stérilisation",
+    "Vérifier les étapes d'hygiène",
+    "Suivre la disponibilité des salles"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "Suivez la disponibilité des salles, les cycles de stérilisation et les analyses urgentes."
+    },
+    "tasks": {
+      "title": "Liste des tâches et sites",
+      "description": "Filtrez les tâches infirmières et labo par site (Mohandessin, Héliopolis, Tagamoa)."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Consultez les registres d'autoclave, l'infirmière assignée et les fiches validées."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Planifiez un suivi patient, un prélèvement labo ou un audit de prévention des infections."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution terrain",
+      "description": "Liste de validation rapide pour équipes soignantes et responsables qualité."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Coordination directe entre accueil, soins infirmiers et laboratoire avec fiches liées."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Indicateurs de conformité hygiène et délais de rendu des résultats de laboratoire."
+    }
+  },
+  "workspace": {
+    "name": "Cliniques Spécialisées du Nil",
+    "subtitle": "Opérations & Hygiène Clinique",
+    "aiInsight": "Stérilisation dentaire à Mohandessin validée à 100 % ; contrôlez les analyses d'Héliopolis.",
+    "quickActionTemplates": [
+      "Cycle stérilisation autoclave",
+      "Validation résultats labo",
+      "Suivi post-opératoire patient"
+    ]
+  },
+  "groups": {
+    "all": "Tous",
+    "mohandessin": "Mohandessin",
+    "heliopolis": "Héliopolis",
+    "tagamoa": "Tagamoa"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "sterilization": "Stérilisation",
+    "followup": "Suivi patient",
+    "labs": "Laboratoire",
+    "infection": "Hygiène",
+    "inventory": "Fournitures"
+  },
+  "team": {
+    "cl-1": { "name": "Dr Tarek Ezzat", "role": "Directeur médical" },
+    "cl-2": { "name": "Nesma Ibrahim", "role": "Resp. prévention infections" },
+    "cl-3": { "name": "Dr Sherif Gamal", "role": "Superviseur laboratoire" },
+    "cl-4": { "name": "Heba Salah", "role": "Coord. parcours patient" }
+  },
+  "tasks": {
+    "cl-t1": {
+      "title": "Stérilisation instruments dentaires — Mohandessin",
+      "description": "Effectuer le test biologique à spores de l'autoclave et consigner la mise sous sachet stérile avant le soir.",
+      "entityLabel": "Cabinets dentaires 1 & 2",
+      "locationLabel": "Gamaet El-Dewal · Mohandessin",
+      "steps": {
+        "cs1": "Cycle de pré-nettoyage par ultrasons",
+        "cs2": "Mise en sachet avec indicateur chimique",
+        "cs3": "Cycle autoclave 134 °C (18 min)",
+        "cs4": "Signer le registre quotidien d'hygiène"
+      },
+      "attachments": {
+        "cla1": "Registre_Autoclave_Quotidien.pdf"
+      }
+    },
+    "cl-t2": {
+      "title": "Validation urgente des bilans labo — Héliopolis",
+      "description": "Contrôler les bilans pré-opératoires de 8 patients et transmettre les comptes rendus signés.",
+      "entityLabel": "Unité de chirurgie ambulatoire",
+      "locationLabel": "Korba · Héliopolis",
+      "steps": {
+        "lb1": "Vérifier les codes-barres des échantillons",
+        "lb2": "Validation médicale des résultats",
+        "lb3": "Déposer les comptes rendus sur le portail"
+      }
+    },
+    "cl-t3": {
+      "title": "Suivi post-opératoire J+1 — Tagamoa",
+      "description": "Appel de contrôle à 24 h pour vérifier les symptômes et confirmer le rendez-vous de pansement.",
+      "entityLabel": "14 patients · Orthopédie",
+      "locationLabel": "Medical Park · Tagamoa",
+      "steps": {
+        "pt1": "Extraire la liste des sorties d'hier",
+        "pt2": "Passer les appels et noter l'état clinique"
+      }
+    },
+    "cl-t4": {
+      "title": "En retard : Audit déchets DASRI — Héliopolis",
+      "description": "Remettre les conteneurs scellés de déchets médicaux au prestataire agréé et signer le bordereau.",
+      "entityLabel": "Local déchets sécurisés",
+      "locationLabel": "Héliopolis",
+      "steps": {
+        "bf1": "Peser et sceller les bacs rouges DASRI",
+        "bf2": "Signer le bordereau d'enlèvement"
+      }
+    },
+    "cl-t5": {
+      "title": "Contrôle chariot d'urgence et défibrillateur",
+      "description": "Vérifier les dates de péremption des médicaments d'urgence et la charge du défibrillateur à Tagamoa.",
+      "entityLabel": "Salle des urgences",
+      "locationLabel": "5e District",
+      "steps": {
+        "cr1": "Tester la charge du défibrillateur",
+        "cr2": "Poser le scellé numéroté de sécurité"
+      }
+    },
+    "cl-t6": {
+      "title": "Calibrage échographe — Mohandessin",
+      "description": "Maintenance préventive programmée pour la précision des sondes d'imagerie.",
+      "entityLabel": "Imagerie diagnostique",
+      "locationLabel": "Mohandessin",
+      "steps": {
+        "us1": "Contrôle par l'ingénieur biomédical"
+      }
+    }
+  },
+  "chat": {
+    "cl-m1": {
+      "text": "Bonjour — priorité aujourd'hui sur la stérilisation à Mohandessin et les bilans d'Héliopolis.",
+      "time": "09:00"
+    },
+    "cl-m2": {
+      "text": "Nettoyage ultrasons terminé ; le cycle autoclave est en cours.",
+      "time": "09:06"
+    },
+    "cl-m3": {
+      "time": "09:08"
+    }
+  },
+  "scriptedReplies": [
+    "6 bilans pré-opératoires sur 8 validés ; les 2 derniers sont en revue finale.",
+    "10 patients contactés — tous stables sans complication."
+  ],
+  "kpis": {
+    "k1": { "label": "Hygiène & Stérilisation", "trend": "Conforme GAHAR" },
+    "k2": { "label": "Délai résultats labo", "trend": "Moy. 45 min" },
+    "k3": { "label": "Suivi patient 24 h", "trend": "+8 % satisfaction" }
+  },
+  "notifications": {
+    "cl-n1": { "title": "En retard : bordereau DASRI Héliopolis", "time": "Il y a 18 min" },
+    "cl-n2": { "title": "Bilans chirurgie ambulatoire prêts à valider", "time": "Il y a 45 min" }
+  }
+}

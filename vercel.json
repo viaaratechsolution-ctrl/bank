@@ -1,0 +1,20 @@
+{
+  "redirects": [
+    {
+      "source": "/insurance-banking",
+      "destination": "/insurance",
+      "permanent": true
+    },
+    {
+      "source": "/insurance-banking/",
+      "destination": "/insurance",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|brand/|team/|og/|api/|sitemap\\.xml|robots\\.txt|favicon\\.ico|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

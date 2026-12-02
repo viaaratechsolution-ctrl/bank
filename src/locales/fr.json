@@ -1,0 +1,442 @@
+{
+  "seo": {
+    "homeTitle": "Viaara Tech — Plateforme de gestion des équipes terrain et des opérations pour tous les secteurs",
+    "homeDescription": "Découvrez des démos interactives en direct de notre application d'espace de travail dans 10 secteurs : immobilier, cafés, cliniques, salons, restaurants, écoles, hôtels, maintenance, compagnies d'assurance et banques."
+  },
+  "nav": {
+    "homeAria": "Accueil Viaara Tech",
+    "mainNavAria": "Navigation principale",
+    "mobileNavAria": "Navigation mobile",
+    "overview": "Aperçu",
+    "about": "À propos",
+    "howItWorks": "Fonctionnement",
+    "download": "Télécharger",
+    "team": "Équipe",
+    "liveDemo": "Démo en direct",
+    "industries": "Secteurs",
+    "allIndustries": "Tous les secteurs",
+    "allTenIndustries": "Les 10 secteurs",
+    "industriesMenuAria": "Menu des secteurs",
+    "switchIndustry": "Changer de secteur",
+    "bookDemo": "Réserver une démo",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "switchToLight": "Passer en mode clair",
+    "switchToDark": "Passer en mode sombre"
+  },
+  "langSwitcher": {
+    "ariaLabel": "Changer de langue",
+    "menuAriaLabel": "Choisir la langue"
+  },
+  "home": {
+    "heroBadge": "Une application d'espace de travail conçue pour s'adapter à chaque secteur",
+    "heroTitlePrefix": "Une application d'équipe intelligente qui",
+    "heroTitleHighlight": "s'adapte à votre secteur.",
+    "heroSubtitle": "Choisissez votre secteur ci-dessous pour lancer une démo interactive en direct avec des tâches réalistes, des listes de contrôle, un chat d'équipe et des indicateurs Team IQ en temps réel.",
+    "exploreCta": "Explorer les 10 secteurs",
+    "bookCta": "Réserver une démo en direct",
+    "marqueeAria": "Bandeau des secteurs pris en charge",
+    "gridKicker": "Démos sectorielles interactives",
+    "gridTitlePrefix": "Une seule plateforme,",
+    "gridTitleHighlight": "10 expériences en direct sur mesure.",
+    "gridSubtitle": "Chaque carte ouvre un espace de travail mobile interactif adapté avec des flux réels et des indicateurs clés.",
+    "launchDemo": "Lancer la démo",
+    "readyWorkflows": "flux prêts à l'emploi"
+  },
+  "about": {
+    "kicker": "À propos de VIAARA TECH",
+    "titlePrefix": "L'ingénierie logicielle au service d'un",
+    "titleHighlight": "impact opérationnel mesurable.",
+    "p1Bold": "VIAARA TECH",
+    "p1Rest": " est un studio d'ingénierie logicielle d'entreprise qui transforme des processus terrain et commerciaux complexes en produits numériques rapides, fiables et évolutifs.",
+    "p2": "Depuis 2021, nous concevons des plateformes opérationnelles et des applications mobiles sur mesure pour des entreprises de premier plan et des promoteurs immobiliers — en alliant rigueur technique et compréhension concrète du terrain, de l'étude au déploiement continu.",
+    "services": [
+      {
+        "title": "Logiciels d'entreprise sur mesure",
+        "desc": "Des plateformes flexibles adaptées exactement aux flux de réservation, de contrat et de livraison de vos équipes.",
+        "icon": "code"
+      },
+      {
+        "title": "Applications Web & Mobiles",
+        "desc": "Des applications iOS, Android et web ultra-rapides pour garder ingénieurs sur site et bureaux commerciaux alignés.",
+        "icon": "smartphone"
+      },
+      {
+        "title": "Design Produit & UX",
+        "desc": "Des interfaces multilingues intuitives conçues pour la clarté, l'exécution rapide et la réduction des erreurs de saisie.",
+        "icon": "palette"
+      },
+      {
+        "title": "Infrastructure Cloud & Intégrations",
+        "desc": "Des API sécurisées et résilientes connectées sans friction à vos ERP, CRM et bases clients existants.",
+        "icon": "cloud"
+      },
+      {
+        "title": "Automatisation & Fiabilité",
+        "desc": "Des pipelines automatisés et des opérations cloud robustes capables d'absorber les pics de lancement.",
+        "icon": "workflow"
+      },
+      {
+        "title": "IA & Analytique Opérationnelle",
+        "desc": "Des alertes proactives de blocage et des indicateurs intelligents pour anticiper les retards avant la livraison.",
+        "icon": "brain"
+      }
+    ]
+  },
+  "howItWorks": {
+    "kicker": "Comment ça marche",
+    "titlePrefix": "De l'attribution des tâches aux KPI vérifiés en",
+    "titleHighlight": "trois étapes simples.",
+    "subtitle": "Une boucle unifiée reliant le siège et les équipes terrain, sans tableurs dispersés.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Attribuer & Configurer",
+        "desc": "Sélectionnez la filiale ou le projet, ajoutez les étapes de contrôle et les pièces jointes, puis assignez le responsable en quelques secondes."
+      },
+      {
+        "num": "02",
+        "title": "Exécuter & Coordonner en direct",
+        "desc": "Les équipes terrain valident les étapes sur mobile, joignent photos et notes et échangent dans le canal lié à la tâche."
+      },
+      {
+        "num": "03",
+        "title": "Suivre les KPI & Team IQ",
+        "desc": "Les taux d'achèvement, les scores Team IQ et les KPI par site se mettent à jour en direct pour repérer chaque blocage."
+      }
+    ]
+  },
+  "getApp": {
+    "label": "Télécharger",
+    "headingPrefix": "Obtenez",
+    "headingSuffix": "sur votre appareil",
+    "subtitleBeforeIos": "Une seule application pour vos tâches, votre équipe et votre performance. Disponible sur Android, ",
+    "subtitleIos": "iOS",
+    "subtitleAfterIos": " et le Web.",
+    "androidEyebrow": "Disponible sur",
+    "androidLabel": "Google Play",
+    "androidFooter": "Google Play",
+    "iosEyebrow": "Télécharger dans l'",
+    "iosLabel": "App Store",
+    "iosFooter": "App Store",
+    "webEyebrow": "Ouvrir dans votre",
+    "webLabel": "Navigateur Web",
+    "webFooter": "Ouvrir sur le Web",
+    "chips": {
+      "tasks": "Tâches et listes",
+      "chat": "Chat d'équipe",
+      "voice": "Enregistrement vocal",
+      "performance": "Suivi en direct"
+    },
+    "qr": {
+      "androidAria": "Code QR pour Zeky sur Google Play",
+      "androidCaption": "Android",
+      "iosAria": "Code QR pour Zeky sur l'App Store",
+      "iosCaption": "iOS",
+      "heading": "Scanner pour télécharger",
+      "desc": "Pointez votre caméra pour ouvrir Google Play ou l'App Store."
+    }
+  },
+  "teamSection": {
+    "kicker": "Équipe Ingénierie & Design",
+    "titlePrefix": "Animés par l'exigence,",
+    "titleHighlight": "conçus pour passer à l'échelle.",
+    "subtitle": "Ingénieurs logiciels et designers produit collaborent étroitement pour livrer des plateformes opérationnelles fiables et rapides aux grands promoteurs immobiliers.",
+    "photoAltPrefix": "Portrait de",
+    "compactTitle": "Conçu et développé par Viaara Tech",
+    "sectionAria": "Équipe Viaara Tech",
+    "prevAria": "Membre précédent",
+    "nextAria": "Membre suivant",
+    "members": {
+      "yasser-elfassi": {
+        "name": "Yasser ElFassi",
+        "role": "PDG & Fondateur",
+        "description": "Investisseur immobilier expérimenté et fondateur visionnaire, pilotant la vision et la croissance de l'entreprise."
+      },
+      "amr-hossam": {
+        "name": "Amr Hossam",
+        "role": "Ingénieur Mobile",
+        "description": "Ingénieur mobile chevronné spécialisé dans le développement d'applications mobiles performantes et fiables."
+      },
+      "abdelrahman-tarek": {
+        "name": "Abdelrahman Tarek",
+        "role": "Designer UI/UX",
+        "description": "Designer UI/UX et graphiste attentif, concevant des interfaces claires, fluides et centrées sur l'utilisateur."
+      },
+      "ahmed-ali": {
+        "name": "Ahmed Ali",
+        "role": "Ingénieur Backend",
+        "description": "Ingénieur backend expérimenté axé sur des architectures robustes et des services fiables au cœur de nos produits."
+      },
+      "abdaulluh-essam": {
+        "name": "Abdalluh Essam",
+        "role": "CTO & Fondateur",
+        "description": "Fondateur et directeur technique, guidant la vision technologique et l'ingénierie de nos plateformes."
+      },
+      "mohamed-reda": {
+        "name": "Mohamed Reda",
+        "role": "Développeur Frontend",
+        "description": "Développeur frontend expert dédié à la création d'interfaces rapides, fluides et soignées."
+      }
+    }
+  },
+  "cta": {
+    "kicker": "Démarrer",
+    "titlePrefix": "Prêt à unifier les opérations de vos équipes",
+    "titleWithIndustryTemplate": "dans le secteur {industry} ?",
+    "titleAllBranches": "sur l'ensemble de vos sites ?",
+    "subtitle": "Nous configurons un espace de travail dédié avec vos filiales, vos flux et vos KPI d'équipe — prêt à être déployé en quelques jours.",
+    "whatsappBtn": "Contacter sur WhatsApp",
+    "whatsappDefaultMsg": "Bonjour Viaara Tech, je souhaite réserver une démo de l'application d'espace de travail",
+    "whatsappIndustryMsgTemplate": "Bonjour Viaara Tech, je souhaite réserver une démo en direct pour : {industry}",
+    "bookBtn": "Réserver une démo sur mesure"
+  },
+  "footer": {
+    "homeAria": "Accueil Viaara Tech",
+    "tagline": "Une plateforme unifiée pour les opérations terrain, la coordination d'équipe et les KPI en direct.",
+    "industriesHeading": "Démos par secteur",
+    "contactHeading": "Contact",
+    "appHeadingPrefix": "Application ",
+    "appHeadingSuffix": "",
+    "copyright": "© 2026 VIAARA TECH. Tous droits réservés.",
+    "requestDemo": "Demander une démo sur mesure"
+  },
+  "industryPage": {
+    "allBtn": "Tous",
+    "allAria": "Accueil",
+    "tryItYourself": "Essayez par vous-même",
+    "prevScreenAria": "Écran précédent",
+    "nextScreenAria": "Écran suivant",
+    "resetDemo": "Réinitialiser la démo",
+    "compactPhone": "Vue compacte",
+    "expandPhone": "Agrandir l'écran",
+    "sevenScreensAria": "Sept écrans de l'application"
+  },
+  "demo": {
+    "screens": {
+      "homeTitle": "Accueil",
+      "tasksTitle": "Tâches",
+      "taskDetailsTitle": "Détails de la tâche",
+      "createTaskTitle": "Nouvelle tâche",
+      "myTaskTitle": "Mes tâches",
+      "teamChatTitle": "Chat d'équipe",
+      "performanceTitle": "Performance"
+    },
+    "bottomNav": {
+      "aria": "Navigation inférieure de l'application",
+      "home": "Accueil",
+      "tasks": "Tâches",
+      "chat": "Chat",
+      "performance": "Performance"
+    },
+    "header": {
+      "backAria": "Retour",
+      "taskBadge": "Tâche",
+      "execute": "Exécuter",
+      "notificationsAria": "Notifications",
+      "notificationsTitle": "Notifications",
+      "markRead": "Tout lu",
+      "syncAria": "Synchroniser"
+    },
+    "periods": {
+      "all": "Tout",
+      "today": "Aujourd'hui",
+      "week": "Cette semaine",
+      "month": "Ce mois-ci"
+    },
+    "statusFilters": {
+      "all": "Toutes",
+      "active": "En cours",
+      "pending": "En attente",
+      "done": "Terminées"
+    },
+    "priority": {
+      "low": "Basse",
+      "medium": "Moyenne",
+      "high": "Haute"
+    },
+    "home": {
+      "workspaceDetailsAria": "Résumé de l'espace",
+      "workspaceMembersTemplate": "{workspace} · {count} membres actifs",
+      "done": "Fait",
+      "open": "Ouvert",
+      "overdue": "Retard",
+      "members": "Équipe",
+      "teamSnapshot": "Aperçu de l'équipe",
+      "memberOpenSuffix": "ouv.",
+      "viewReports": "Voir rapports",
+      "invite": "Inviter",
+      "priorityTasks": "Tâches prioritaires",
+      "allTasks": "Toutes",
+      "newTaskAria": "Nouvelle tâche",
+      "inviteTitle": "Inviter des collègues",
+      "inviteSubtitle": "Collaborez avec votre équipe dans cet espace",
+      "closeAria": "Fermer",
+      "emailLabel": "Ajouter des personnes",
+      "emailPlaceholder": "nom@entreprise.com",
+      "permissionLabel": "Niveau d'accès",
+      "roles": {
+        "viewer": { "label": "Lecteur", "sub": "Lecture seule — sans modification" },
+        "member": { "label": "Membre", "sub": "Créer des tâches et collaborer" },
+        "manager": { "label": "Manager", "sub": "Gérer les tâches et rapports" },
+        "admin": { "label": "Admin", "sub": "Gérer les membres et réglages" }
+      },
+      "copyCode": "Copier le code",
+      "codeCopiedToast": "Code d'invitation copié",
+      "sendInvite": "Envoyer l'invitation",
+      "inviteSentToast": "Invitation envoyée"
+    },
+    "tasks": {
+      "list": "Liste",
+      "calendar": "Calendrier",
+      "pending": "Attente",
+      "active": "En cours",
+      "done": "Faites",
+      "today": "Aujourd'hui",
+      "noMatchingTasks": "Aucune tâche correspondante",
+      "showAllTasks": "Afficher toutes les tâches",
+      "newTaskAria": "Nouvelle tâche"
+    },
+    "taskDetails": {
+      "workspaceLabel": "Espace",
+      "assignment": "Attribution",
+      "assignedBy": "Assignée par",
+      "assignedTo": "Assignée à",
+      "stageTodo": "À faire",
+      "stageInProgress": "En cours",
+      "stageDone": "Terminée",
+      "progress": "Avancement",
+      "milestoneStart": "Début",
+      "milestoneDone": "Fini",
+      "created": "Créée",
+      "checklistSteps": "Étapes de contrôle",
+      "attachments": "Pièces jointes",
+      "upload": "Ajouter",
+      "noAttachments": "Aucune pièce jointe",
+      "comments": "Commentaires",
+      "noComments": "Aucun commentaire",
+      "addCommentPlaceholder": "Ajouter un commentaire...",
+      "sendCommentAria": "Envoyer le commentaire",
+      "reminderSchedule": "Rappels planifiés",
+      "oneReminder": "1 rappel",
+      "oneAlarm": "1 alarme",
+      "deleteTaskAria": "Supprimer la tâche",
+      "start": "Démarrer",
+      "completedCheck": "✓ Terminée",
+      "completeTask": "Terminer"
+    },
+    "createTask": {
+      "typeTask": "Tâche",
+      "typeTaskSub": "Action terrain",
+      "typeAppointment": "Rendez-vous",
+      "typeAppointmentSub": "Planifié",
+      "typeTodo": "Liste",
+      "typeTodoSub": "Contrôle",
+      "titleLabel": "Titre",
+      "titleRequiredError": "Veuillez saisir un titre de tâche",
+      "titlePlaceholder": "ex. Réunion d'équipe",
+      "whereLabel": "Lieu",
+      "branchAria": "Site ou filiale",
+      "workspaceTask": "Tâche d'espace",
+      "assigneeAria": "Assignée à",
+      "assignedTo": "Assignée à",
+      "dateTimeLabel": "Date et heure",
+      "pickDayAria": "Choisir un jour",
+      "pickTimeAria": "Choisir une heure",
+      "categoryLabel": "Catégorie",
+      "priorityLabel": "Priorité",
+      "detailsLabel": "Détails",
+      "detailsPlaceholder": "Précisions utiles (facultatif)",
+      "addTask": "Ajouter la tâche",
+      "voiceToast": "Saisie vocale prête sur l'app mobile",
+      "voiceAria": "Saisie vocale",
+      "defaultDescTemplate": "Tâche sur {branch}",
+      "defaultStep1": "Vérifier les prérequis",
+      "defaultStep2": "Exécuter et confirmer",
+      "timeSlots": ["09:30", "11:00", "14:00", "17:00"]
+    },
+    "myTask": {
+      "assignedExecution": "Exécution de tâche assignée",
+      "stepsDoneTemplate": "{done} sur {total} étapes faites",
+      "checklistSteps": "Étapes de contrôle",
+      "executionNote": "Note d'exécution",
+      "addNotePlaceholder": "Ajouter une note terrain...",
+      "saveNoteAria": "Enregistrer la note",
+      "completedCheck": "✓ Terminée",
+      "completeTask": "Terminer la tâche",
+      "reports": "Rapports"
+    },
+    "teamChat": {
+      "info": "Infos",
+      "channelSuffix": "Canal",
+      "membersCountSuffix": "membres",
+      "groupBadge": "Groupe",
+      "tasks": "Tâches",
+      "members": "Membres",
+      "groupMembers": "Membres du groupe",
+      "you": "Vous",
+      "backAria": "Retour",
+      "channelInfoAria": "Infos du canal",
+      "secureChatTitle": "Chat sécurisé",
+      "secureChatDesc": "Protégé en transit et en stockage.",
+      "hideAria": "Masquer",
+      "teamTaskAdded": "Tâche d'équipe ajoutée",
+      "view": "Voir",
+      "typingAria": "Saisie en cours",
+      "emojiAria": "Émoji",
+      "recordingTemplate": "Enregistrement... 0:{seconds}",
+      "voiceNoteTemplate": "🎤 Note vocale ({duration})",
+      "typeMessagePlaceholder": "Écrire un message...",
+      "attachAria": "Joindre ou action rapide",
+      "stopRecordAria": "Arrêter et envoyer la note vocale",
+      "recordAria": "Enregistrer un message vocal",
+      "sendAria": "Envoyer",
+      "sendOrCreate": "Envoyer ou créer",
+      "sendOrCreateSub": "Médias et tâches rapides depuis le chat",
+      "close": "Fermer",
+      "gallery": "Galerie",
+      "camera": "Caméra",
+      "video": "Vidéo",
+      "file": "Fichier",
+      "openedMediaTemplate": "Ouvert : {label}",
+      "quickActions": "Actions rapides",
+      "addTask": "Ajouter tâche",
+      "addAppointment": "Ajouter RDV",
+      "quickReminder": "Rappel rapide",
+      "quickReminderToast": "Rappel rapide activé"
+    },
+    "performance": {
+      "teamIqTitle": "Score Team IQ",
+      "teamIqDesc": "Indice combinant achèvement, répartition de charge et délais sur cette période.",
+      "metricsTitle": "Indicateurs de performance",
+      "completion": "Progrès",
+      "done": "Fait",
+      "open": "Ouvert",
+      "overdue": "Retard",
+      "memberPerformanceTitle": "Performance par membre",
+      "memberOpenSuffix": "ouv.",
+      "exportTitle": "Exporter",
+      "exportDesc": "L'export inclut la période sélectionnée ci-dessus, la détection de conflits et les synthèses récentes.",
+      "exportButton": "Exporter le rapport",
+      "exportToastTemplate": "PDF {industry} exporté ({pct}%)"
+    },
+    "toasts": {
+      "demoReset": "Démo interactive réinitialisée",
+      "taskCompletedKpis": "Tâche terminée — KPI mis à jour !",
+      "reportsAction": "Rapports",
+      "progressUpdated": "Avancement et Team IQ mis à jour",
+      "commentAdded": "Commentaire ajouté",
+      "documentAttached": "Document joint",
+      "reminderUpdated": "Rappels mis à jour",
+      "taskApproved": "Tâche validée et terminée",
+      "cannotDeleteLast": "Impossible de supprimer la dernière tâche",
+      "taskDeleted": "Tâche supprimée",
+      "taskCreatedChat": "Tâche créée et publiée dans le chat",
+      "workspaceSynced": "Espace synchronisé",
+      "allMarkedRead": "Tout marqué comme lu",
+      "newTaskChatTemplate": "Nouvelle tâche assignée : {title}"
+    }
+  }
+}

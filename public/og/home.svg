@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#00070b"/>
+  <circle cx="960" cy="140" r="240" fill="#1ad1d1" fill-opacity="0.1"/>
+  <rect x="72" y="72" width="1056" height="486" rx="32" fill="#001015" stroke="#1ad1d1" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="120" y="165" fill="#1ad1d1" font-family="system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="2">VIAARA TECH</text>
+  <text x="120" y="275" fill="#eef4f7" font-family="system-ui, sans-serif" font-size="56" font-weight="800">Multi-Industry Operations Platform</text>
+  <text x="120" y="345" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="30" font-weight="500">10 Live Interactive Industry Workspaces · AR / EN / FR / ES</text>
+  <rect x="120" y="415" width="320" height="8" rx="4" fill="#1ad1d1"/>
+  <text x="120" y="485" fill="#eef4f7" font-family="system-ui, sans-serif" font-size="24" font-weight="600">Tasks · Approvals · Team Chat · Live Team IQ</text>
+</svg>

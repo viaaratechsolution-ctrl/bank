@@ -1,0 +1,172 @@
+{
+  "name": "Hôtels & Complexes",
+  "shortDesc": "Housekeeping, inspection des chambres, demandes clients et maintenance.",
+  "seo": {
+    "title": "Viaara Tech — Démo Opérations Hôtels & Complexes Touristiques",
+    "description": "Synchronisation instantanée entre Réception, Housekeeping, Maintenance et Conciergerie dans vos hôtels."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Chaque suite inspectée avant l'arrivée du client",
+    "highlight": "au rythme d'un cinq étoiles.",
+    "description": "Explorez les opérations hôtelières à Zamalek, El Gouna et Charm el-Cheikh : remise en état des chambres, contrôles gouvernante, demandes VIP et interventions techniques rapides."
+  },
+  "trySteps": [
+    "Ouvrir la remise en état d'une suite",
+    "Cocher les points d'inspection",
+    "Suivre les délais de préparation"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "Chambres prêtes pour le check-in, demandes clients en cours et file technique."
+    },
+    "tasks": {
+      "title": "Liste des tâches et sites",
+      "description": "Filtrez les tâches entre Zamalek Suites, El Gouna et Charm el-Cheikh."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Numéro de chambre, heure d'arrivée prévue, liste housekeeping et notes techniques."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Envoyez un accueil VIP ou un ticket climatisation urgent dès la réception."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution terrain",
+      "description": "Vue d'exécution gouvernante et technicien avec mise à jour immédiate vers la réception."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Canal unifié reliant Réception, Étages (Housekeeping) et Maintenance."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Rapidité de rotation des chambres, délais demandes clients et performance d'équipe."
+    }
+  },
+  "workspace": {
+    "name": "Azur Resorts Égypte",
+    "subtitle": "Hôtellerie & Opérations Chambres",
+    "aiInsight": "94 % des arrivées anticipées à El Gouna sont prêtes ; traitez le contrôle clim Suite 408.",
+    "quickActionTemplates": [
+      "Inspection suite VIP",
+      "Demande client : lit bébé",
+      "Maintenance clim chambre"
+    ]
+  },
+  "groups": {
+    "all": "Tous",
+    "gouna": "El Gouna",
+    "zamalek": "Zamalek",
+    "sharm": "Charm"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "housekeeping": "Housekeeping",
+    "inspection": "Inspection",
+    "guest": "Demande client",
+    "maintenance": "Ingénierie",
+    "vip": "Arrivée VIP"
+  },
+  "team": {
+    "ht-1": { "name": "Shady El-Menshawy", "role": "Directeur hébergement" },
+    "ht-2": { "name": "Nevin Kamal", "role": "Gouvernante générale" },
+    "ht-3": { "name": "Ing. Hazem Wagih", "role": "Chef ingénieur" },
+    "ht-4": { "name": "Nourhan Adel", "role": "Relations clients" }
+  },
+  "tasks": {
+    "ht-t1": {
+      "title": "Remise en état Suite Lagon VIP 408 — El Gouna",
+      "description": "Ménage approfondi après départ, réassort minibar & linge et installation accueil VIP pour 14:00.",
+      "entityLabel": "Arrivée VIP · 4 nuits",
+      "locationLabel": "Resort El Gouna · Suite 408",
+      "steps": {
+        "hsk1": "Changer le linge et désinfecter la salle de bain spa",
+        "hsk2": "Vérifier minibar et capsules espresso",
+        "hsk3": "Disposer corbeille de fruits et mot d'accueil",
+        "hsk4": "Validation gouvernante et passage en Prête"
+      }
+    },
+    "ht-t2": {
+      "title": "Demande client : Lit bébé & oreillers — Zamalek",
+      "description": "Livrer et installer un lit bébé désinfecté et 2 oreillers orthopédiques Chambre 214 sous 15 min.",
+      "entityLabel": "Famille M. Yehia Allam",
+      "locationLabel": "Hôtel Zamalek · 2e étage",
+      "steps": {
+        "gs1": "Récupérer le lit bébé désinfecté à l'office",
+        "gs2": "Installer en chambre et confirmer avec le client"
+      }
+    },
+    "ht-t3": {
+      "title": "En retard : Bruit climatisation Suite 309 — Charm",
+      "description": "Contrôler les vibrations du ventilateur CVC central et nettoyer le filtre avant la prochaine arrivée.",
+      "entityLabel": "Équipe maintenance",
+      "locationLabel": "Naama Bay · Charm el-Cheikh",
+      "steps": {
+        "ac1": "Inspecter le moteur soufflant et le thermostat",
+        "ac2": "Tester le refroidissement et le niveau sonore"
+      }
+    },
+    "ht-t4": {
+      "title": "Préparation 15 chambres départs — El Gouna",
+      "description": "Nettoyer et remettre en état 15 chambres de l'Aile Est avant l'arrivée d'un groupe en soirée.",
+      "entityLabel": "Équipe étages du matin",
+      "locationLabel": "El Gouna · Aile Est",
+      "steps": {
+        "ew1": "Retirer le linge usagé et refaire les chambres",
+        "ew2": "Vérifier climatisation et éclairage"
+      }
+    },
+    "ht-t5": {
+      "title": "Contrôle chlore et pH piscine principale — Charm",
+      "description": "Relevé matinal de chlore et pH validé conformément aux standards hôteliers.",
+      "entityLabel": "Installations du resort",
+      "locationLabel": "Charm el-Cheikh",
+      "steps": {
+        "pl1": "Tester le taux de chlore et le pH"
+      }
+    },
+    "ht-t6": {
+      "title": "Installation AV salle de réunion Nil — Zamalek",
+      "description": "Installer vidéoprojecteur, sonorisation et pauses café pour réunion d'entreprise.",
+      "entityLabel": "Bureau événements",
+      "locationLabel": "Zamalek",
+      "steps": {
+        "cn1": "Tester l'équipement audiovisuel et les micros"
+      }
+    }
+  },
+  "chat": {
+    "ht-m1": {
+      "text": "L'équipe, arrivée VIP en Suite 408 à 14:00 et demande urgente Chambre 214.",
+      "time": "11:10"
+    },
+    "ht-m2": {
+      "text": "Linge et désinfection terminés en 408 ; accueil VIP et inspection finale à suivre.",
+      "time": "11:14"
+    },
+    "ht-m3": {
+      "time": "11:15"
+    }
+  },
+  "scriptedReplies": [
+    "Lit bébé livré en Chambre 214 — les clients ont salué la réactivité.",
+    "Climatisation Suite 309 réparée et parfaitement silencieuse."
+  ],
+  "kpis": {
+    "k1": { "label": "Chambres prêtes à temps", "trend": "Moy. 28 min" },
+    "k2": { "label": "Délai demandes clients", "trend": "Moins de 15 min" },
+    "k3": { "label": "Résolution technique", "trend": "+9 % plus rapide" }
+  },
+  "notifications": {
+    "ht-n1": { "title": "En retard : réparation clim Suite 309 à Charm", "time": "Il y a 14 min" },
+    "ht-n2": { "title": "Arrivée VIP Suite 408 à El Gouna aujourd'hui", "time": "Il y a 45 min" }
+  }
+}

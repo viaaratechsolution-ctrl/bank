@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "real-estate",
+    "name": "Real Estate",
+    "shortDesc": "Unit sales, handovers, site inspections, and customer care.",
+    "icon": "building2",
+    "seo": {
+      "title": "Viaara Tech — Real Estate Sales & Handover Operations Demo",
+      "description": "Interactive operations workspace for real estate sales, villa handovers, site inspections, and client follow-up.",
+      "ogImage": "/og/real-estate.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "cafes",
+    "name": "Cafés & Coffee Chains",
+    "shortDesc": "Espresso calibration, HACCP hygiene, FIFO stock, and B2B orders.",
+    "icon": "coffee",
+    "seo": {
+      "title": "Viaara Tech — Cafés & Coffee Chains Operations Demo",
+      "description": "Daily operations workspace for coffee chains: HACCP & FIFO audits, espresso calibration, e-store fulfillment, and corporate orders.",
+      "ogImage": "/og/cafes.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "clinics",
+    "name": "Hospitals & Clinics",
+    "shortDesc": "Equipment sterilization, patient follow-up, lab results, infection control.",
+    "icon": "stethoscope",
+    "seo": {
+      "title": "Viaara Tech — Hospitals & Clinic Chains Operations Demo",
+      "description": "Daily clinical operations for sterilization, infection control, lab turnaround, and patient follow-up across branches.",
+      "ogImage": "/og/clinics.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "salons",
+    "name": "Beauty Salons & Spas",
+    "shortDesc": "Appointment confirmations, product stock, hygiene checks, staff rosters.",
+    "icon": "sparkles",
+    "seo": {
+      "title": "Viaara Tech — Women’s Salons & Beauty Centers Operations Demo",
+      "description": "Streamline client confirmations, hair & skincare stock, tool sanitization, and stylist schedules across salon branches.",
+      "ogImage": "/og/salons.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "restaurants",
+    "name": "Restaurants & Cloud Kitchens",
+    "shortDesc": "Kitchen hygiene, prep lines, supplier receiving, and waste tracking.",
+    "icon": "utensils",
+    "seo": {
+      "title": "Viaara Tech — Restaurants & Cloud Kitchens Operations Demo",
+      "description": "Run kitchen hygiene checks, prep stations, supplier receiving, and food waste tracking across dine-in & cloud kitchens.",
+      "ogImage": "/og/restaurants.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "schools",
+    "name": "Schools & Training",
+    "shortDesc": "Admissions, attendance, parent follow-up, exams, and maintenance.",
+    "icon": "graduationCap",
+    "seo": {
+      "title": "Viaara Tech — Schools & Training Centers Operations Demo",
+      "description": "Coordinate student admissions, attendance alerts, parent follow-up, exam prep, and campus facility requests.",
+      "ogImage": "/og/schools.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "hotels",
+    "name": "Hotels & Resorts",
+    "shortDesc": "Housekeeping, room inspection, guest requests, and maintenance.",
+    "icon": "hotel",
+    "seo": {
+      "title": "Viaara Tech — Hotels & Resorts Operations Demo",
+      "description": "Instant sync between Front Desk, Housekeeping, Engineering, and Guest Services across Egyptian resorts.",
+      "ogImage": "/og/hotels.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "facility-management",
+    "name": "Facility & Maintenance",
+    "shortDesc": "Work orders, field visits, spare parts, and SLA compliance.",
+    "icon": "wrench",
+    "seo": {
+      "title": "Viaara Tech — Facility & Maintenance Companies Operations Demo",
+      "description": "Dispatch work orders, track field visits, manage spare parts, and enforce SLA compliance across commercial sites.",
+      "ogImage": "/og/facility-management.svg"
+    },
+    "taskCount": 6
+  },
+  {
+    "slug": "insurance",
+    "name": "Insurance Companies",
+    "shortDesc": "Claims review, field inspections, policy renewals, and policyholder care.",
+    "icon": "shieldCheck",
+    "seo": {
+      "title": "Viaara Tech — Insurance Companies Operations Demo",
+      "description": "Streamline insurance claims processing, field loss inspections, policy renewals, and policyholder complaint resolution across branches.",
+      "ogImage": "/og/insurance.svg"
+    },
+    "taskCount": 8
+  },
+  {
+    "slug": "banks",
+    "name": "Banks",
+    "shortDesc": "Account onboarding, loan files, ATM service, and KYC verification.",
+    "icon": "landmark",
+    "seo": {
+      "title": "Viaara Tech — Banks Operations Demo",
+      "description": "Coordinate branch account onboarding, loan document review, ATM field maintenance, customer complaints, and daily branch checklists.",
+      "ogImage": "/og/banks.svg"
+    },
+    "taskCount": 8
+  }
+]

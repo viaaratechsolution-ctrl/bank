@@ -1,0 +1,174 @@
+{
+  "name": "Restaurantes y Cocinas Ocultas",
+  "shortDesc": "Higiene en cocina, líneas de preparación, proveedores y merma.",
+  "seo": {
+    "title": "Viaara Tech — Demo para Restaurantes y Cocinas Ocultas",
+    "description": "Controla higiene en cocina, estaciones de preparación, recepción de proveedores y merma en salón y dark kitchens."
+  },
+  "hero": {
+    "label": "Experiencia interactiva en vivo",
+    "title": "Controla cada línea de cocina y merma",
+    "highlight": "antes de la hora pico.",
+    "description": "Prueba la operación de restaurantes y cocinas ocultas en Maadi, Nasr City y Tagamoa: recepción de cárnicos, auditorías de higiene y registro diario de desperdicio."
+  },
+  "trySteps": [
+    "Abre la auditoría de cocina",
+    "Revisa recepción y mise en place",
+    "Sigue los KPI de merma y calidad"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Resumen y panel general",
+      "description": "Preparación del turno matutino, entregas de proveedores y balance diario de merma."
+    },
+    "tasks": {
+      "title": "Lista de tareas y sucursales",
+      "description": "Filtra operaciones de cocina entre Maadi, Nasr City y Tagamoa."
+    },
+    "task-details": {
+      "title": "Detalle y pasos de la tarea",
+      "description": "Verifica temperaturas internas de carne, facturas y pasos por estación."
+    },
+    "create-task": {
+      "title": "Crear y asignar tarea",
+      "description": "Asigna preparación de línea caliente, conteo de merma o limpieza de campanas."
+    },
+    "my-task": {
+      "title": "Mis tareas y ejecución",
+      "description": "Checklist práctico para chef ejecutivo y receptor para validar controles rápidos."
+    },
+    "team-chat": {
+      "title": "Canal de chat de equipo",
+      "description": "Canal en vivo que conecta cocina central, sucursales y compras."
+    },
+    "performance": {
+      "title": "Desempeño y Team IQ",
+      "description": "Cumplimiento de higiene, agilidad de preparación y reducción de merma."
+    }
+  },
+  "workspace": {
+    "name": "Cocinas El-Mazaq",
+    "subtitle": "Cocina Central y Sucursales",
+    "aiInsight": "La merma vegetal en Nasr City bajó un 22 % esta semana; revisa recepción cárnica en Maadi.",
+    "quickActionTemplates": [
+      "Control de higiene pre-servicio",
+      "Recepción de cárnicos frescos",
+      "Registro de merma al cierre"
+    ]
+  },
+  "groups": {
+    "all": "Todas",
+    "maadi": "Maadi",
+    "nasr-city": "Nasr City",
+    "tagamoa": "Tagamoa"
+  },
+  "statuses": {
+    "all": "Todas",
+    "in-progress": "Activas",
+    "completed": "Hechas",
+    "pending": "Pendientes"
+  },
+  "categories": {
+    "hygiene": "Higiene",
+    "prep": "Preparación",
+    "receiving": "Recepción",
+    "waste": "Merma",
+    "equip": "Equipos"
+  },
+  "team": {
+    "rs-1": { "name": "Chef Walid Samy", "role": "Chef ejecutivo" },
+    "rs-2": { "name": "Mostafa Badr", "role": "Líder cocina oculta" },
+    "rs-3": { "name": "Eman Abdelhamid", "role": "Calidad alimentaria" },
+    "rs-4": { "name": "Ramy Galal", "role": "Recepción e inventario" }
+  },
+  "tasks": {
+    "rs-t1": {
+      "title": "Auditoría de higiene y línea — Maadi",
+      "description": "Verificar tablas por color, temperaturas de cámaras frigoríficas y desinfección de planchas antes del almuerzo.",
+      "entityLabel": "Líneas caliente y fría",
+      "locationLabel": "Maadi · Cocina principal",
+      "steps": {
+        "kh1": "Registrar temperaturas de cámaras y congeladores",
+        "kh2": "Medir concentración ppm de sanitizante vegetal",
+        "kh3": "Verificar cuchillos y tablas codificados por color",
+        "kh4": "Firmar hoja QA antes de hora pico"
+      }
+    },
+    "rs-t2": {
+      "title": "Recepción de carnes y aves — Nasr City",
+      "description": "Medir temperatura del camión (< 4 °C), pesos netos y sellado al vacío antes de almacenar.",
+      "entityLabel": "Proveedor Delta Meats",
+      "locationLabel": "Abbas El-Akkad · Nasr City",
+      "steps": {
+        "rc1": "Medir temperatura interna con sonda (0–3 °C)",
+        "rc2": "Verificar peso contra factura",
+        "rc3": "Etiquetar fechas y guardar en cámara"
+      }
+    },
+    "rs-t3": {
+      "title": "Línea de preparación delivery — Tagamoa",
+      "description": "Porcionar salsas de la casa y preparar empaques térmicos para la demanda nocturna de apps.",
+      "entityLabel": "Línea de despacho y empaque",
+      "locationLabel": "Tagamoa · Cocina Oculta",
+      "steps": {
+        "pr1": "Porcionar salsas según gramaje estándar",
+        "pr2": "Preparar sellos inviolables para entrega"
+      }
+    },
+    "rs-t4": {
+      "title": "Atrasada: Registro diario de merma — Maadi",
+      "description": "Pesar y clasificar recortes y producto no vendido para ajustar la producción de mañana.",
+      "entityLabel": "Control de costos",
+      "locationLabel": "Maadi",
+      "steps": {
+        "ws1": "Pesar merma de preparación y devoluciones",
+        "ws2": "Ajustar tabla de producción del día siguiente"
+      }
+    },
+    "rs-t5": {
+      "title": "Limpieza de filtros y trampa de grasa",
+      "description": "Filtros desengrasados y boquillas contra incendio inspeccionadas en Nasr City.",
+      "entityLabel": "Mantenimiento de seguridad",
+      "locationLabel": "Nasr City",
+      "steps": {
+        "eq1": "Remojar y desengrasar filtros de campana",
+        "eq2": "Subir foto de cierre completado"
+      }
+    },
+    "rs-t6": {
+      "title": "Calibración de hornos combinados — Tagamoa",
+      "description": "Verificar sondas de vapor y temperatura en hornos de la cocina oculta.",
+      "entityLabel": "Técnicos de cocina",
+      "locationLabel": "Tagamoa",
+      "steps": {
+        "ov1": "Verificar temperatura real de cavidad"
+      }
+    }
+  },
+  "chat": {
+    "rs-m1": {
+      "text": "Equipo, enfóquense hoy en recepción de carnes en Nasr City y auditoría en Maadi antes del mediodía.",
+      "time": "09:10"
+    },
+    "rs-m2": {
+      "text": "Cámaras de Maadi en 2 °C; revisando ahora las estaciones por color.",
+      "time": "09:14"
+    },
+    "rs-m3": {
+      "time": "09:15"
+    }
+  },
+  "scriptedReplies": [
+    "Camión de carnes llegó a 1,8 °C; pesos netos coinciden al 100 % con la factura.",
+    "La cocina oculta de Tagamoa está lista para el turno nocturno de envíos."
+  ],
+  "kpis": {
+    "k1": { "label": "Higiene en cocina", "trend": "+3 % esta semana" },
+    "k2": { "label": "Control de merma", "trend": "22 % menos merma" },
+    "k3": { "label": "Listo pre-hora pico", "trend": "A tiempo" }
+  },
+  "notifications": {
+    "rs-n1": { "title": "Atrasada: registro diario de merma en Maadi", "time": "Hace 20 min" },
+    "rs-n2": { "title": "Entrega de cárnicos llegó a Nasr City", "time": "Hace 35 min" }
+  }
+}

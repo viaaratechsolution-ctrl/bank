@@ -1,0 +1,208 @@
+{
+  "name": "Compagnies d'assurance",
+  "shortDesc": "Gestion des sinistres, expertises terrain, renouvellements et réclamations.",
+  "seo": {
+    "title": "Viaara Tech — Démo Opérations Compagnies d'assurance",
+    "description": "Fluidifiez gestion des sinistres, expertises sur site, renouvellements de polices et traitement des réclamations assurés."
+  },
+  "hero": {
+    "label": "Expérience interactive en direct",
+    "title": "Accélérez vos sinistres et renouvellements de polices",
+    "highlight": "avec une visibilité claire par agence.",
+    "description": "Testez les flux d'assurance à Nasr City, Smart Village, Alexandrie et au Centre d'appels : sinistres auto et santé, expertises terrain, renouvellements et suivi des réclamations."
+  },
+  "trySteps": [
+    "Ouvrir un sinistre ou une expertise",
+    "Valider les étapes de contrôle",
+    "Suivre les indicateurs démo"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Aperçu et tableau de bord",
+      "description": "Synthèse des sinistres ouverts, expertises du jour et avancement des équipes."
+    },
+    "tasks": {
+      "title": "Liste des tâches et sites",
+      "description": "Filtrez les dossiers par site (Nasr City, Smart Village, Alexandrie, Centre d'appels) ou statut."
+    },
+    "task-details": {
+      "title": "Détails et étapes de la tâche",
+      "description": "Consultez pièces du dossier, points de contrôle et notes d'expertise pas à pas."
+    },
+    "create-task": {
+      "title": "Créer et assigner une tâche",
+      "description": "Créez une revue de sinistre, un renouvellement ou une expertise terrain en quelques secondes."
+    },
+    "my-task": {
+      "title": "Mes tâches et exécution terrain",
+      "description": "Écran d'exécution dédié aux experts terrain et gestionnaires de renouvellement."
+    },
+    "team-chat": {
+      "title": "Canal de discussion d'équipe",
+      "description": "Canal direct reliant Gestion Sinistres, Experts Terrain et Centre d'appels."
+    },
+    "performance": {
+      "title": "Performance et Team IQ",
+      "description": "Indicateurs démo pour sinistres traités, délai moyen de règlement et renouvellements."
+    }
+  },
+  "workspace": {
+    "name": "Groupe Delta Assurance",
+    "subtitle": "Sinistres & Gestion Polices",
+    "aiInsight": "Le devis du sinistre auto de Nasr City est prêt ; traitez en priorité l'escalade santé du Centre d'appels.",
+    "quickActionTemplates": [
+      "Revue nouveau sinistre auto",
+      "Planifier expertise terrain",
+      "Suivi renouvellement police"
+    ]
+  },
+  "groups": {
+    "all": "Tous",
+    "nasr-city": "Nasr City",
+    "smart-village": "Smart Village",
+    "alexandria": "Alexandrie",
+    "call-center": "Centre d'appels"
+  },
+  "statuses": {
+    "all": "Toutes",
+    "in-progress": "En cours",
+    "completed": "Terminées",
+    "pending": "En attente"
+  },
+  "categories": {
+    "claims": "Sinistres",
+    "renewals": "Renouvellements",
+    "inspection": "Expertise",
+    "complaints": "Réclamations",
+    "compliance": "Vérification"
+  },
+  "team": {
+    "ins-1": { "name": "Tarek El-Shenawy", "role": "Resp. règlement sinistres" },
+    "ins-2": { "name": "Yasmine El-Gamal", "role": "Experte sinistres terrain" },
+    "ins-3": { "name": "Sherif Abdelhalim", "role": "Resp. renouvellements" },
+    "ins-4": { "name": "Nada El-Feky", "role": "Resp. relation assurés" }
+  },
+  "tasks": {
+    "ins-t1": {
+      "title": "Revue sinistre auto #2041",
+      "description": "Rapprocher constat d'accident et devis du réparateur agréé avant validation du règlement à l'agence de Nasr City.",
+      "entityLabel": "Ing. Hossam Refaat",
+      "locationLabel": "Nasr City · Bureau Sinistres",
+      "steps": {
+        "ic1": "Vérifier validité de la police à la date du sinistre",
+        "ic2": "Examiner photos des dommages et rapport d'expertise",
+        "ic3": "Valider le devis pièces et main-d'œuvre",
+        "ic4": "Émettre l'avis de règlement à l'assuré"
+      },
+      "attachments": {
+        "insa1": "Rapport_Expertise_2041.pdf"
+      }
+    },
+    "ins-t2": {
+      "title": "Expertise collision sur site — Smart Village",
+      "description": "Visite sur site à Smart Village pour relever les dommages et joindre les photos d'expertise.",
+      "entityLabel": "Flotte Nile Transit",
+      "locationLabel": "Smart Village · Porte 4",
+      "steps": {
+        "ii1": "Photographier numéro de châssis et impacts",
+        "ii2": "Estimer les pièces préliminaires à remplacer",
+        "ii3": "Déposer la fiche d'expertise signée"
+      },
+      "comments": {
+        "insc1": {
+          "author": "Yasmine El-Gamal",
+          "text": "Arrivée sur site et photos initiales enregistrées ; finalisation du constat en cours.",
+          "time": "10:15"
+        }
+      }
+    },
+    "ins-t3": {
+      "title": "Suivi renouvellement flotte — Smart Village",
+      "description": "Actualiser la liste des véhicules et envoyer l'offre de renouvellement 10 jours avant l'échéance.",
+      "entityLabel": "Delta Supply Co.",
+      "locationLabel": "Smart Village",
+      "steps": {
+        "ir1": "Vérifier l'historique des sinistres annuels",
+        "ir2": "Envoyer le devis et l'échéancier de renouvellement"
+      }
+    },
+    "ins-t4": {
+      "title": "En retard : Escalade accord médical différé",
+      "description": "Traiter la réclamation d'une assurée sur un délai d'accord d'imagerie médicale et la rappeler.",
+      "entityLabel": "Mme Salwa Mahmoud",
+      "locationLabel": "Centre d'appels · Réclamations",
+      "steps": {
+        "ip1": "Coordonner avec le plateau des accords médicaux",
+        "ip2": "Émettre l'accord et clore la réclamation par appel"
+      }
+    },
+    "ins-t5": {
+      "title": "Police santé groupe renouvelée — Alexandrie",
+      "description": "Liste des bénéficiaires validée et cartes santé numériques émises pour le client d'Alexandrie.",
+      "entityLabel": "Mediterranean Trading",
+      "locationLabel": "Alexandrie · Smouha",
+      "steps": {
+        "ix1": "Confirmer liste des assurés et niveaux de garantie",
+        "ix2": "Activer les cartes numériques et archiver"
+      }
+    },
+    "ins-t6": {
+      "title": "Contrôle pièces nouvel assuré — Alexandrie",
+      "description": "Vérifier pièce d'identité, carte grise du véhicule et formulaire de souscription signé.",
+      "entityLabel": "Mazen Fathy",
+      "locationLabel": "Alexandrie · Agence Raml",
+      "steps": {
+        "id1": "Contrôler carte grise et pièce d'identité",
+        "id2": "Valider l'archivage numérique du dossier"
+      }
+    },
+    "ins-t7": {
+      "title": "Rapport hebdo délais sinistres — Nasr City",
+      "description": "Compiler le bilan des dossiers clos et ouverts à Nasr City pour la revue hebdomadaire.",
+      "entityLabel": "Opérations Sinistres",
+      "locationLabel": "Nasr City · Centre Principal",
+      "steps": {
+        "iw1": "Lister les dossiers ouverts depuis plus de 48 h",
+        "iw2": "Partager le bilan au superviseur régional"
+      }
+    },
+    "ins-t8": {
+      "title": "Audit qualité plateau accords médicaux",
+      "description": "Contrôler les modèles de réponses quotidiennes aux assurés au Centre d'appels.",
+      "entityLabel": "Équipe Accords Médicaux",
+      "locationLabel": "Centre d'appels",
+      "steps": {
+        "iq1": "Approuver la liste de réponses standardisée"
+      }
+    }
+  },
+  "chat": {
+    "ins-m1": {
+      "text": "Bonjour l'équipe — finalisons aujourd'hui le sinistre auto #2041 et l'escalade du Centre d'appels.",
+      "time": "09:10"
+    },
+    "ins-m2": {
+      "text": "Photos des dommages prises à Smart Village ; fiche d'expertise en cours de dépôt.",
+      "time": "09:18"
+    },
+    "ins-m3": {
+      "time": "09:20"
+    }
+  },
+  "scriptedReplies": [
+    "Accord médical émis pour la réclamation #412 ; assurée informée et ticket clos.",
+    "Le client d'Alexandrie a retourné le bordereau signé prêt pour activation."
+  ],
+  "kpis": {
+    "k1": { "label": "Sinistres traités", "trend": "Données démo" },
+    "k2": { "label": "Délai moyen règlement", "trend": "Données démo" },
+    "k3": { "label": "Renouvellements faits", "trend": "Données démo" },
+    "k4": { "label": "Réclamations ouvertes", "trend": "Données démo" }
+  },
+  "notifications": {
+    "ins-n1": { "title": "En retard : escalade accord médical #412", "time": "Il y a 12 min" },
+    "ins-n2": { "title": "Photos déposées pour expertise Smart Village #309", "time": "Il y a 28 min" },
+    "ins-n3": { "title": "Sinistre auto #2041 en attente de validation devis", "time": "Il y a 55 min" },
+    "ins-n4": { "title": "Renouvellement flotte #512 prévu demain", "time": "Il y a 2 h" }
+  }
+}

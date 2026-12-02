@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viaara Tech — Field Teams & Operations Management Platform for All Sectors</title>
+    <meta
+      name="description"
+      content="An all-in-one operations platform for managing tasks, approvals, team communication, and live performance metrics across 10 sectors."
+    />
+    <meta
+      property="og:title"
+      content="Viaara Tech — Field Teams & Operations Management Platform for All Sectors"
+    />
+    <meta
+      property="og:description"
+      content="An all-in-one operations platform for managing tasks, approvals, team communication, and live performance metrics across 10 sectors."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://zeky-workspace-by-viaara-tech.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://zeky-workspace-by-viaara-tech.vercel.app/og/home.svg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Viaara Tech — Field Teams & Operations Management Platform for All Sectors"
+    />
+    <meta
+      name="twitter:description"
+      content="An all-in-one operations platform for managing tasks, approvals, team communication, and live performance metrics across 10 sectors."
+    />
+    <meta
+      name="twitter:image"
+      content="https://zeky-workspace-by-viaara-tech.vercel.app/og/home.svg"
+    />
+    <script>
+      (function () {
+        var doc = document.documentElement;
+        try {
+          var saved = localStorage.getItem('viaara-theme');
+          var preferred =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+          var theme = saved === 'light' || saved === 'dark' ? saved : preferred;
+          doc.dataset.theme = theme;
+          doc.classList.add('theme-preload');
+
+          var small = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
+          var cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 8;
+          var mem = typeof navigator.deviceMemory === 'number' ? navigator.deviceMemory : 8;
+          doc.dataset.lite = small || cores <= 4 || mem <= 4 ? 'true' : 'false';
+        } catch (e) {
+          doc.dataset.theme = 'dark';
+          doc.classList.add('theme-preload');
+          doc.dataset.lite = 'false';
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/webp" href="/brand/viaara-logo-160.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

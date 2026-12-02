@@ -1,0 +1,208 @@
+{
+  "name": "Compañías de seguros",
+  "shortDesc": "Gestión de siniestros, inspecciones, renovaciones de pólizas y reclamos.",
+  "seo": {
+    "title": "Viaara Tech — Demo de Operaciones para Compañías de Seguros",
+    "description": "Agiliza siniestros, peritajes en campo, renovaciones de pólizas y resolución de quejas de asegurados por sucursal."
+  },
+  "hero": {
+    "label": "Experiencia interactiva en vivo",
+    "title": "Agiliza siniestros y renovaciones de pólizas",
+    "highlight": "con visibilidad clara por sucursal.",
+    "description": "Explora flujos aseguradores en Nasr City, Smart Village, Alejandría y Call Center: revisión de siniestros auto y médicos, peritajes en campo, renovaciones y atención a reclamos."
+  },
+  "trySteps": [
+    "Abre un siniestro o peritaje",
+    "Marca pasos de revisión",
+    "Consulta métricas demo en vivo"
+  ],
+  "tabs": {
+    "home": {
+      "title": "Resumen y panel general",
+      "description": "Resumen de siniestros abiertos, inspecciones programadas y avance de ajustadores."
+    },
+    "tasks": {
+      "title": "Lista de tareas y sucursales",
+      "description": "Filtra flujos por sucursal (Nasr City, Smart Village, Alejandría, Call Center) o estado."
+    },
+    "task-details": {
+      "title": "Detalle y pasos de la tarea",
+      "description": "Revisa documentos del siniestro, pasos de verificación y notas de ajuste paso a paso."
+    },
+    "create-task": {
+      "title": "Crear y asignar tarea",
+      "description": "Crea una revisión de siniestro, renovación o inspección de campo en segundos."
+    },
+    "my-task": {
+      "title": "Mis tareas y ejecución",
+      "description": "Pantalla de ejecución para ajustadores y líderes de renovación."
+    },
+    "team-chat": {
+      "title": "Canal de chat de equipo",
+      "description": "Canal directo entre Siniestros, Peritos en Campo y Call Center."
+    },
+    "performance": {
+      "title": "Desempeño y Team IQ",
+      "description": "Métricas demo de siniestros atendidos, tiempo promedio de cierre y renovaciones."
+    }
+  },
+  "workspace": {
+    "name": "Grupo Delta Seguros",
+    "subtitle": "Operación de Siniestros y Pólizas",
+    "aiInsight": "El presupuesto del siniestro auto en Nasr City está listo para revisión; prioriza el caso médico del Call Center.",
+    "quickActionTemplates": [
+      "Revisar nuevo siniestro auto",
+      "Agendar inspección en campo",
+      "Seguimiento de renovación"
+    ]
+  },
+  "groups": {
+    "all": "Todos",
+    "nasr-city": "Nasr City",
+    "smart-village": "Smart Village",
+    "alexandria": "Alejandría",
+    "call-center": "Call Center"
+  },
+  "statuses": {
+    "all": "Todas",
+    "in-progress": "Activas",
+    "completed": "Hechas",
+    "pending": "Pendientes"
+  },
+  "categories": {
+    "claims": "Siniestros",
+    "renewals": "Renovaciones",
+    "inspection": "Inspección",
+    "complaints": "Quejas",
+    "compliance": "Verificación"
+  },
+  "team": {
+    "ins-1": { "name": "Tarek El-Shenawy", "role": "Gerente de siniestros" },
+    "ins-2": { "name": "Yasmine El-Gamal", "role": "Perita ajustadora de campo" },
+    "ins-3": { "name": "Sherif Abdelhalim", "role": "Líder de renovaciones" },
+    "ins-4": { "name": "Nada El-Feky", "role": "Líder atención asegurados" }
+  },
+  "tasks": {
+    "ins-t1": {
+      "title": "Revisión siniestro auto #2041",
+      "description": "Cotejar parte del incidente con presupuesto del taller autorizado antes de liberar el cierre en sucursal Nasr City.",
+      "entityLabel": "Ing. Hossam Refaat",
+      "locationLabel": "Nasr City · Mesa de Siniestros",
+      "steps": {
+        "ic1": "Verificar vigencia de póliza en fecha del evento",
+        "ic2": "Revisar fotos de daños y notas de inspección",
+        "ic3": "Aprobar presupuesto de piezas y mano de obra",
+        "ic4": "Emitir aviso de liquidación al asegurado"
+      },
+      "attachments": {
+        "insa1": "Informe_Inspeccion_2041.pdf"
+      }
+    },
+    "ins-t2": {
+      "title": "Inspección de colisión en campo — Smart Village",
+      "description": "Acudir al sitio en Smart Village para registrar daños y cargar evidencia fotográfica.",
+      "entityLabel": "Flota Nile Transit",
+      "locationLabel": "Smart Village · Puerta 4",
+      "steps": {
+        "ii1": "Fotografiar número de serie y zona de impacto",
+        "ii2": "Registrar evaluación preliminar de piezas",
+        "ii3": "Subir hoja de inspección firmada"
+      },
+      "comments": {
+        "insc1": {
+          "author": "Yasmine El-Gamal",
+          "text": "Llegada al sitio y fotos iniciales cargadas; completando hoja de peritaje.",
+          "time": "10:15"
+        }
+      }
+    },
+    "ins-t3": {
+      "title": "Renovación de póliza de flotilla — Smart Village",
+      "description": "Actualizar padrón vehicular y enviar cotización anual 10 días antes del vencimiento.",
+      "entityLabel": "Delta Supply Co.",
+      "locationLabel": "Smart Village",
+      "steps": {
+        "ir1": "Revisar historial de siniestros del año previo",
+        "ir2": "Enviar cotización de renovación y calendario"
+      }
+    },
+    "ins-t4": {
+      "title": "Atrasada: Escalamiento de pase médico demorado",
+      "description": "Resolver queja de asegurada por demora en autorización de estudio médico y confirmar por teléfono.",
+      "entityLabel": "Sra. Salwa Mahmoud",
+      "locationLabel": "Call Center · Atención",
+      "steps": {
+        "ip1": "Coordinar con mesa de autorizaciones médicas",
+        "ip2": "Emitir pase autorizado y cerrar caso con cliente"
+      }
+    },
+    "ins-t5": {
+      "title": "Póliza médica grupal renovada — Alejandría",
+      "description": "Padrón de asegurados validado y credenciales digitales emitidas para cuenta grupal en Alejandría.",
+      "entityLabel": "Mediterranean Trading",
+      "locationLabel": "Alejandría · Smouha",
+      "steps": {
+        "ix1": "Confirmar listado de titulares y coberturas",
+        "ix2": "Activar credenciales digitales y archivar"
+      }
+    },
+    "ins-t6": {
+      "title": "Validación documental de asegurado — Alejandría",
+      "description": "Verificar identificación oficial, tarjeta de circulación del vehículo y solicitud firmada.",
+      "entityLabel": "Mazen Fathy",
+      "locationLabel": "Alejandría · Sucursal Raml",
+      "steps": {
+        "id1": "Cotejar datos de licencia e identificación",
+        "id2": "Aprobar archivo digital del expediente"
+      }
+    },
+    "ins-t7": {
+      "title": "Reporte semanal de tiempos de cierre — Nasr City",
+      "description": "Consolidar resumen de siniestros cerrados y abiertos en Nasr City para revisión semanal.",
+      "entityLabel": "Operación de Siniestros",
+      "locationLabel": "Nasr City · Sede Principal",
+      "steps": {
+        "iw1": "Listar siniestros abiertos con más de 48 horas",
+        "iw2": "Enviar resumen al supervisor de zona"
+      }
+    },
+    "ins-t8": {
+      "title": "Auditoría de respuestas médicas — Call Center",
+      "description": "Revisar plantillas diarias de respuesta a asegurados en el Call Center para mayor claridad.",
+      "entityLabel": "Mesa Médica",
+      "locationLabel": "Call Center",
+      "steps": {
+        "iq1": "Aprobar guía actualizada de respuestas"
+      }
+    }
+  },
+  "chat": {
+    "ins-m1": {
+      "text": "Buenos días equipo — cerremos hoy el siniestro auto #2041 y el caso demorado del Call Center.",
+      "time": "09:10"
+    },
+    "ins-m2": {
+      "text": "Fotos de daños tomadas en Smart Village; subiendo acta de inspección en breve.",
+      "time": "09:18"
+    },
+    "ins-m3": {
+      "time": "09:20"
+    }
+  },
+  "scriptedReplies": [
+    "Pase médico autorizado para el caso #412; asegurada notificada y ticket cerrado.",
+    "El cliente de Alejandría devolvió el padrón firmado listo para activación."
+  ],
+  "kpis": {
+    "k1": { "label": "Siniestros procesados", "trend": "Datos demo" },
+    "k2": { "label": "Tiempo prom. liquidación", "trend": "Datos demo" },
+    "k3": { "label": "Renovaciones completadas", "trend": "Datos demo" },
+    "k4": { "label": "Quejas abiertas", "trend": "Datos demo" }
+  },
+  "notifications": {
+    "ins-n1": { "title": "Atrasada: autorización médica demorada #412", "time": "Hace 12 min" },
+    "ins-n2": { "title": "Fotos cargadas en inspección Smart Village #309", "time": "Hace 28 min" },
+    "ins-n3": { "title": "Siniestro auto #2041 espera aprobación de presupuesto", "time": "Hace 55 min" },
+    "ins-n4": { "title": "Renovación de flotilla #512 vence mañana", "time": "Hace 2 h" }
+  }
+}
