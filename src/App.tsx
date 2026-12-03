@@ -19,6 +19,7 @@ import { supportsViewTransitions, useMotionProfile } from './utils/motion';
 import { applyRouteSeo } from './utils/seo';
 
 const IndustryPage = lazy(() => import('./pages/IndustryPage'));
+const CueEditorPage = lazy(() => import('./pages/CueEditorPage'));
 const Footer = lazy(() => import('./components/Footer'));
 
 function normalizePathname(pathname: string): string {
@@ -284,7 +285,29 @@ export default function App() {
   const useNativeVT = supportsViewTransitions() && !minimalTransitions;
 
   // Apply dynamic per-route SEO meta tags & JSON-LD immediately from active locale bundle
+  // When ?page=cue-editor is open, enforce noindex and skip public SEO overwrites.
   useEffect(() => {
+    if (tourUrlOptions.isCueEditor) {
+      if (typeof document !== 'undefined') {
+        document.title = 'Cue Editor — Internal Tool';
+        let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+        if (!robotsMeta) {
+          robotsMeta = document.createElement('meta');
+          robotsMeta.setAttribute('name', 'robots');
+          document.head.appendChild(robotsMeta);
+        }
+        robotsMeta.setAttribute('content', 'noindex, nofollow');
+      }
+      return;
+    }
+
+    if (typeof document !== 'undefined') {
+      const robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      if (robotsMeta && robotsMeta.getAttribute('content') === 'noindex, nofollow') {
+        robotsMeta.remove();
+      }
+    }
+
     if (activeSummary) {
       applyRouteSeo({
         title: activeSummary.seo.title,
@@ -303,7 +326,22 @@ export default function App() {
         lang,
       });
     }
-  }, [activeSummary, validSlug, lang, t.seo.homeTitle, t.seo.homeDescription]);
+  }, [
+    activeSummary,
+    lang,
+    t.seo.homeDescription,
+    t.seo.homeTitle,
+    tourUrlOptions.isCueEditor,
+    validSlug,
+  ]);
+
+  if (tourUrlOptions.isCueEditor) {
+    return (
+      <Suspense fallback={<IndustryPageFallback />}>
+        <CueEditorPage />
+      </Suspense>
+    );
+  }
 
   const dirSign = (isRtl ? -1 : 1) * (navDirection === 'forward' ? 1 : -1);
   const resolvedIndustry =

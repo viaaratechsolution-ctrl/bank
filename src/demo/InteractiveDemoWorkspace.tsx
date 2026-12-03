@@ -1,16 +1,18 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronLeft,
   ChevronRight,
   Maximize2,
   Minimize2,
+  Pause,
+  Play,
   RotateCcw,
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { formatTemplate } from '../i18n/loadLocale';
-import { formatCurrentClockTime } from '../utils/dates';
+import { formatCurrentClockTime, formatNumberLocale } from '../utils/dates';
 import { TAB_ICONS } from '../utils/icons';
 import { useMotionProfile } from '../utils/motion';
 import { DemoBottomNav } from './components/DemoBottomNav';
@@ -29,9 +31,62 @@ import {
 import { TourControlsBar } from './tour/TourControlsBar';
 import { TourCoverageReport } from './tour/TourCoverageReport';
 import { TourCursor } from './tour/TourCursor';
-import { TourUrlOptions } from './tour/tourTypes';
-import { parseTourUrlOptions } from './tour/tourUrlParams';
+import { TOUR_SCRIPT } from './tour/tourScript';
+import { buildTourSnapshotBeforeStep, clearTourSnapshotCache } from './tour/tourStateBuilder';
+import { TourUiCheckpoint, TourUrlOptions } from './tour/tourTypes';
+import { formatTwoDigitsLocale, parseTourUrlOptions } from './tour/tourUrlParams';
 import { useBanksTour } from './tour/useBanksTour';
+
+const CARD_NAV_LABELS = {
+  ar: {
+    prevStep: 'الخطوة السابقة',
+    nextStep: 'الخطوة التالية',
+    play: 'تشغيل',
+    pause: 'إيقاف مؤقت',
+    replayStep: 'إعادة هذه الخطوة',
+    stepTooltipPrefix: 'خطوة',
+    kbdStep: 'الخطوة',
+    kbdChapter: 'القسم',
+    kbdPlayPause: 'تشغيل/إيقاف',
+    kbdReplay: 'إعادة الخطوة',
+  },
+  en: {
+    prevStep: 'Previous step',
+    nextStep: 'Next step',
+    play: 'Play',
+    pause: 'Pause',
+    replayStep: 'Replay this step',
+    stepTooltipPrefix: 'Step',
+    kbdStep: 'Step',
+    kbdChapter: 'Chapter',
+    kbdPlayPause: 'Play/Pause',
+    kbdReplay: 'Replay',
+  },
+  fr: {
+    prevStep: 'Étape précédente',
+    nextStep: 'Étape suivante',
+    play: 'Lire',
+    pause: 'Pause',
+    replayStep: 'Rejouer cette étape',
+    stepTooltipPrefix: 'Étape',
+    kbdStep: 'Étape',
+    kbdChapter: 'Chapitre',
+    kbdPlayPause: 'Lire/Pause',
+    kbdReplay: 'Rejouer',
+  },
+  es: {
+    prevStep: 'Paso anterior',
+    nextStep: 'Paso siguiente',
+    play: 'Reproducir',
+    pause: 'Pausar',
+    replayStep: 'Repetir este paso',
+    stepTooltipPrefix: 'Paso',
+    kbdStep: 'Paso',
+    kbdChapter: 'Capítulo',
+    kbdPlayPause: 'Play/Pausa',
+    kbdReplay: 'Repetir',
+  },
+} as const;
 
 const HomeScreen = lazy(() => import('./screens/HomeScreen'));
 const TasksScreen = lazy(() => import('./screens/TasksScreen'));
@@ -123,6 +178,30 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
     const replyTimerRef = useRef<number | null>(null);
     const prevSlugRef = useRef<string>(industry.slug);
 
+    const [tourUiSync, setTourUiSync] = useState<TourUiCheckpoint | null>(null);
+    const [isRestoreFading, setIsRestoreFading] = useState<boolean>(false);
+    const tourSyncEpochRef = useRef<number>(0);
+    const hasAppliedInitialRestoreRef = useRef<boolean>(false);
+    const restoreFadeTimerRef = useRef<number | null>(null);
+    const pendingScrollPositionsRef = useRef<Record<string, 'top' | 'middle' | 'bottom'> | null>(
+      null
+    );
+    const tabListRef = useRef<HTMLDivElement | null>(null);
+    const cardSwipeStartRef = useRef<{
+      x: number;
+      y: number;
+      time: number;
+      cardNum: number;
+    } | null>(null);
+    const dotLongPressTimerRef = useRef<number | null>(null);
+    const dotLongPressFiredRef = useRef<boolean>(false);
+    const [dotTooltip, setDotTooltip] = useState<{
+      card: number;
+      action: number;
+      total: number;
+      preview: string;
+    } | null>(null);
+
     // Reset workspace when switching industry slug; refresh localized labels in-place on language change
     useEffect(() => {
       if (prevSlugRef.current !== industry.slug) {
@@ -198,6 +277,8 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
       return () => {
         if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
         if (replyTimerRef.current) window.clearTimeout(replyTimerRef.current);
+        if (restoreFadeTimerRef.current) window.clearTimeout(restoreFadeTimerRef.current);
+        if (dotLongPressTimerRef.current) window.clearTimeout(dotLongPressTimerRef.current);
       };
     }, []);
 
@@ -211,7 +292,7 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
           () => {
             setToast(null);
           },
-          actionLabel ? 4500 : 2800
+          actionLabel ? 14000 : 2800
         );
       },
       []
@@ -281,7 +362,15 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
         tickedStep: false,
         checkedReports: false,
       });
-    }, [industry]);
+      if (isBanksTourEnabled) {
+        const snap0 = buildTourSnapshotBeforeStep(0, industry, lang, t);
+        pendingScrollPositionsRef.current = snap0.ui.scrollPositions;
+        setTourUiSync({
+          epoch: ++tourSyncEpochRef.current,
+          ...snap0.ui,
+        });
+      }
+    }, [industry, isBanksTourEnabled, lang, t]);
 
     const handleResetDemo = useCallback(() => {
       resetDemoSilent();
@@ -594,266 +683,128 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
     const workspaceName = pickText(industry.workspace.name);
     const workspaceSubtitle = pickText(industry.workspace.subtitle);
 
-    const buildSeeded805Task = useCallback(
-      (firstStepDone: boolean): RuntimeTask => {
-        const assigneeId = industry.team[2]?.id || industry.team[0]?.id || 'bnk-3';
-        const assignedById = industry.team[0]?.id || 'bnk-1';
-        return {
-          id: 'bnk-t805-tour',
-          title: {
-            ar: 'مراجعة ملف قرض عقاري #805 — الشيخ زايد',
-            en: 'Mortgage Loan File Review #805 — Sheikh Zayed',
-            fr: 'Révision dossier crédit #805 — Sheikh Zayed',
-            es: 'Revisión crédito hipotecario #805 — Sheikh Zayed',
-          },
-          description: {
-            ar: 'التحقق من خطابات الدخل والتقييم العقاري وتقرير KYC قبل العرض على لجنة الائتمان.',
-            en: 'Verify income letters, property appraisal, and KYC report prior to credit committee sign-off.',
-            fr: "Vérifier justificatifs de revenus, expertise et dossier KYC avant l'envoi au comité.",
-            es: 'Verificar comprobantes de ingresos, avalúo y reporte KYC antes del comité.',
-          },
-          groupId: 'sheikh-zayed',
-          categoryId: 'loans',
-          refCode: 'LON/805',
-          unitOrItemCode: 'LON-805',
-          entityLabel: {
-            ar: 'د. طارق حسنين',
-            en: 'Dr. Tarek Hassanein',
-            fr: 'Dr Tarek Hassanein',
-            es: 'Dr. Tarek Hassanein',
-          },
-          locationLabel: {
-            ar: 'الشيخ زايد · قسم الائتمان',
-            en: 'Sheikh Zayed · Credit Desk',
-            fr: 'Sheikh Zayed · Service Crédit',
-            es: 'Sheikh Zayed · Mesa de Crédito',
-          },
-          assigneeId,
-          assignedById,
-          priority: 'high',
-          status: firstStepDone ? 'in-progress' : 'pending',
-          dueOffsetDays: 0,
-          createdOffsetDays: 0,
-          steps: [
-            {
-              id: '805-s1',
-              label: {
-                ar: 'التحقق من الهوية والمستندات',
-                en: 'Verify client ID & documents',
-                fr: 'Vérifier identité et pièces',
-                es: 'Verificar identidad y documentos',
-              },
-              done: firstStepDone,
-            },
-            {
-              id: '805-s2',
-              label: {
-                ar: 'اعتماد المراجعة النهائية',
-                en: 'Confirm final review',
-                fr: 'Valider la révision finale',
-                es: 'Confirmar revisión final',
-              },
-              done: false,
-            },
-          ],
-          attachments: [],
-          notes: [],
-          progress: firstStepDone ? 50 : 0,
-          hasReminder: false,
-          hasAlarm: true,
-        };
-      },
-      [industry.team]
-    );
+    const applyScrollPositionsInDom = useCallback(
+      (positions: Record<string, 'top' | 'middle' | 'bottom'>) => {
+        const phoneEl = phoneContainerRef.current;
+        if (!phoneEl) return;
 
-    const prepareChapterState = useCallback(
-      (card: number, action = 1) => {
-        if (!isBanksTourEnabled) return;
-        const baseTasks = hydrateTasks(industry.tasks);
-        const baseMessages = hydrateMessages(industry);
-        const senderId = industry.team[0]?.id || 'bnk-1';
+        const defaultResetContainers = [
+          'home.scroll-body',
+          'tasks.scroll-body',
+          'detail.scroll-body',
+          'create.scroll-body',
+          'mytask.scroll-body',
+          'perf.scroll-body',
+        ];
 
-        if (card === 1) {
-          setCurrentScreen('home');
-          historyRef.current = [];
-          return;
-        }
-
-        if (card === 2) {
-          setCurrentScreen('tasks');
-          historyRef.current = ['home'];
-          return;
-        }
-
-        if (card === 3) {
-          const targetId = industry.tasks[0]?.id || 'bnk-t1';
-          setDetailTaskId(targetId);
-          setMyTaskId(targetId);
-          if (action >= 17) {
-            setTasks(
-              baseTasks.map((task) =>
-                task.id === targetId
-                  ? {
-                      ...task,
-                      status: 'completed',
-                      progress: 100,
-                      steps: task.steps.map((s) => ({ ...s, done: true })),
-                    }
-                  : task
-              )
-            );
-            if (action === 17) {
-              showToast(
-                t.demo.toasts.taskCompletedKpis,
-                t.demo.toasts.reportsAction,
-                () => navigateTo('performance')
-              );
+        for (const id of defaultResetContainers) {
+          if (!positions[id]) {
+            const el = phoneEl.querySelector<HTMLElement>(`[data-tour-id="${id}"]`);
+            if (el && el.scrollTop !== 0) {
+              el.scrollTop = 0;
             }
           }
-          setCurrentScreen(action === 18 ? 'performance' : 'task-details');
-          historyRef.current = ['home', 'tasks'];
-          return;
         }
 
-        if (card === 4) {
-          if (action <= 1) {
-            setCurrentScreen('tasks');
-            historyRef.current = ['home'];
-            return;
-          }
-          if (action <= 18) {
-            setCurrentScreen('create-task');
-            historyRef.current = ['home', 'tasks'];
-            return;
-          }
-          const seeded = buildSeeded805Task(false);
-          setTasks([seeded, ...baseTasks]);
-          setDetailTaskId(seeded.id);
-          setMyTaskId(seeded.id);
-          setUnreadChatCount(2);
-          setMessages([
-            ...baseMessages,
-            {
-              id: 'msg-seeded-805',
-              senderId,
-              isSelf: true,
-              text: {
-                ar: `تمت إضافة مهمة جديدة: ${seeded.title.ar}`,
-                en: `New task assigned: ${seeded.title.en}`,
-                fr: `Nouvelle tâche assignée : ${seeded.title.fr}`,
-                es: `Nueva tarea asignada: ${seeded.title.es}`,
-              },
-              attachedTaskId: seeded.id,
-              time: { ar: '9:42 ص', en: '9:42 AM', fr: '09:42', es: '9:42 AM' },
-            },
-          ]);
-          setCurrentScreen(action === 19 ? 'task-details' : 'tasks');
-          historyRef.current = ['home', 'tasks'];
-          return;
-        }
-
-        if (card === 5) {
-          const seeded = buildSeeded805Task(action >= 4);
-          setTasks([seeded, ...baseTasks]);
-          setDetailTaskId(seeded.id);
-          setMyTaskId(action >= 5 ? 'bnk-t3' : seeded.id);
-          setUnreadChatCount(2);
-          setMessages([
-            ...baseMessages,
-            {
-              id: 'msg-seeded-805',
-              senderId,
-              isSelf: true,
-              text: {
-                ar: `تمت إضافة مهمة جديدة: ${seeded.title.ar}`,
-                en: `New task assigned: ${seeded.title.en}`,
-                fr: `Nouvelle tâche assignée : ${seeded.title.fr}`,
-                es: `Nueva tarea asignada: ${seeded.title.es}`,
-              },
-              attachedTaskId: seeded.id,
-              time: { ar: '9:42 ص', en: '9:42 AM', fr: '09:42', es: '9:42 AM' },
-            },
-          ]);
-          if (action <= 1) {
-            setCurrentScreen('task-details');
-            historyRef.current = ['home', 'tasks'];
-          } else {
-            setCurrentScreen('my-task');
-            historyRef.current = ['home', 'tasks', 'task-details'];
-          }
-          return;
-        }
-
-        if (card === 6) {
-          const seeded = buildSeeded805Task(true);
-          const updatedBase = baseTasks.map((task) =>
-            task.id === 'bnk-t3'
-              ? {
-                  ...task,
-                  status: 'completed' as TaskStatus,
-                  progress: 100,
-                  steps: task.steps.map((s) => ({ ...s, done: true })),
-                }
-              : task
-          );
-          setTasks([seeded, ...updatedBase]);
-          setDetailTaskId(seeded.id);
-          setMyTaskId('bnk-t3');
-          setMessages([
-            ...baseMessages,
-            {
-              id: 'msg-seeded-805',
-              senderId,
-              isSelf: true,
-              text: {
-                ar: `تمت إضافة مهمة جديدة: ${seeded.title.ar}`,
-                en: `New task assigned: ${seeded.title.en}`,
-                fr: `Nouvelle tâche assignée : ${seeded.title.fr}`,
-                es: `Nueva tarea asignada: ${seeded.title.es}`,
-              },
-              attachedTaskId: seeded.id,
-              time: { ar: '9:42 ص', en: '9:42 AM', fr: '09:42', es: '9:42 AM' },
-            },
-          ]);
-          if (action <= 1) {
-            setUnreadChatCount(2);
-            setCurrentScreen('performance');
-            historyRef.current = ['home', 'tasks'];
-          } else {
-            setUnreadChatCount(0);
-            setCurrentScreen('team-chat');
-            historyRef.current = ['home', 'tasks', 'performance'];
-          }
-          return;
-        }
-
-        if (card === 7) {
-          const seeded = buildSeeded805Task(true);
-          const updatedBase = baseTasks.map((task) =>
-            task.id === 'bnk-t3'
-              ? {
-                  ...task,
-                  status: 'completed' as TaskStatus,
-                  progress: 100,
-                  steps: task.steps.map((s) => ({ ...s, done: true })),
-                }
-              : task
-          );
-          setTasks([seeded, ...updatedBase]);
-          setDetailTaskId(seeded.id);
-          setMyTaskId('bnk-t3');
-          setUnreadChatCount(0);
-          if (action <= 1) {
-            setCurrentScreen('tasks');
-            historyRef.current = ['home'];
-          } else {
-            setCurrentScreen('performance');
-            historyRef.current = ['home', 'tasks'];
-          }
+        for (const [id, target] of Object.entries(positions)) {
+          const el = phoneEl.querySelector<HTMLElement>(`[data-tour-id="${id}"]`);
+          if (!el) continue;
+          const maxTop = Math.max(0, el.scrollHeight - el.clientHeight);
+          const nextTop =
+            target === 'top' ? 0 : target === 'middle' ? Math.round(maxTop * 0.45) : maxTop;
+          el.scrollTop = nextTop;
         }
       },
-      [buildSeeded805Task, industry, isBanksTourEnabled, navigateTo, showToast, t.demo.toasts]
+      []
     );
+
+    const restoreTourCheckpoint = useCallback(
+      (stepIndex: number) => {
+        if (!isBanksTourEnabled) return;
+        if (toastTimerRef.current) {
+          window.clearTimeout(toastTimerRef.current);
+          toastTimerRef.current = null;
+        }
+        if (replyTimerRef.current) {
+          window.clearTimeout(replyTimerRef.current);
+          replyTimerRef.current = null;
+        }
+
+        const snap = buildTourSnapshotBeforeStep(stepIndex, industry, lang, t);
+        const nextEpoch = ++tourSyncEpochRef.current;
+
+        if (hasAppliedInitialRestoreRef.current && !minimalMotion) {
+          if (restoreFadeTimerRef.current) {
+            window.clearTimeout(restoreFadeTimerRef.current);
+          }
+          setIsRestoreFading(true);
+          restoreFadeTimerRef.current = window.setTimeout(() => {
+            restoreFadeTimerRef.current = null;
+            setIsRestoreFading(false);
+          }, 35);
+        }
+        hasAppliedInitialRestoreRef.current = true;
+
+        setTasks(snap.tasks);
+        setMessages(snap.messages);
+        setNotifications(snap.notifications);
+        setDetailTaskId(snap.detailTaskId);
+        setMyTaskId(snap.myTaskId);
+        setActiveGroupId(snap.activeGroupId);
+        setActiveStatus(snap.activeStatus);
+        setCreateDraft(undefined);
+        setReplyIndex(snap.replyIndex);
+        setUnreadChatCount(snap.unreadChatCount);
+        setIsColleagueTyping(false);
+        setTabDirection(snap.tabDirection);
+        setGuidedProgress(snap.guidedProgress);
+        historyRef.current = snap.history;
+        setCurrentScreen(snap.currentScreen);
+
+        if (snap.activeToast) {
+          showToast(
+            snap.activeToast.message,
+            snap.activeToast.action === 'performance' ? t.demo.toasts.reportsAction : undefined,
+            snap.activeToast.action === 'performance'
+              ? () => {
+                  setTabDirection(1);
+                  setCurrentScreen('performance');
+                }
+              : undefined
+          );
+        } else {
+          setToast(null);
+        }
+
+        pendingScrollPositionsRef.current = snap.ui.scrollPositions;
+        setTourUiSync({
+          epoch: nextEpoch,
+          ...snap.ui,
+        });
+      },
+      [industry, isBanksTourEnabled, lang, minimalMotion, showToast, t]
+    );
+
+    // Clear state builder cache if industry/language locale changes
+    useEffect(() => {
+      clearTourSnapshotCache();
+    }, [industry.slug, lang]);
+
+    // Apply restored scroll positions immediately after screen render
+    useLayoutEffect(() => {
+      const positions = pendingScrollPositionsRef.current;
+      if (!tourUiSync || !positions) return;
+      applyScrollPositionsInDom(positions);
+      const rafId = window.requestAnimationFrame(() => applyScrollPositionsInDom(positions));
+      const timerId = window.setTimeout(() => {
+        applyScrollPositionsInDom(positions);
+        pendingScrollPositionsRef.current = null;
+      }, 65);
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(timerId);
+      };
+    }, [applyScrollPositionsInDom, currentScreen, tourUiSync]);
 
     const tour = useBanksTour({
       enabled: isBanksTourEnabled,
@@ -861,9 +812,87 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
       phoneRef: phoneContainerRef,
       lang,
       currentScreen,
-      onPrepareChapterState: prepareChapterState,
+      onRestoreStepCheckpoint: restoreTourCheckpoint,
       onResetDemoSilent: resetDemoSilent,
     });
+
+    // Keep mobile horizontal carousel aligned with the active card when jumping chapters
+    useEffect(() => {
+      if (!isBanksTourEnabled) return;
+      const listEl = tabListRef.current;
+      if (!listEl || listEl.scrollWidth <= listEl.clientWidth + 4) return;
+      const cardEl = listEl.querySelector<HTMLElement>(
+        `[data-tour-card="${tour.activeCard}"]`
+      );
+      if (!cardEl) return;
+      const targetLeft =
+        cardEl.offsetLeft - listEl.clientWidth / 2 + cardEl.offsetWidth / 2;
+      listEl.scrollTo({ left: targetLeft, behavior: minimalMotion ? 'auto' : 'smooth' });
+    }, [isBanksTourEnabled, minimalMotion, tour.activeCard]);
+
+    // Global keyboard shortcuts for desktop tour navigation
+    useEffect(() => {
+      if (!isBanksTourEnabled) return;
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const target = e.target as HTMLElement | null;
+        if (target) {
+          const tag = target.tagName;
+          const isEditingField =
+            tag === 'INPUT' ||
+            tag === 'TEXTAREA' ||
+            tag === 'SELECT' ||
+            target.isContentEditable;
+          // Allow typing in manual mode or adjusting focused range slider
+          if (isEditingField) {
+            const isRange = target instanceof HTMLInputElement && target.type === 'range';
+            if (isRange || tour.status !== 'playing') {
+              return;
+            }
+          }
+          // Avoid double-triggering Space when a button has focus
+          if (tag === 'BUTTON' && (e.code === 'Space' || e.key === ' ')) {
+            return;
+          }
+        }
+
+        if (e.code === 'Space' || e.key === ' ') {
+          e.preventDefault();
+          tour.playOrPause();
+          return;
+        }
+
+        if (e.code === 'KeyR' || e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          tour.replayStep();
+          return;
+        }
+
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const isLeft = e.key === 'ArrowLeft';
+          const goNext = isRtl ? isLeft : !isLeft;
+          if (e.shiftKey) {
+            if (goNext) {
+              tour.nextChapter();
+            } else {
+              tour.prevChapter();
+            }
+          } else if (goNext) {
+            tour.nextStep();
+          } else {
+            tour.prevStep();
+          }
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown);
+      return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [
+      isBanksTourEnabled,
+      isRtl,
+      tour,
+    ]);
 
     const headerTitleMap = useMemo<Record<DemoScreenId, { title: string; subtitle: string }>>(
       () => ({
@@ -915,6 +944,17 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
             onOpenTask={handleOpenTask}
             onOpenCreateTask={handleOpenCreate}
             onShowToast={handleSimpleToast}
+            tourSync={
+              tourUiSync
+                ? {
+                    epoch: tourUiSync.epoch,
+                    period: tourUiSync.homePeriod,
+                    showInviteModal: tourUiSync.showInviteModal,
+                    inviteRole: tourUiSync.inviteRole,
+                    inviteEmail: tourUiSync.inviteEmail,
+                  }
+                : undefined
+            }
           />
         )}
         {currentScreen === 'tasks' && (
@@ -929,6 +969,14 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
             onOpenTask={handleOpenTask}
             onOpenCreateTask={handleOpenCreate}
             onNavigate={navigateTo}
+            tourSync={
+              tourUiSync
+                ? {
+                    epoch: tourUiSync.epoch,
+                    viewMode: tourUiSync.tasksViewMode,
+                  }
+                : undefined
+            }
           />
         )}
         {currentScreen === 'task-details' && activeDetailTask && (
@@ -943,6 +991,14 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
             onCompleteTask={handleCompleteTask}
             onDeleteTask={handleDeleteTask}
             onGoToExecution={handleGoToExecution}
+            tourSync={
+              tourUiSync
+                ? {
+                    epoch: tourUiSync.epoch,
+                    commentText: tourUiSync.detailCommentText,
+                  }
+                : undefined
+            }
           />
         )}
         {currentScreen === 'create-task' && (
@@ -951,6 +1007,14 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
             initialDraft={createDraft}
             onCreateTask={handleCreateTask}
             onShowToast={handleSimpleToast}
+            tourSync={
+              tourUiSync
+                ? {
+                    epoch: tourUiSync.epoch,
+                    ...tourUiSync.createForm,
+                  }
+                : undefined
+            }
           />
         )}
         {currentScreen === 'my-task' && activeMyTask && (
@@ -963,6 +1027,14 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
             onAddNote={handleAddNoteOrComment}
             onCompleteTask={handleCompleteTask}
             onNavigate={navigateTo}
+            tourSync={
+              tourUiSync
+                ? {
+                    epoch: tourUiSync.epoch,
+                    noteInput: tourUiSync.myTaskNoteInput,
+                  }
+                : undefined
+            }
           />
         )}
         {currentScreen === 'team-chat' && (
@@ -977,6 +1049,17 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
             onOpenCreateTask={handleOpenCreate}
             onBack={handleBack}
             onShowToast={handleSimpleToast}
+            tourSync={
+              tourUiSync
+                ? {
+                    epoch: tourUiSync.epoch,
+                    input: tourUiSync.chatInput,
+                    showSecureBanner: tourUiSync.chatShowSecureBanner,
+                    showSendSheet: tourUiSync.chatShowSendSheet,
+                    showInfoView: tourUiSync.chatShowInfoView,
+                  }
+                : undefined
+            }
           />
         )}
         {currentScreen === 'performance' && (
@@ -985,6 +1068,14 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
             tasks={tasks}
             onNavigate={navigateTo}
             onShowToast={handleSimpleToast}
+            tourSync={
+              tourUiSync
+                ? {
+                    epoch: tourUiSync.epoch,
+                    period: tourUiSync.perfPeriod,
+                  }
+                : undefined
+            }
           />
         )}
       </Suspense>
@@ -1044,21 +1135,25 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
           </div>
         )}
 
-        {/* Main Split Layout: Vertically centered on Desktop; Vertical stack when ?layout=vertical */}
-        <div className={urlOptions.recording ? 'mt-2 min-w-0' : 'mt-10 min-w-0'}>
+        {/* Main Split Layout: Desktop >=1024px (45%/55% max-w-[1200px]), Tablet 768-1023px (2 cols), Mobile <768px (Phone -> Controls -> Active Card -> 6 Chips) */}
+        <div className={urlOptions.recording ? 'mt-2 min-w-0' : 'mt-8 min-w-0'}>
           <div
             className={
               urlOptions.verticalLayout
-                ? 'flex flex-col items-center gap-6'
-                : 'flex flex-col items-center gap-8 min-[1025px]:grid min-[1025px]:grid-cols-[auto_minmax(0,520px)] min-[1025px]:items-center min-[1025px]:justify-center min-[1025px]:gap-12 xl:gap-16'
+                ? 'mx-auto w-full max-w-[1200px] flex flex-col items-center gap-6'
+                : isBanksTourEnabled
+                  ? 'mx-auto w-full max-w-[1200px] flex flex-col items-center gap-6 md:grid md:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] md:items-start md:gap-6 lg:gap-12 xl:gap-16'
+                  : 'mx-auto w-full max-w-[1200px] flex flex-col items-center gap-8 min-[1025px]:grid min-[1025px]:grid-cols-[auto_minmax(0,520px)] min-[1025px]:items-center min-[1025px]:justify-center min-[1025px]:gap-12 xl:gap-16'
             }
           >
-            {/* Column 1: Phone Mockup + Caption & Tour Controls Below Phone */}
+            {/* Phone Column: Top on Mobile (<768px), End Column & Sticky on Tablet/Desktop (RTL: Left, LTR: Right) */}
             <div
-              className={`hero-enter w-full min-w-0 flex flex-col items-center gap-4 ${
+              className={`hero-enter w-full min-w-0 flex flex-col items-center gap-3 ${
                 urlOptions.verticalLayout
                   ? 'order-1'
-                  : 'order-2 min-[1025px]:order-1 min-[1025px]:w-auto'
+                  : isBanksTourEnabled
+                    ? 'order-1 md:order-2 md:sticky md:top-6'
+                    : 'order-2 min-[1025px]:order-1 min-[1025px]:w-auto'
               }`}
               style={{ animationDelay: isLiteMode ? '0ms' : '460ms' }}
             >
@@ -1093,6 +1188,14 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
                         setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
                         showToast(t.demo.toasts.allMarkedRead);
                       }}
+                      tourSync={
+                        tourUiSync
+                          ? {
+                              epoch: tourUiSync.epoch,
+                              showNotifs: tourUiSync.showNotifsDropdown,
+                            }
+                          : undefined
+                      }
                     />
                   )
                 }
@@ -1104,97 +1207,85 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
                   />
                 }
               >
-                {minimalMotion ? (
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={`${industry.slug}-${currentScreen}`}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.15, ease: 'easeOut' }}
-                      className="flex-1 min-h-0 flex flex-col overflow-hidden"
-                    >
-                      {screenBody}
-                    </motion.div>
-                  </AnimatePresence>
-                ) : (
-                  <AnimatePresence mode="wait" custom={tabDirection} initial={false}>
-                    <motion.div
-                      key={`${industry.slug}-${currentScreen}`}
-                      custom={tabDirection}
-                      variants={{
-                        enter: (d: 1 | -1) => ({ opacity: 0, x: (isRtl ? -1 : 1) * d * 12 }),
-                        center: { opacity: 1, x: 0 },
-                        exit: (d: 1 | -1) => ({ opacity: 0, x: (isRtl ? 1 : -1) * d * 12 }),
-                      }}
-                      initial="enter"
-                      animate="center"
-                      exit="exit"
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex-1 min-h-0 flex flex-col overflow-hidden"
-                    >
-                      {screenBody}
-                    </motion.div>
-                  </AnimatePresence>
-                )}
+                <div
+                  className={`flex-1 min-h-0 flex flex-col overflow-hidden ${
+                    minimalMotion ? '' : 'transition-opacity duration-150 ease-out'
+                  }`}
+                  style={{ opacity: isRestoreFading ? 0.48 : 1 }}
+                >
+                  {minimalMotion ? (
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={`${industry.slug}-${currentScreen}`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
+                        className="flex-1 min-h-0 flex flex-col overflow-hidden"
+                      >
+                        {screenBody}
+                      </motion.div>
+                    </AnimatePresence>
+                  ) : (
+                    <AnimatePresence mode="wait" custom={tabDirection} initial={false}>
+                      <motion.div
+                        key={`${industry.slug}-${currentScreen}`}
+                        custom={tabDirection}
+                        variants={{
+                          enter: (d: 1 | -1) => ({ opacity: 0, x: (isRtl ? -1 : 1) * d * 12 }),
+                          center: { opacity: 1, x: 0 },
+                          exit: (d: 1 | -1) => ({ opacity: 0, x: (isRtl ? 1 : -1) * d * 12 }),
+                        }}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex-1 min-h-0 flex flex-col overflow-hidden"
+                      >
+                        {screenBody}
+                      </motion.div>
+                    </AnimatePresence>
+                  )}
+                </div>
               </DeviceFrame>
 
-              {/* Tour Controls Bar (for Banks tour) */}
-              {isBanksTourEnabled && !urlOptions.recording && (
+              {/* Single Compact Tour Controls Bar (hidden when ?clean=1 or ?record=1) */}
+              {isBanksTourEnabled && !urlOptions.recording && !urlOptions.clean && (
                 <TourControlsBar
-                  status={tour.status}
                   speed={tour.speed}
+                  isMuted={tour.isMuted}
+                  volume={tour.volume}
+                  isLoopEnabled={tour.isLoopEnabled}
+                  afterJumpBehavior={tour.afterJumpBehavior}
                   activeCard={tour.activeCard}
-                  cardActionIndex={tour.currentStep.action}
-                  cardStepCount={tour.activeChapterMeta.stepCount}
                   elapsedMs={tour.elapsedMs}
                   totalDurationMs={tour.totalDurationMs}
-                  onPlayPause={tour.playOrPause}
-                  onResume={tour.resumeTour}
-                  onRestart={tour.restartTour}
-                  onPrevChapter={tour.prevChapter}
-                  onNextChapter={tour.nextChapter}
+                  isExpandedPhone={isFullscreen}
                   onSpeedChange={tour.setSpeed}
+                  onToggleMute={tour.toggleMute}
+                  onVolumeChange={tour.setVolume}
+                  onToggleLoop={tour.toggleLoop}
+                  onAfterJumpBehaviorChange={tour.setAfterJumpBehavior}
                 />
               )}
 
-              {/* Caption under Phone showing Active Tab Name & Description */}
+              {/* Utility Buttons + Non-Tour Caption Fallback */}
               {!urlOptions.recording && (
                 <>
-                  <div className="viaara-card w-full max-w-[368px] px-4 py-3.5 text-center">
-                    <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={handlePrevStep}
-                        aria-label={t.industryPage.prevScreenAria}
-                        className="size-11 rounded-[var(--radius-md)] border border-[var(--border)] flex items-center justify-center text-muted-foreground hover:text-primary hover:border-[var(--border-accent)] transition-colors duration-150 cursor-pointer shrink-0"
-                      >
-                        {isRtl ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
-                      </button>
+                  {!isBanksTourEnabled && (
+                    <div className="viaara-card w-full max-w-[380px] px-4 py-3.5 text-center">
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={handlePrevStep}
+                          aria-label={t.industryPage.prevScreenAria}
+                          className="size-11 rounded-[var(--radius-md)] border border-[var(--border)] flex items-center justify-center text-muted-foreground hover:text-primary hover:border-[var(--border-accent)] transition-colors duration-150 cursor-pointer shrink-0"
+                        >
+                          {isRtl ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
+                        </button>
 
-                      {minimalMotion ? (
-                        <div key={`${industry.slug}-${activeTab.id}`} className="min-w-0 flex-1">
-                          <p className="text-[14px] font-bold text-foreground">
-                            <span className="text-primary tabular-nums">{activeTab.num}</span>{' '}
-                            <span className="text-muted-foreground" aria-hidden="true">
-                              ·
-                            </span>{' '}
-                            {pickText(activeTab.title)}
-                          </p>
-                          <p className="text-[13px] text-muted-foreground mt-1 leading-relaxed">
-                            {pickText(activeTab.description)}
-                          </p>
-                        </div>
-                      ) : (
-                        <AnimatePresence mode="wait" initial={false}>
-                          <motion.div
-                            key={`${industry.slug}-${activeTab.id}`}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.2, ease: 'easeOut' }}
-                            className="min-w-0 flex-1"
-                          >
+                        {minimalMotion ? (
+                          <div key={`${industry.slug}-${activeTab.id}`} className="min-w-0 flex-1">
                             <p className="text-[14px] font-bold text-foreground">
                               <span className="text-primary tabular-nums">{activeTab.num}</span>{' '}
                               <span className="text-muted-foreground" aria-hidden="true">
@@ -1205,144 +1296,625 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
                             <p className="text-[13px] text-muted-foreground mt-1 leading-relaxed">
                               {pickText(activeTab.description)}
                             </p>
-                          </motion.div>
-                        </AnimatePresence>
-                      )}
+                          </div>
+                        ) : (
+                          <AnimatePresence mode="wait" initial={false}>
+                            <motion.div
+                              key={`${industry.slug}-${activeTab.id}`}
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.2, ease: 'easeOut' }}
+                              className="min-w-0 flex-1"
+                            >
+                              <p className="text-[14px] font-bold text-foreground">
+                                <span className="text-primary tabular-nums">{activeTab.num}</span>{' '}
+                                <span className="text-muted-foreground" aria-hidden="true">
+                                  ·
+                                </span>{' '}
+                                {pickText(activeTab.title)}
+                              </p>
+                              <p className="text-[13px] text-muted-foreground mt-1 leading-relaxed">
+                                {pickText(activeTab.description)}
+                              </p>
+                            </motion.div>
+                          </AnimatePresence>
+                        )}
 
-                      <button
-                        type="button"
-                        onClick={handleNextStep}
-                        aria-label={t.industryPage.nextScreenAria}
-                        className="size-11 rounded-[var(--radius-md)] border border-[var(--border)] flex items-center justify-center text-muted-foreground hover:text-primary hover:border-[var(--border-accent)] transition-colors duration-150 cursor-pointer shrink-0"
-                      >
-                        {isRtl ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />}
-                      </button>
+                        <button
+                          type="button"
+                          onClick={handleNextStep}
+                          aria-label={t.industryPage.nextScreenAria}
+                          className="size-11 rounded-[var(--radius-md)] border border-[var(--border)] flex items-center justify-center text-muted-foreground hover:text-primary hover:border-[var(--border-accent)] transition-colors duration-150 cursor-pointer shrink-0"
+                        >
+                          {isRtl ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />}
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
-                  {/* Utility Controls: Reset & Expand */}
-                  <div className="flex items-center justify-center gap-2.5">
+                  {/* Two Equal Aligned Secondary Utility Buttons (Expand Phone & Reset Data) */}
+                  <div
+                    className={`grid grid-cols-2 gap-2.5 w-full ${
+                      isFullscreen ? 'max-w-[408px]' : 'max-w-[380px]'
+                    }`}
+                  >
                     <button
                       type="button"
-                      onClick={handleResetDemo}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-card px-4 py-2 text-[13px] font-semibold text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)] transition-colors duration-150 cursor-pointer"
+                      onClick={() => setIsFullscreen((v) => !v)}
+                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-card px-3 py-2 text-[13px] font-semibold text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
                     >
-                      <RotateCcw className="size-4" />
-                      <span>{t.industryPage.resetDemo}</span>
+                      {isFullscreen ? (
+                        <>
+                          <Minimize2 className="size-4 shrink-0" />
+                          <span className="truncate">{t.industryPage.compactPhone}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Maximize2 className="size-4 shrink-0" />
+                          <span className="truncate">{t.industryPage.expandPhone}</span>
+                        </>
+                      )}
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => setIsFullscreen((v) => !v)}
-                      className="hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-card px-4 py-2 text-[13px] font-semibold text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)] transition-colors duration-150 cursor-pointer"
+                      onClick={handleResetDemo}
+                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-card px-3 py-2 text-[13px] font-semibold text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
                     >
-                      {isFullscreen ? (
-                        <>
-                          <Minimize2 className="size-4" />
-                          <span>{t.industryPage.compactPhone}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Maximize2 className="size-4" />
-                          <span>{t.industryPage.expandPhone}</span>
-                        </>
-                      )}
+                      <RotateCcw className="size-4 shrink-0" />
+                      <span className="truncate">{t.industryPage.resetDemo}</span>
                     </button>
                   </div>
                 </>
               )}
             </div>
 
-            {/* Column 2: 7 Clickable Feature Tabs / Live Narration Cards */}
+            {/* Chapters / Narration Column: Below Controls on Mobile, Start Column on Tablet/Desktop (RTL: Right, LTR: Left) */}
             <div
-              className={`w-full min-w-0 space-y-3 text-start ${
+              className={`w-full min-w-0 text-start ${
                 urlOptions.verticalLayout
                   ? 'order-2 max-w-[540px]'
-                  : 'order-1 min-[1025px]:order-2'
+                  : isBanksTourEnabled
+                    ? 'order-2 md:order-1'
+                    : 'order-1 min-[1025px]:order-2'
               }`}
             >
-              <div
-                role="tablist"
-                aria-label={t.industryPage.sevenScreensAria}
-                className={
-                  urlOptions.verticalLayout
-                    ? 'flex flex-col gap-2.5'
-                    : 'flex gap-3 overflow-x-auto touch-scroll-x no-scrollbar pb-2 min-[1025px]:flex-col min-[1025px]:overflow-visible min-[1025px]:pb-0'
-                }
-              >
-                {industry.tabs.map((tab, tabIdx) => {
-                  const Icon = TAB_ICONS[tab.icon];
-                  const cardNum = tabIdx + 1;
-                  const isTourActiveCard = isBanksTourEnabled && tour.activeCard === cardNum;
-                  const isSelected = isBanksTourEnabled
-                    ? isTourActiveCard
-                    : currentScreen === tab.id;
+              {isBanksTourEnabled ? (
+                (() => {
+                  const cardCopy = CARD_NAV_LABELS[lang] || CARD_NAV_LABELS.en;
+                  const showPerCardControls = !urlOptions.recording;
+                  const isPlayingNow = tour.status === 'playing';
 
-                  const chapterMeta = isBanksTourEnabled
-                    ? tour.chaptersMeta.find((c) => c.card === cardNum)
-                    : undefined;
-                  const totalChapterSteps = chapterMeta?.stepCount ?? 1;
-                  const displayDotCount = Math.min(totalChapterSteps, 16);
-                  const currentActionInCard =
-                    isTourActiveCard && tour.currentStep.card === cardNum
-                      ? tour.currentStep.action
-                      : 1;
-                  const activeDotIndex =
-                    totalChapterSteps <= 16
-                      ? Math.max(0, Math.min(displayDotCount - 1, currentActionInCard - 1))
-                      : Math.min(
-                          displayDotCount - 1,
-                          Math.floor(
-                            ((currentActionInCard - 1) / Math.max(1, totalChapterSteps - 1)) *
-                              (displayDotCount - 1)
-                          )
-                        );
+                  const renderTourCard = (
+                    tab: (typeof industry.tabs)[number],
+                    tabIdx: number,
+                    mobileSingleView: boolean
+                  ) => {
+                    const Icon = TAB_ICONS[tab.icon];
+                    const cardNum = tabIdx + 1;
+                    const isTourActiveCard = tour.activeCard === cardNum;
+                    const chapterMeta = tour.chaptersMeta.find((c) => c.card === cardNum);
+                    const chapterStartIdx = chapterMeta?.startIndex ?? 0;
+                    const totalChapterSteps = chapterMeta?.stepCount ?? 1;
+                    const currentActionInCard =
+                      isTourActiveCard && tour.currentStep.card === cardNum
+                        ? tour.currentStep.action
+                        : 1;
+                    const activeStepIdx = Math.max(
+                      0,
+                      Math.min(totalChapterSteps - 1, currentActionInCard - 1)
+                    );
+                    const isContinuousBar = totalChapterSteps > 12;
 
-                  const narrationText = isTourActiveCard
-                    ? tour.activeNarrationText[lang] ||
-                      tour.activeNarrationText.en ||
-                      pickText(tab.description)
-                    : pickText(tab.description);
+                    const narrationText = isTourActiveCard
+                      ? tour.activeNarrationText[lang] ||
+                        tour.activeNarrationText.en ||
+                        pickText(tab.description)
+                      : pickText(tab.description);
+
+                    return (
+                      <div
+                        key={`${mobileSingleView ? 'mobile' : 'desk'}-${tab.id}`}
+                        role={mobileSingleView ? 'region' : 'tab'}
+                        tabIndex={0}
+                        aria-selected={mobileSingleView ? undefined : isTourActiveCard}
+                        aria-label={mobileSingleView ? pickText(tab.title) : undefined}
+                        data-tour-card={cardNum}
+                        onClick={() => {
+                          if (!isTourActiveCard) {
+                            tour.jumpToChapter(cardNum);
+                          }
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget) return;
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            tour.jumpToChapter(cardNum);
+                          }
+                        }}
+                        onTouchStart={(e) => {
+                          if (!showPerCardControls || !isTourActiveCard || e.touches.length !== 1) {
+                            return;
+                          }
+                          const touch = e.touches[0];
+                          cardSwipeStartRef.current = {
+                            x: touch.clientX,
+                            y: touch.clientY,
+                            time: Date.now(),
+                            cardNum,
+                          };
+                        }}
+                        onTouchEnd={(e) => {
+                          const start = cardSwipeStartRef.current;
+                          cardSwipeStartRef.current = null;
+                          if (!start || start.cardNum !== cardNum || e.changedTouches.length === 0) {
+                            return;
+                          }
+                          const touch = e.changedTouches[0];
+                          const dx = touch.clientX - start.x;
+                          const dy = touch.clientY - start.y;
+                          const elapsed = Date.now() - start.time;
+                          if (
+                            Math.abs(dx) >= 42 &&
+                            Math.abs(dx) > Math.abs(dy) * 1.4 &&
+                            elapsed < 600
+                          ) {
+                            e.stopPropagation();
+                            const goNext = isRtl ? dx > 0 : dx < 0;
+                            if (goNext) {
+                              tour.nextStep();
+                            } else {
+                              tour.prevStep();
+                            }
+                          }
+                        }}
+                        style={
+                          mobileSingleView
+                            ? undefined
+                            : { animationDelay: isLiteMode ? '0ms' : `${180 + tabIdx * 35}ms` }
+                        }
+                        className={`${
+                          mobileSingleView ? '' : 'hero-enter '
+                        }relative w-full text-start rounded-[var(--radius-lg)] border p-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--ring)] ${
+                          isTourActiveCard
+                            ? 'bg-card border-[var(--border-accent)] shadow-[var(--shadow-card)] cursor-default'
+                            : 'bg-card/45 border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)] cursor-pointer'
+                        }`}
+                      >
+                        {/* Header Row (Icon + Localized Number + Title + Dedicated Live Dot Slot) */}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`size-10 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 border transition-colors duration-150 ${
+                              isTourActiveCard
+                                ? 'bg-primary text-primary-foreground border-transparent'
+                                : 'bg-[var(--surface-hover)] border-[var(--border)] text-primary'
+                            }`}
+                          >
+                            <Icon className="size-5 stroke-[1.75]" />
+                          </span>
+
+                          <div className="min-w-0 flex-1 flex items-center gap-2">
+                            <span className="shrink-0 text-[13px] font-bold tabular-nums text-primary">
+                              {formatTwoDigitsLocale(cardNum, lang)}
+                            </span>
+                            <span className="min-w-0 flex-1 text-[15px] font-bold text-foreground leading-snug truncate">
+                              {pickText(tab.title)}
+                            </span>
+                          </div>
+
+                          {isTourActiveCard && (
+                            <span
+                              className={`ms-auto shrink-0 flex items-center justify-center ps-1`}
+                              aria-hidden="true"
+                            >
+                              <span
+                                className={`size-2 rounded-full ${
+                                  isPlayingNow ? 'bg-primary tour-live-dot' : 'bg-amber-500'
+                                }`}
+                              />
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Inactive State: Compact Auto-Height 2-line Clamped Description */}
+                        {!isTourActiveCard && (
+                          <p className="mt-2.5 text-[14px] leading-relaxed text-muted-foreground line-clamp-2">
+                            {pickText(tab.description)}
+                          </p>
+                        )}
+
+                        {/* Active State ONLY: Smoothly Animated Height Expansion (220ms) */}
+                        <AnimatePresence initial={false}>
+                          {isTourActiveCard && (
+                            <motion.div
+                              key={`expanded-${tab.id}`}
+                              initial={minimalMotion ? false : { height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={minimalMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                              transition={{
+                                duration: minimalMotion ? 0 : 0.22,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pt-3 space-y-3">
+                                {/* Fixed 3-Line Reserve inside Active Card ONLY so sentence changes never jump list */}
+                                <div className="min-h-[4.35rem]">
+                                  <AnimatePresence mode="wait" initial={false}>
+                                    <motion.p
+                                      key={`narr-${cardNum}-${tour.currentStep.id}-${narrationText.slice(0, 28)}`}
+                                      initial={{ opacity: 0 }}
+                                      animate={{ opacity: 1 }}
+                                      exit={{ opacity: 0 }}
+                                      transition={{
+                                        duration: minimalMotion ? 0.08 : 0.18,
+                                        ease: 'easeOut',
+                                      }}
+                                      className="text-[14px] leading-relaxed font-medium text-foreground"
+                                    >
+                                      {narrationText}
+                                    </motion.p>
+                                  </AnimatePresence>
+                                </div>
+
+                                {/* Single-Row Full-Width Segmented Progress Bar (NEVER wraps) */}
+                                {showPerCardControls ? (
+                                  <div
+                                    className="relative w-full"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    {dotTooltip?.card === cardNum && (
+                                      <div
+                                        role="tooltip"
+                                        className="pointer-events-none absolute bottom-full start-0 z-30 mb-1.5 max-w-[280px] rounded-[var(--radius-sm)] border border-[var(--border-accent)] bg-card px-2.5 py-1.5 text-[11px] leading-snug text-foreground shadow-[var(--shadow-card)]"
+                                      >
+                                        <span className="font-bold text-primary tabular-nums">
+                                          <bdi dir="ltr">
+                                            {formatNumberLocale(dotTooltip.action, lang)}/
+                                            {formatNumberLocale(dotTooltip.total, lang)}
+                                          </bdi>
+                                        </span>{' '}
+                                        <span className="text-muted-foreground">·</span>{' '}
+                                        <span>{dotTooltip.preview}</span>
+                                      </div>
+                                    )}
+
+                                    <div
+                                      role="group"
+                                      aria-label={`${pickText(tab.title)} ${formatNumberLocale(currentActionInCard, lang)} / ${formatNumberLocale(totalChapterSteps, lang)}`}
+                                      className={`flex flex-nowrap items-center w-full ${
+                                        isContinuousBar ? 'gap-0' : 'gap-[2px]'
+                                      }`}
+                                    >
+                                      {Array.from({ length: totalChapterSteps }).map((_, segIdx) => {
+                                        const isCurrent = segIdx === activeStepIdx;
+                                        const isPassed = segIdx < activeStepIdx;
+                                        const segStepIdx = chapterStartIdx + segIdx;
+                                        const segStep = TOUR_SCRIPT[segStepIdx];
+                                        const rawSentence =
+                                          segStep?.text[lang] || segStep?.text.en || '';
+                                        const previewText =
+                                          rawSentence.length > 54
+                                            ? `${rawSentence.slice(0, 52).trimEnd()}…`
+                                            : rawSentence;
+                                        const isFirst = segIdx === 0;
+                                        const isLast = segIdx === totalChapterSteps - 1;
+
+                                        return (
+                                          <button
+                                            key={segIdx}
+                                            type="button"
+                                            aria-label={`${cardCopy.stepTooltipPrefix} ${segIdx + 1}: ${previewText}`}
+                                            title={`${cardCopy.stepTooltipPrefix} ${formatNumberLocale(segIdx + 1, lang)} / ${formatNumberLocale(totalChapterSteps, lang)}`}
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              if (dotLongPressFiredRef.current) {
+                                                dotLongPressFiredRef.current = false;
+                                                return;
+                                              }
+                                              setDotTooltip(null);
+                                              tour.jumpToStep(segStepIdx);
+                                            }}
+                                            onMouseEnter={() => {
+                                              setDotTooltip({
+                                                card: cardNum,
+                                                action: segIdx + 1,
+                                                total: totalChapterSteps,
+                                                preview: previewText,
+                                              });
+                                            }}
+                                            onMouseLeave={() => {
+                                              setDotTooltip((prev) =>
+                                                prev?.card === cardNum && prev?.action === segIdx + 1
+                                                  ? null
+                                                  : prev
+                                              );
+                                            }}
+                                            onFocus={() => {
+                                              setDotTooltip({
+                                                card: cardNum,
+                                                action: segIdx + 1,
+                                                total: totalChapterSteps,
+                                                preview: previewText,
+                                              });
+                                            }}
+                                            onBlur={() => {
+                                              setDotTooltip((prev) =>
+                                                prev?.card === cardNum && prev?.action === segIdx + 1
+                                                  ? null
+                                                  : prev
+                                              );
+                                            }}
+                                            onPointerDown={(e) => {
+                                              if (e.pointerType === 'mouse') return;
+                                              dotLongPressFiredRef.current = false;
+                                              if (dotLongPressTimerRef.current) {
+                                                window.clearTimeout(dotLongPressTimerRef.current);
+                                              }
+                                              dotLongPressTimerRef.current = window.setTimeout(() => {
+                                                dotLongPressFiredRef.current = true;
+                                                setDotTooltip({
+                                                  card: cardNum,
+                                                  action: segIdx + 1,
+                                                  total: totalChapterSteps,
+                                                  preview: previewText,
+                                                });
+                                              }, 360);
+                                            }}
+                                            onPointerUp={() => {
+                                              if (dotLongPressTimerRef.current) {
+                                                window.clearTimeout(dotLongPressTimerRef.current);
+                                                dotLongPressTimerRef.current = null;
+                                              }
+                                            }}
+                                            onPointerCancel={() => {
+                                              if (dotLongPressTimerRef.current) {
+                                                window.clearTimeout(dotLongPressTimerRef.current);
+                                                dotLongPressTimerRef.current = null;
+                                              }
+                                            }}
+                                            className="group flex-1 min-w-0 h-6 flex items-center cursor-pointer focus-visible:outline-none"
+                                          >
+                                            <span
+                                              className={`block w-full transition-colors duration-150 ${
+                                                isCurrent
+                                                  ? 'relative z-10 h-1.5 rounded-full bg-primary'
+                                                  : `h-1 ${
+                                                      isContinuousBar
+                                                        ? `${isFirst ? 'rounded-s-full' : ''} ${
+                                                            isLast ? 'rounded-e-full' : ''
+                                                          }`
+                                                        : 'rounded-full'
+                                                    } ${
+                                                      isPassed
+                                                        ? 'bg-primary/75 group-hover:bg-primary'
+                                                        : 'bg-[var(--border-hover)] group-hover:bg-primary/45'
+                                                    }`
+                                              }`}
+                                            />
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div
+                                    aria-hidden="true"
+                                    className="w-full h-1 rounded-full bg-[var(--border)] overflow-hidden"
+                                  >
+                                    <div
+                                      className="h-full rounded-full bg-primary transition-all duration-200"
+                                      style={{
+                                        width: `${Math.round(
+                                          ((activeStepIdx + 1) / Math.max(1, totalChapterSteps)) *
+                                            100
+                                        )}%`,
+                                      }}
+                                    />
+                                  </div>
+                                )}
+
+                                {/* Tidy Single-Row Controls: Replay, Prev, Play/Pause (Primary), Next + Step Counter */}
+                                {showPerCardControls && (
+                                  <div
+                                    data-tour-card-controls="true"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="flex items-center justify-between gap-2 pt-0.5"
+                                  >
+                                    <div className="flex items-center gap-2 shrink-0">
+                                      <button
+                                        type="button"
+                                        aria-label={cardCopy.replayStep}
+                                        title={cardCopy.replayStep}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          tour.replayStep();
+                                        }}
+                                        className="size-10 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)] transition cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                                      >
+                                        <RotateCcw className="size-4" />
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        aria-label={cardCopy.prevStep}
+                                        title={cardCopy.prevStep}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          tour.prevStep();
+                                        }}
+                                        className="size-10 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)] transition cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                                      >
+                                        {isRtl ? (
+                                          <ChevronRight className="size-4" />
+                                        ) : (
+                                          <ChevronLeft className="size-4" />
+                                        )}
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        aria-label={isPlayingNow ? cardCopy.pause : cardCopy.play}
+                                        title={isPlayingNow ? cardCopy.pause : cardCopy.play}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          tour.playOrPause();
+                                        }}
+                                        className="h-10 min-w-[46px] px-3 rounded-[var(--radius-sm)] bg-primary text-primary-foreground flex items-center justify-center hover:brightness-110 transition cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                                      >
+                                        {isPlayingNow ? (
+                                          <Pause className="size-4" />
+                                        ) : (
+                                          <Play className="size-4 fill-current" />
+                                        )}
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        aria-label={cardCopy.nextStep}
+                                        title={cardCopy.nextStep}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          tour.nextStep();
+                                        }}
+                                        className="size-10 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)] transition cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                                      >
+                                        {isRtl ? (
+                                          <ChevronLeft className="size-4" />
+                                        ) : (
+                                          <ChevronRight className="size-4" />
+                                        )}
+                                      </button>
+                                    </div>
+
+                                    <bdi
+                                      dir="ltr"
+                                      className="shrink-0 whitespace-nowrap font-mono tabular-nums text-[13px] font-semibold text-muted-foreground"
+                                    >
+                                      {formatNumberLocale(currentActionInCard, lang)} /{' '}
+                                      {formatNumberLocale(totalChapterSteps, lang)}
+                                    </bdi>
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  };
+
+                  const activeIdx = Math.max(0, Math.min(industry.tabs.length - 1, tour.activeCard - 1));
+                  const activeTourTab = industry.tabs[activeIdx];
+                  const otherTabs = industry.tabs
+                    .map((tItem, idx) => ({ tab: tItem, cardNum: idx + 1 }))
+                    .filter((item) => item.cardNum !== tour.activeCard);
 
                   return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isSelected}
-                      data-tour-card={cardNum}
-                      onClick={() => {
-                        if (isBanksTourEnabled) {
-                          tour.jumpToChapter(cardNum);
-                        } else {
-                          navigateTo(tab.id);
+                    <>
+                      {/* Desktop & Tablet (>=768px): All 7 cards (only active card expanded) */}
+                      <div
+                        role="tablist"
+                        aria-label={t.industryPage.sevenScreensAria}
+                        className={
+                          urlOptions.verticalLayout
+                            ? 'flex flex-col gap-3'
+                            : 'hidden md:flex md:flex-col gap-3'
                         }
-                      }}
-                      style={{ animationDelay: isLiteMode ? '0ms' : `${200 + tabIdx * 40}ms` }}
-                      className={`hero-enter relative text-start rounded-[var(--radius-lg)] border p-4 transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 cursor-pointer flex items-start gap-3.5 ${
-                        urlOptions.verticalLayout
-                          ? 'w-full min-h-[44px]'
-                          : 'shrink-0 w-[250px] min-[1025px]:w-full min-h-[44px]'
-                      } ${
-                        isSelected
-                          ? minimalMotion
-                            ? 'bg-card border-[var(--border-accent)]'
-                            : 'bg-card border-[var(--border-accent)] min-[1025px]:bg-transparent min-[1025px]:border-transparent'
-                          : 'bg-transparent border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)]'
-                      }`}
-                    >
-                      {isSelected && !minimalMotion && (
-                        <motion.span
-                          layoutId={`active-feature-tab-${industry.slug}`}
-                          aria-hidden="true"
-                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                          className={`${
-                            urlOptions.verticalLayout ? 'block' : 'hidden min-[1025px]:block'
-                          } absolute inset-0 rounded-[var(--radius-lg)] bg-card border border-[var(--border-accent)] shadow-[var(--shadow-card)] pointer-events-none`}
-                        />
-                      )}
+                      >
+                        {industry.tabs.map((tab, tabIdx) => renderTourCard(tab, tabIdx, false))}
+                      </div>
 
-                      {minimalMotion ? (
+                      {/* Mobile (<768px): Active Card Only + Horizontal Chips for Other 6 Chapters */}
+                      {!urlOptions.verticalLayout && activeTourTab && (
+                        <div className="w-full max-w-full min-w-0 flex flex-col gap-3 md:hidden">
+                          {renderTourCard(activeTourTab, activeIdx, true)}
+
+                          {!urlOptions.recording && (
+                            <div
+                              role="tablist"
+                              aria-label={t.industryPage.sevenScreensAria}
+                              className="w-full max-w-full min-w-0 flex items-center gap-2 overflow-x-auto touch-scroll-x no-scrollbar pb-1"
+                            >
+                              {otherTabs.map(({ tab: cTab, cardNum: cNum }) => (
+                                <button
+                                  key={cTab.id}
+                                  type="button"
+                                  role="tab"
+                                  aria-selected={false}
+                                  onClick={() => tour.jumpToChapter(cNum)}
+                                  className="shrink-0 min-h-[40px] inline-flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-card px-3 py-2 text-[13px] font-semibold text-foreground hover:border-[var(--border-accent)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                                >
+                                  <span className="text-[12px] font-bold tabular-nums text-primary">
+                                    {formatTwoDigitsLocale(cNum, lang)}
+                                  </span>
+                                  <span className="whitespace-nowrap">{pickText(cTab.title)}</span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()
+              ) : (
+                /* Non-Banks Industry Tabs */
+                <div
+                  ref={tabListRef}
+                  role="tablist"
+                  aria-label={t.industryPage.sevenScreensAria}
+                  className={
+                    urlOptions.verticalLayout
+                      ? 'flex flex-col gap-2.5'
+                      : 'flex gap-3 overflow-x-auto touch-scroll-x no-scrollbar pb-2 min-[1025px]:flex-col min-[1025px]:overflow-visible min-[1025px]:pb-0'
+                  }
+                >
+                  {industry.tabs.map((tab, tabIdx) => {
+                    const Icon = TAB_ICONS[tab.icon];
+                    const cardNum = tabIdx + 1;
+                    const isSelected = currentScreen === tab.id;
+
+                    return (
+                      <div
+                        key={tab.id}
+                        role="tab"
+                        tabIndex={0}
+                        aria-selected={isSelected}
+                        data-tour-card={cardNum}
+                        onClick={() => navigateTo(tab.id)}
+                        onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget) return;
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            navigateTo(tab.id);
+                          }
+                        }}
+                        style={{ animationDelay: isLiteMode ? '0ms' : `${200 + tabIdx * 40}ms` }}
+                        className={`hero-enter relative text-start rounded-[var(--radius-lg)] border p-4 transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 cursor-pointer flex items-start gap-3.5 focus-visible:outline-2 focus-visible:outline-primary ${
+                          urlOptions.verticalLayout
+                            ? 'w-full min-h-[44px]'
+                            : 'shrink-0 w-[308px] sm:w-[328px] min-[1025px]:w-full min-h-[44px]'
+                        } ${
+                          isSelected
+                            ? minimalMotion
+                              ? 'bg-card border-[var(--border-accent)]'
+                              : 'bg-card border-[var(--border-accent)] min-[1025px]:bg-transparent min-[1025px]:border-transparent'
+                            : 'bg-transparent border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)]'
+                        }`}
+                      >
+                        {isSelected && !minimalMotion && (
+                          <motion.span
+                            layoutId={`active-feature-tab-${industry.slug}`}
+                            aria-hidden="true"
+                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                            className={`${
+                              urlOptions.verticalLayout ? 'block' : 'hidden min-[1025px]:block'
+                            } absolute inset-0 rounded-[var(--radius-lg)] bg-card border border-[var(--border-accent)] shadow-[var(--shadow-card)] pointer-events-none`}
+                          />
+                        )}
+
                         <span
                           className={`relative z-10 size-10 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 border transition-colors duration-150 ${
                             isSelected
@@ -1352,96 +1924,25 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
                         >
                           <Icon className="size-5 stroke-[1.75]" />
                         </span>
-                      ) : (
-                        <motion.span
-                          animate={{ scale: isSelected ? [1, 1.14, 1] : 1 }}
-                          transition={{ duration: 0.24 }}
-                          className={`relative z-10 size-10 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 border transition-colors duration-150 ${
-                            isSelected
-                              ? 'bg-primary text-primary-foreground border-transparent'
-                              : 'bg-[var(--surface-hover)] border-[var(--border)] text-primary'
-                          }`}
-                        >
-                          <Icon className="size-5 stroke-[1.75]" />
-                        </motion.span>
-                      )}
 
-                      <span className="relative z-10 min-w-0 flex-1">
-                        <span className="flex items-center gap-2">
-                          <span className="text-[13px] font-bold tabular-nums text-primary">
-                            {tab.num}
-                          </span>
-                          <span className="text-[15px] font-bold text-foreground leading-snug truncate">
-                            {pickText(tab.title)}
-                          </span>
-                          {isTourActiveCard && (
-                            <span
-                              className={`ms-auto size-2 rounded-full shrink-0 ${
-                                tour.status === 'playing'
-                                  ? 'bg-primary tour-live-dot'
-                                  : 'bg-amber-500'
-                              }`}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </span>
-
-                        {isBanksTourEnabled ? (
-                          <span className="mt-1 flex flex-col justify-between min-h-[58px]">
-                            <AnimatePresence mode="wait" initial={false}>
-                              <motion.span
-                                key={
-                                  isTourActiveCard
-                                    ? `narr-${cardNum}-${tour.currentStep.id}-${narrationText.slice(0, 28)}`
-                                    : `default-${cardNum}-${lang}`
-                                }
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                exit={{ opacity: 0 }}
-                                transition={{ duration: minimalMotion ? 0.08 : 0.2, ease: 'easeOut' }}
-                                className={`block text-[13px] leading-relaxed ${
-                                  isTourActiveCard ? 'text-foreground font-medium' : 'text-muted-foreground'
-                                }`}
-                              >
-                                {narrationText}
-                              </motion.span>
-                            </AnimatePresence>
-
-                            {/* Fixed-height Progress Dots row (prevents vertical layout jumps) */}
-                            <span
-                              aria-hidden="true"
-                              className={`mt-1.5 h-2 flex items-center gap-1 transition-opacity duration-200 ${
-                                isTourActiveCard ? 'opacity-100' : 'opacity-0'
-                              }`}
-                            >
-                              {Array.from({ length: displayDotCount }).map((_, dotIdx) => {
-                                const isCurrent = dotIdx === activeDotIndex;
-                                const isPassed = dotIdx < activeDotIndex;
-                                return (
-                                  <span
-                                    key={dotIdx}
-                                    className={`rounded-full transition-all duration-200 ${
-                                      isCurrent
-                                        ? 'w-3 h-1.5 bg-primary'
-                                        : isPassed
-                                          ? 'size-1.5 bg-primary/55'
-                                          : 'size-1.5 bg-[var(--border-hover)]'
-                                    }`}
-                                  />
-                                );
-                              })}
+                        <span className="relative z-10 min-w-0 flex-1">
+                          <span className="flex items-center gap-2">
+                            <span className="text-[13px] font-bold tabular-nums text-primary">
+                              {formatTwoDigitsLocale(cardNum, lang)}
+                            </span>
+                            <span className="text-[15px] font-bold text-foreground leading-snug truncate">
+                              {pickText(tab.title)}
                             </span>
                           </span>
-                        ) : (
-                          <span className="mt-1 block text-[13px] leading-relaxed text-muted-foreground">
+                          <span className="mt-1 block text-[14px] leading-relaxed text-muted-foreground">
                             {pickText(tab.description)}
                           </span>
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>

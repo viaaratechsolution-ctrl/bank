@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Calendar as CalendarIcon,
   ChevronLeft,
@@ -30,6 +30,7 @@ interface TasksScreenProps {
   onOpenTask: (taskId: string) => void;
   onOpenCreateTask: () => void;
   onNavigate: (screen: DemoScreenId) => void;
+  tourSync?: { epoch: number; viewMode: 'list' | 'calendar' };
 }
 
 export const TasksScreen: React.FC<TasksScreenProps> = React.memo(({
@@ -42,11 +43,19 @@ export const TasksScreen: React.FC<TasksScreenProps> = React.memo(({
   onStatusChange,
   onOpenTask,
   onOpenCreateTask,
+  tourSync,
 }) => {
   const { lang, t, pickText } = useLanguage();
   const { isLiteMode, prefersReducedMotion } = useMotionProfile();
   const minimalMotion = isLiteMode || prefersReducedMotion;
-  const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
+  const [viewMode, setViewMode] = useState<'list' | 'calendar'>(tourSync?.viewMode ?? 'list');
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setViewMode(tourSync.viewMode);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   const ts = t.demo.tasks;
 

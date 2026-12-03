@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   FileText,
   Gauge,
@@ -21,17 +21,26 @@ interface PerformanceScreenProps {
   tasks: RuntimeTask[];
   onNavigate: (screen: DemoScreenId) => void;
   onShowToast: (msg: string) => void;
+  tourSync?: { epoch: number; period: PerformancePeriod };
 }
 
 export const PerformanceScreen: React.FC<PerformanceScreenProps> = React.memo(({
   industry,
   tasks,
   onShowToast,
+  tourSync,
 }) => {
   const { lang, t, pickText } = useLanguage();
   const pf = t.demo.performance;
   const pr = t.demo.periods;
-  const [period, setPeriod] = useState<PerformancePeriod>('all');
+  const [period, setPeriod] = useState<PerformancePeriod>(tourSync?.period ?? 'all');
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setPeriod(tourSync.period);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   const periodTasks = useMemo(
     () => filterTasksByPeriod(tasks, period),

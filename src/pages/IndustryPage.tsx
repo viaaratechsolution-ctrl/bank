@@ -71,7 +71,7 @@ export const IndustryPage: React.FC<IndustryPageProps> = React.memo(
           ref={heroSectionRef}
           id="demo"
           aria-labelledby="industry-demo-heading"
-          className={`relative overflow-hidden ${
+          className={`relative overflow-x-clip ${
             isRecordingTour ? 'min-h-screen flex items-center py-4 sm:py-6' : ''
           }`}
         >
@@ -83,7 +83,7 @@ export const IndustryPage: React.FC<IndustryPageProps> = React.memo(
 
           <div
             className={`viaara-container relative ${
-              isRecordingTour ? 'py-4' : 'pt-10 pb-14 md:pt-14 md:pb-24'
+              isRecordingTour ? 'py-4' : 'pt-6 pb-12 md:pt-10 md:pb-16'
             }`}
           >
             {!isRecordingTour && (

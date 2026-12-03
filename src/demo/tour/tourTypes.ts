@@ -70,14 +70,22 @@ export interface TourStepConfig {
   };
 }
 
+export type AudioNarrationLang = 'ar' | 'en';
+
+export type AfterJumpBehavior = 'play' | 'pause';
+
 export interface TourUrlOptions {
   chapter: number | null;
   step: { card: number; action: number } | null;
   speed: TourSpeed | null;
   recording: boolean;
+  clean: boolean;
+  loop: boolean;
+  voice: boolean;
   verticalLayout: boolean;
   coverage: boolean;
   autoplay: boolean;
+  isCueEditor: boolean;
 }
 
 export interface CoverageRow {
@@ -85,3 +93,53 @@ export interface CoverageRow {
   exercised: boolean;
   coveredBy: string[];
 }
+
+export interface ChapterCueEntry {
+  stepId: string;
+  action: number;
+  startSec: number;
+  endSec: number;
+}
+
+export interface ChapterCueSheet {
+  card: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  audioSrc: string;
+  durationSec: number;
+  rawSilenceCount: number;
+  actionCount: number;
+  cues: ChapterCueEntry[];
+}
+
+export type ChapterCueMap = Record<1 | 2 | 3 | 4 | 5 | 6 | 7, ChapterCueSheet>;
+
+export interface TourUiCheckpoint {
+  epoch: number;
+  homePeriod: 'all' | 'today' | 'week' | 'month';
+  showInviteModal: boolean;
+  inviteRole: 'viewer' | 'member' | 'manager' | 'admin';
+  inviteEmail: string;
+  tasksViewMode: 'list' | 'calendar';
+  detailCommentText: string;
+  createForm: {
+    taskType: 'task' | 'appointment' | 'todo';
+    title: string;
+    groupId: string;
+    assigneeId: string;
+    dueOffsetDays: number;
+    timeSlot: string;
+    categoryId: string;
+    priority: 'low' | 'medium' | 'high';
+    details: string;
+    error: string;
+  };
+  myTaskNoteInput: string;
+  chatInput: string;
+  chatShowSecureBanner: boolean;
+  chatShowSendSheet: boolean;
+  chatShowInfoView: boolean;
+  perfPeriod: 'all' | 'today' | 'week' | 'month';
+  showNotifsDropdown: boolean;
+  scrollPositions: Record<string, 'top' | 'middle' | 'bottom'>;
+}
+
+

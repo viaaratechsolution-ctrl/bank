@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,6 +27,7 @@ interface DemoHeaderProps {
   notifications: IndustryNotificationConfig[];
   onNotificationClick: (notif: IndustryNotificationConfig) => void;
   onMarkAllRead: () => void;
+  tourSync?: { epoch: number; showNotifs: boolean };
 }
 
 export const DemoHeader: React.FC<DemoHeaderProps> = React.memo(({
@@ -40,9 +41,17 @@ export const DemoHeader: React.FC<DemoHeaderProps> = React.memo(({
   notifications,
   onNotificationClick,
   onMarkAllRead,
+  tourSync,
 }) => {
   const { isRtl, t, pickText } = useLanguage();
   const [showNotifs, setShowNotifs] = useState(false);
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setShowNotifs(tourSync.showNotifs);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   const hd = t.demo.header;
   const unreadCount = notifications.filter((n) => n.unread).length;

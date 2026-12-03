@@ -25,6 +25,19 @@ interface CreateTaskScreenProps {
   initialDraft?: { title?: string; categoryId?: string; groupId?: string };
   onCreateTask: (task: RuntimeTask) => void;
   onShowToast: (msg: string) => void;
+  tourSync?: {
+    epoch: number;
+    taskType: TaskTypeMode;
+    title: string;
+    groupId: string;
+    assigneeId: string;
+    dueOffsetDays: number;
+    timeSlot: string;
+    categoryId: string;
+    priority: TaskPriority;
+    details: string;
+    error: string;
+  };
 }
 
 export const CreateTaskScreen: React.FC<CreateTaskScreenProps> = React.memo(({
@@ -32,6 +45,7 @@ export const CreateTaskScreen: React.FC<CreateTaskScreenProps> = React.memo(({
   initialDraft,
   onCreateTask,
   onShowToast,
+  tourSync,
 }) => {
   const { lang, t, pickText } = useLanguage();
   const ct = t.demo.createTask;
@@ -39,18 +53,40 @@ export const CreateTaskScreen: React.FC<CreateTaskScreenProps> = React.memo(({
   const timeSlots = ct.timeSlots;
   const branches = industry.filters.groups.filter((g) => g.id !== 'all');
 
-  const [taskType, setTaskType] = useState<TaskTypeMode>('task');
-  const [title, setTitle] = useState(initialDraft?.title || '');
-  const [groupId, setGroupId] = useState(initialDraft?.groupId || branches[0]?.id || 'all');
-  const [assigneeId, setAssigneeId] = useState(industry.team[0]?.id || '');
-  const [dueOffsetDays, setDueOffsetDays] = useState<number>(1);
-  const [timeSlot, setTimeSlot] = useState<string>(() => timeSlots[1] || timeSlots[0] || '');
-  const [categoryId, setCategoryId] = useState(
-    initialDraft?.categoryId || industry.categories[0]?.id || ''
+  const [taskType, setTaskType] = useState<TaskTypeMode>(tourSync?.taskType ?? 'task');
+  const [title, setTitle] = useState(tourSync?.title ?? initialDraft?.title ?? '');
+  const [groupId, setGroupId] = useState(
+    tourSync?.groupId ?? initialDraft?.groupId ?? branches[0]?.id ?? 'all'
   );
-  const [priority, setPriority] = useState<TaskPriority>('medium');
-  const [details, setDetails] = useState('');
-  const [error, setError] = useState('');
+  const [assigneeId, setAssigneeId] = useState(
+    tourSync?.assigneeId ?? industry.team[0]?.id ?? ''
+  );
+  const [dueOffsetDays, setDueOffsetDays] = useState<number>(tourSync?.dueOffsetDays ?? 1);
+  const [timeSlot, setTimeSlot] = useState<string>(
+    () => tourSync?.timeSlot || timeSlots[1] || timeSlots[0] || ''
+  );
+  const [categoryId, setCategoryId] = useState(
+    tourSync?.categoryId ?? initialDraft?.categoryId ?? industry.categories[0]?.id ?? ''
+  );
+  const [priority, setPriority] = useState<TaskPriority>(tourSync?.priority ?? 'medium');
+  const [details, setDetails] = useState(tourSync?.details ?? '');
+  const [error, setError] = useState(tourSync?.error ?? '');
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setTaskType(tourSync.taskType);
+      setTitle(tourSync.title);
+      setGroupId(tourSync.groupId);
+      setAssigneeId(tourSync.assigneeId);
+      setDueOffsetDays(tourSync.dueOffsetDays);
+      setTimeSlot(tourSync.timeSlot || timeSlots[1] || timeSlots[0] || '');
+      setCategoryId(tourSync.categoryId);
+      setPriority(tourSync.priority);
+      setDetails(tourSync.details);
+      setError(tourSync.error);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   useEffect(() => {
     if (!timeSlots.includes(timeSlot)) {

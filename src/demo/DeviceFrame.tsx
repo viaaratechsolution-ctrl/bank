@@ -27,10 +27,10 @@ interface DeviceFrameProps {
   hideHomeIndicator?: boolean;
 }
 
-const BASE_PHONE_WIDTH = 368;
-const BASE_PHONE_HEIGHT = 720;
-const EXPANDED_PHONE_WIDTH = 400;
-const EXPANDED_PHONE_HEIGHT = 780;
+const BASE_PHONE_WIDTH = 380;
+const BASE_PHONE_HEIGHT = 740;
+const EXPANDED_PHONE_WIDTH = 408;
+const EXPANDED_PHONE_HEIGHT = 790;
 
 export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
   ({
@@ -173,7 +173,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
       <div
         ref={measureRef}
         data-ambient-paused={pauseFloat ? 'true' : 'false'}
-        style={{ width: isFocusMode ? 'min(100%, 400px)' : 'min(100%, 368px)' }}
+        style={{ width: isFocusMode ? 'min(100%, 408px)' : 'min(100%, 380px)' }}
         className="mx-auto max-w-full min-w-0 flex justify-center touch-pan-y select-none"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}

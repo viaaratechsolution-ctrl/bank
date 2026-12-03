@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Circle,
@@ -21,6 +21,7 @@ interface MyTaskScreenProps {
   onAddNote: (taskId: string, note: string) => void;
   onCompleteTask: (taskId: string) => void;
   onNavigate: (screen: DemoScreenId) => void;
+  tourSync?: { epoch: number; noteInput: string };
 }
 
 export const MyTaskScreen: React.FC<MyTaskScreenProps> = React.memo(({
@@ -31,10 +32,18 @@ export const MyTaskScreen: React.FC<MyTaskScreenProps> = React.memo(({
   onAddNote,
   onCompleteTask,
   onNavigate,
+  tourSync,
 }) => {
   const { lang, isRtl, t, pickText } = useLanguage();
   const mt = t.demo.myTask;
-  const [noteInput, setNoteInput] = useState('');
+  const [noteInput, setNoteInput] = useState(tourSync?.noteInput ?? '');
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setNoteInput(tourSync.noteInput);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   const due = formatRelativeDue(activeTask.dueOffsetDays, lang);
   const doneSteps = activeTask.steps.filter((s) => s.done).length;

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   CheckCircle2,
@@ -35,6 +35,13 @@ interface HomeScreenProps {
   onOpenTask: (taskId: string) => void;
   onOpenCreateTask: () => void;
   onShowToast: (msg: string) => void;
+  tourSync?: {
+    epoch: number;
+    period: PerformancePeriod;
+    showInviteModal: boolean;
+    inviteRole: 'viewer' | 'member' | 'manager' | 'admin';
+    inviteEmail: string;
+  };
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = React.memo(({
@@ -44,14 +51,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = React.memo(({
   onOpenTask,
   onOpenCreateTask,
   onShowToast,
+  tourSync,
 }) => {
   const { lang, t, pickText } = useLanguage();
   const { isLiteMode, prefersReducedMotion } = useMotionProfile();
   const minimalMotion = isLiteMode || prefersReducedMotion;
-  const [period, setPeriod] = useState<PerformancePeriod>('all');
-  const [showInviteModal, setShowInviteModal] = useState(false);
-  const [inviteRole, setInviteRole] = useState<'viewer' | 'member' | 'manager' | 'admin'>('member');
-  const [inviteEmail, setInviteEmail] = useState('');
+  const [period, setPeriod] = useState<PerformancePeriod>(tourSync?.period ?? 'all');
+  const [showInviteModal, setShowInviteModal] = useState(tourSync?.showInviteModal ?? false);
+  const [inviteRole, setInviteRole] = useState<'viewer' | 'member' | 'manager' | 'admin'>(
+    tourSync?.inviteRole ?? 'member'
+  );
+  const [inviteEmail, setInviteEmail] = useState(tourSync?.inviteEmail ?? '');
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setPeriod(tourSync.period);
+      setShowInviteModal(tourSync.showInviteModal);
+      setInviteRole(tourSync.inviteRole);
+      setInviteEmail(tourSync.inviteEmail);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   const h = t.demo.home;
 

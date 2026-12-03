@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,6 +39,7 @@ interface TaskDetailScreenProps {
   onCompleteTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
   onGoToExecution: () => void;
+  tourSync?: { epoch: number; commentText: string };
 }
 
 export const TaskDetailScreen: React.FC<TaskDetailScreenProps> = React.memo(({
@@ -52,11 +53,19 @@ export const TaskDetailScreen: React.FC<TaskDetailScreenProps> = React.memo(({
   onCompleteTask,
   onDeleteTask,
   onGoToExecution,
+  tourSync,
 }) => {
   const { lang, isRtl, t, pickText } = useLanguage();
   const td = t.demo.taskDetails;
   const pr = t.demo.priority;
-  const [commentText, setCommentText] = useState('');
+  const [commentText, setCommentText] = useState(tourSync?.commentText ?? '');
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setCommentText(tourSync.commentText);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   const assigner = teamMap[task.assignedById] || industry.team[0];
   const assignee = teamMap[task.assigneeId] || industry.team[0];

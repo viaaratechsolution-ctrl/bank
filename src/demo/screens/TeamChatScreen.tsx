@@ -43,6 +43,13 @@ interface TeamChatScreenProps {
   onOpenCreateTask: () => void;
   onBack: () => void;
   onShowToast: (msg: string) => void;
+  tourSync?: {
+    epoch: number;
+    input: string;
+    showSecureBanner: boolean;
+    showSendSheet: boolean;
+    showInfoView: boolean;
+  };
 }
 
 export const TeamChatScreen: React.FC<TeamChatScreenProps> = React.memo(({
@@ -56,17 +63,32 @@ export const TeamChatScreen: React.FC<TeamChatScreenProps> = React.memo(({
   onOpenCreateTask,
   onBack,
   onShowToast,
+  tourSync,
 }) => {
   const { lang, isRtl, t, pickText } = useLanguage();
   const tc = t.demo.teamChat;
   const { isLiteMode, prefersReducedMotion } = useMotionProfile();
   const minimalMotion = isLiteMode || prefersReducedMotion;
-  const [input, setInput] = useState('');
-  const [showSecureBanner, setShowSecureBanner] = useState(true);
-  const [showSendSheet, setShowSendSheet] = useState(false);
-  const [showInfoView, setShowInfoView] = useState(false);
+  const [input, setInput] = useState(tourSync?.input ?? '');
+  const [showSecureBanner, setShowSecureBanner] = useState(
+    tourSync?.showSecureBanner ?? true
+  );
+  const [showSendSheet, setShowSendSheet] = useState(tourSync?.showSendSheet ?? false);
+  const [showInfoView, setShowInfoView] = useState(tourSync?.showInfoView ?? false);
   const [isRecording, setIsRecording] = useState(false);
   const [recordSeconds, setRecordSeconds] = useState(0);
+
+  useEffect(() => {
+    if (tourSync && tourSync.epoch > 0) {
+      setInput(tourSync.input);
+      setShowSecureBanner(tourSync.showSecureBanner);
+      setShowSendSheet(tourSync.showSendSheet);
+      setShowInfoView(tourSync.showInfoView);
+      setIsRecording(false);
+      setRecordSeconds(0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourSync?.epoch]);
 
   const threadRef = useRef<HTMLDivElement | null>(null);
   const pointerDownAtRef = useRef<number | null>(null);
