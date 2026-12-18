@@ -17,8 +17,11 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onNavigate }) => {
       <Reveal>
         <div className="viaara-container py-12 space-y-8 text-start">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.15fr_1.45fr_1fr_0.85fr] md:items-start">
-            {/* Brand + Short Tagline */}
+            {/* Company Logo (Developer & Owner of Zeky) + Short Tagline */}
             <div className="space-y-3">
+              <p className="text-[12px] font-semibold text-primary">
+                {t.footer.developedByLabel}
+              </p>
               <a
                 href="/"
                 onClick={(e) => {

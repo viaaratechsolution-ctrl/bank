@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 @theme {
   --color-background: var(--background);
@@ -28,53 +29,55 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Colors — Dark Theme (Original Palette) */
-  --background: #00070b;
-  --background-alt: #041016;
-  --foreground: #eef4f7;
-  --card: #001015;
-  --card-subtle: rgba(0, 16, 21, 0.6);
-  --popover: #001015;
-  --secondary: #001a1f;
-  --muted-foreground: #9db0c2;
-  --primary: #1ad1d1;
-  --primary-foreground: #001015;
-  --accent: #b0de49;
-  --accent-soft: rgba(26, 209, 209, 0.11);
-  --accent-foreground: #001015;
+  /* Colors — Zeky Dark Theme (Midnight Obsidian + Royal Blue) */
+  --background: #060814;
+  --background-alt: #0a0e22;
+  --foreground: #f4f6fc;
+  --card: #0d1229;
+  --card-subtle: rgba(13, 18, 41, 0.72);
+  --popover: #101633;
+  --secondary: #141c3d;
+  --muted-foreground: #9ca8c9;
+  --primary: #727eff;
+  --primary-foreground: #060814;
+  --primary-solid: #1d27f5;
+  --primary-solid-fg: #ffffff;
+  --accent: #95a4ff;
+  --accent-soft: rgba(29, 39, 245, 0.16);
+  --accent-foreground: #ffffff;
   --destructive: #e11d48;
-  --destructive-foreground: #eef4f7;
+  --destructive-foreground: #f4f6fc;
 
   /* Structural Borders & Interactive States */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.17);
-  --border-accent: rgba(26, 209, 209, 0.36);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #1ad1d1;
-  --surface-hover: rgba(255, 255, 255, 0.04);
-  --surface-active: rgba(255, 255, 255, 0.07);
-  --glass-bg: rgba(0, 7, 11, 0.86);
-  --step-dot-bg: rgba(255, 255, 255, 0.9);
-  --step-dot-fg: #001015;
+  --border: rgba(199, 208, 254, 0.1);
+  --border-hover: rgba(199, 208, 254, 0.22);
+  --border-accent: rgba(114, 126, 255, 0.42);
+  --input: rgba(199, 208, 254, 0.14);
+  --ring: #727eff;
+  --surface-hover: rgba(199, 208, 254, 0.05);
+  --surface-active: rgba(114, 126, 255, 0.13);
+  --glass-bg: rgba(6, 8, 20, 0.86);
+  --step-dot-bg: #eef0ff;
+  --step-dot-fg: #090b1a;
 
   /* Glows, Gradients & Cursor Spotlight */
-  --glow-color: rgba(26, 209, 209, 0.9);
-  --glow-opacity-hero: 0.11;
-  --glow-opacity-phone: 0.09;
-  --cursor-spotlight: rgba(26, 209, 209, 0.1);
-  --cursor-glow-opacity: 0.085;
-  --bg-gradient: linear-gradient(180deg, #00070b 0%, #031117 48%, #00070b 100%);
-  --grid-dot: rgba(255, 255, 255, 0.13);
-  --grid-shimmer: rgba(26, 209, 209, 0.075);
+  --glow-color: rgba(29, 39, 245, 0.72);
+  --glow-opacity-hero: 0.16;
+  --glow-opacity-phone: 0.12;
+  --cursor-spotlight: rgba(114, 126, 255, 0.11);
+  --cursor-glow-opacity: 0.09;
+  --bg-gradient: linear-gradient(180deg, #060814 0%, #090e26 48%, #060814 100%);
+  --grid-dot: rgba(199, 208, 254, 0.14);
+  --grid-shimmer: rgba(114, 126, 255, 0.09);
   --noise-opacity: 0.022;
-  --divider-glow: rgba(26, 209, 209, 0.28);
-  --brand-gradient: linear-gradient(120deg, #1ad1d1 0%, #b0de49 50%, #1ad1d1 100%);
-  --surface-zeky: #020c14;
-  --zeky-blue: #38bdf8;
-  --zeky-blue-gradient: linear-gradient(120deg, #2F9FF2 0%, #3EC9EE 100%);
-  --zeky-orb-blue: rgba(47, 159, 242, 0.28);
-  --selection-bg: #1ad1d1;
-  --selection-fg: #001015;
+  --divider-glow: rgba(114, 126, 255, 0.34);
+  --brand-gradient: linear-gradient(120deg, #727eff 0%, #b4beff 50%, #4e5bff 100%);
+  --surface-zeky: #080c20;
+  --zeky-blue: #7b86ff;
+  --zeky-blue-gradient: linear-gradient(120deg, #6b76ff 0%, #a5afff 100%);
+  --zeky-orb-blue: rgba(29, 39, 245, 0.3);
+  --selection-bg: #1d27f5;
+  --selection-fg: #ffffff;
 
   /* Phone Bezel Frame (Exterior Only) */
   --bezel-outer: linear-gradient(180deg, rgba(82, 82, 91, 0.85) 0%, rgba(39, 39, 42, 1) 50%, rgba(63, 63, 70, 0.85) 100%);
@@ -89,9 +92,9 @@
   --shadow-device: 0 28px 64px -24px rgba(0, 0, 0, 0.78);
 
   /* Scrollbar */
-  --scrollbar-track: #00070b;
-  --scrollbar-thumb: rgba(157, 176, 194, 0.28);
-  --scrollbar-thumb-hover: rgba(157, 176, 194, 0.45);
+  --scrollbar-track: #060814;
+  --scrollbar-thumb: rgba(156, 168, 201, 0.28);
+  --scrollbar-thumb-hover: rgba(156, 168, 201, 0.45);
 
   /* Motion Tokens */
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -148,52 +151,54 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Colors — Soft Cool Off-White Theme (WCAG AA+ Verified) */
-  --background: #f4f7f9;
-  --background-alt: #eaf0f4;
-  --foreground: #0f172a;
+  /* Colors — Zeky Light Theme (#F5F6FA + Royal Blue #1D27F5 + #090B1A) */
+  --background: #f5f6fa;
+  --background-alt: #eceff8;
+  --foreground: #090b1a;
   --card: #ffffff;
-  --card-subtle: rgba(255, 255, 255, 0.82);
+  --card-subtle: rgba(255, 255, 255, 0.88);
   --popover: #ffffff;
-  --secondary: #e4ecef;
+  --secondary: #e7ebf8;
   --muted-foreground: #475569;
-  --primary: #0b7a72; /* Deepened teal: >5:1 contrast on #ffffff & with #ffffff text */
+  --primary: #1d27f5;
   --primary-foreground: #ffffff;
-  --accent: #3f6d11;
-  --accent-soft: rgba(11, 122, 114, 0.1);
+  --primary-solid: #1d27f5;
+  --primary-solid-fg: #ffffff;
+  --accent: #4338ca;
+  --accent-soft: #eef0ff;
   --accent-foreground: #ffffff;
   --destructive: #be123c;
   --destructive-foreground: #ffffff;
 
   /* Structural Borders & Interactive States */
-  --border: rgba(15, 23, 42, 0.09);
-  --border-hover: rgba(15, 23, 42, 0.2);
-  --border-accent: rgba(11, 122, 114, 0.38);
-  --input: rgba(15, 23, 42, 0.14);
-  --ring: #0b7a72;
-  --surface-hover: rgba(15, 23, 42, 0.04);
-  --surface-active: rgba(15, 23, 42, 0.07);
-  --glass-bg: rgba(244, 247, 249, 0.86);
-  --step-dot-bg: #e2e8f0;
-  --step-dot-fg: #0f172a;
+  --border: rgba(9, 11, 26, 0.085);
+  --border-hover: rgba(9, 11, 26, 0.19);
+  --border-accent: rgba(29, 39, 245, 0.32);
+  --input: rgba(9, 11, 26, 0.14);
+  --ring: #1d27f5;
+  --surface-hover: rgba(29, 39, 245, 0.045);
+  --surface-active: rgba(29, 39, 245, 0.09);
+  --glass-bg: rgba(245, 246, 250, 0.88);
+  --step-dot-bg: #eef0ff;
+  --step-dot-fg: #090b1a;
 
   /* Glows, Gradients & Cursor Spotlight */
-  --glow-color: rgba(13, 148, 136, 0.38);
-  --glow-opacity-hero: 0.14;
-  --glow-opacity-phone: 0.12;
-  --cursor-spotlight: rgba(11, 122, 114, 0.08);
+  --glow-color: rgba(29, 39, 245, 0.28);
+  --glow-opacity-hero: 0.13;
+  --glow-opacity-phone: 0.11;
+  --cursor-spotlight: rgba(29, 39, 245, 0.08);
   --cursor-glow-opacity: 0.06;
-  --bg-gradient: linear-gradient(180deg, #f4f7f9 0%, #ebf2f5 48%, #f4f7f9 100%);
-  --grid-dot: rgba(15, 23, 42, 0.085);
-  --grid-shimmer: rgba(11, 122, 114, 0.055);
+  --bg-gradient: linear-gradient(180deg, #f5f6fa 0%, #eef1fb 48%, #f5f6fa 100%);
+  --grid-dot: rgba(9, 11, 26, 0.08);
+  --grid-shimmer: rgba(29, 39, 245, 0.06);
   --noise-opacity: 0.015;
-  --divider-glow: rgba(11, 122, 114, 0.22);
-  --brand-gradient: linear-gradient(120deg, #0b7a72 0%, #2f7d32 50%, #0b7a72 100%);
-  --surface-zeky: #ebf3fa;
-  --zeky-blue: #1874C8;
-  --zeky-blue-gradient: linear-gradient(120deg, #1E82D8 0%, #2CB5E8 100%);
-  --zeky-orb-blue: rgba(47, 159, 242, 0.2);
-  --selection-bg: #0b7a72;
+  --divider-glow: rgba(29, 39, 245, 0.24);
+  --brand-gradient: linear-gradient(120deg, #1d27f5 0%, #525dff 50%, #1d27f5 100%);
+  --surface-zeky: #eef0ff;
+  --zeky-blue: #1d27f5;
+  --zeky-blue-gradient: linear-gradient(120deg, #1d27f5 0%, #4e59ff 100%);
+  --zeky-orb-blue: rgba(29, 39, 245, 0.15);
+  --selection-bg: #1d27f5;
   --selection-fg: #ffffff;
 
   /* Phone Bezel Frame (Light-Mode Sleek Titanium Frame) */
@@ -209,13 +214,26 @@
   --shadow-device: 0 28px 60px -22px rgba(15, 23, 42, 0.22);
 
   /* Scrollbar */
-  --scrollbar-track: #eaf0f4;
+  --scrollbar-track: #eceff8;
   --scrollbar-thumb: rgba(71, 85, 105, 0.28);
   --scrollbar-thumb-hover: rgba(71, 85, 105, 0.48);
 }
 
 [data-theme="light"] .brand-logo-img {
   filter: brightness(0.76) contrast(1.12);
+}
+
+.zeky-logo-dark {
+  display: block;
+}
+.zeky-logo-light {
+  display: none;
+}
+[data-theme="light"] .zeky-logo-dark {
+  display: none;
+}
+[data-theme="light"] .zeky-logo-light {
+  display: block;
 }
 
 @layer base {
@@ -282,6 +300,15 @@
   select:focus-visible,
   textarea:focus-visible {
     outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .zeky-phone :is(button, a, input, select, textarea, [tabindex]):focus {
+    outline: none;
+  }
+
+  .zeky-phone :is(button, a, [tabindex]):focus-visible {
+    outline: 1.5px solid rgba(35, 44, 230, 0.36);
     outline-offset: 2px;
   }
 }
@@ -433,8 +460,8 @@
 }
 
 .btn-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--primary-solid);
+  color: var(--primary-solid-fg);
   border: 1px solid transparent;
   font-weight: 700;
 }
@@ -492,9 +519,9 @@
   padding-inline: 1rem;
   padding-block: 0.625rem;
   border-radius: var(--radius-md);
-  background-color: #071921;
-  color: #eef4f7;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #090b1a;
+  color: #f4f6fc;
+  border: 1px solid rgba(199, 208, 254, 0.18);
   box-shadow: var(--shadow-card);
   cursor: pointer;
   transition:
@@ -505,9 +532,9 @@
 }
 
 [data-theme="light"] .store-btn {
-  background-color: #0f172a;
+  background-color: #090b1a;
   color: #ffffff;
-  border-color: #0f172a;
+  border-color: #090b1a;
 }
 
 .store-btn::after {
@@ -896,15 +923,15 @@ html[dir="rtl"] .marquee-track {
 @keyframes fabPulseOnce {
   0% {
     transform: scale(1);
-    box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.35), 0 0 0 0 rgba(13, 148, 136, 0.45);
+    box-shadow: 0 10px 15px -3px rgba(29, 39, 245, 0.35), 0 0 0 0 rgba(29, 39, 245, 0.45);
   }
   50% {
     transform: scale(1.06);
-    box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.35), 0 0 0 10px rgba(13, 148, 136, 0);
+    box-shadow: 0 10px 15px -3px rgba(29, 39, 245, 0.35), 0 0 0 10px rgba(29, 39, 245, 0);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.25), 0 0 0 0 rgba(13, 148, 136, 0);
+    box-shadow: 0 10px 15px -3px rgba(29, 39, 245, 0.25), 0 0 0 0 rgba(29, 39, 245, 0);
   }
 }
 
@@ -1316,30 +1343,35 @@ html[data-lite="true"] .store-btn::after {
   touch-action: pan-x pan-y;
 }
 
-/* Scoped Light Mobile App UI inside Phone Mockup (Unchanged Palette Across Themes) */
+/* Scoped Light/Dark Zeky Mobile App UI inside Phone Mockup (393x852 Coordinate Canvas) */
 .demo-phone {
   --demo-font: 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --phone-bg: #f8fafc;
+  --phone-bg: #ffffff;
   --phone-surface: #ffffff;
-  --phone-surface-2: #f1f5f9;
-  --phone-border: #e2e8f0;
-  --phone-text: #0f172a;
-  --phone-muted: #64748b;
-  --phone-accent: #0d9488;
-  --phone-accent-soft: #f0fdfa;
-  --phone-accent-border: #99f6e4;
-  --phone-urgent-bg: #fef2f2;
-  --phone-urgent-text: #be123c;
-  --phone-urgent-border: #fecdd3;
-  --phone-warn-bg: #fffbeb;
-  --phone-warn-text: #b45309;
-  --phone-warn-border: #fde68a;
-  --phone-pending-bg: #eff6ff;
-  --phone-pending-text: #1d4ed8;
-  --phone-pending-border: #bfdbfe;
+  --phone-surface-soft: #f3f4f8;
+  --phone-surface-2: #f3f4f8;
+  --phone-tint: #eef0ff;
+  --phone-border: #e8eaf2;
+  --phone-text: #070720;
+  --phone-muted: #7a7f9a;
+  --phone-dark: #070720;
+  --phone-dark-card: #111342;
+  --phone-accent: #2b2fe3;
+  --phone-accent-soft: #eef0ff;
+  --phone-accent-muted: #c7ccfc;
+  --phone-accent-border: #c7ccfc;
+  --phone-urgent-bg: #fce8ea;
+  --phone-urgent-text: #c93b3b;
+  --phone-urgent-border: #f8d0d4;
+  --phone-warn-bg: #f7edd1;
+  --phone-warn-text: #7a5107;
+  --phone-warn-border: #eedca8;
+  --phone-pending-bg: #eef0ff;
+  --phone-pending-text: #2b2fe3;
+  --phone-pending-border: #c7ccfc;
   font-family: var(--demo-font);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1349,7 +1381,7 @@ html[lang="en"] .demo-phone,
 html[lang="fr"] .demo-phone,
 html[lang="es"] .demo-phone {
   --demo-font: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
 .demo-phone button,
@@ -1367,8 +1399,29 @@ html[lang="es"] .demo-phone {
   }
 }
 
-.demo-phone[dir="rtl"] .uppercase {
+.demo-phone[dir="rtl"] .uppercase,
+[data-zeky-phone="true"][dir="rtl"] * {
   letter-spacing: normal;
+}
+
+[data-zeky-phone="true"][dir="rtl"] input,
+[data-zeky-phone="true"][dir="rtl"] textarea {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* Signature Zeky 45-deg Top-Start Chamfer Cut (mirrors cleanly in RTL) */
+.zeky-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+}
+.zeky-chamfer-sm {
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px);
+}
+.demo-phone[dir="rtl"] .zeky-chamfer {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.demo-phone[dir="rtl"] .zeky-chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
 }
 
 /* Guided Tour Cursor & Recording Waveform (GPU-composited transform & opacity only) */
@@ -1431,3 +1484,32 @@ html[lang="es"] .demo-phone {
   animation: voiceWaveBar 640ms ease-in-out infinite;
 }
 
+@keyframes zekyHaloPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.zeky-halo-pulse {
+  animation: zekyHaloPulse 2.4s ease-in-out infinite;
+}
+
+[data-ambient-paused="true"] .zeky-halo-pulse,
+[data-ambient-paused="true"] .voice-wave-bar,
+html[data-tab-hidden="true"] .zeky-halo-pulse,
+html[data-tab-hidden="true"] .voice-wave-bar,
+html[data-lite="true"] .zeky-halo-pulse {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zeky-halo-pulse,
+  .voice-wave-bar {
+    animation: none !important;
+  }
+}

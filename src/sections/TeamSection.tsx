@@ -87,9 +87,29 @@ export const TeamSection: React.FC<TeamSectionProps> = React.memo(
         >
           <div className="viaara-container py-12">
             <div className="flex items-center justify-between gap-4">
-              <p className={`text-[13px] font-semibold text-muted-foreground ${roleBadgeTypography}`}>
-                {teamT.compactTitle}
-              </p>
+              <div className="flex flex-wrap items-center gap-3 min-w-0">
+                <picture className="inline-flex items-center shrink-0">
+                  <source
+                    srcSet="/brand/viaara-logo-160.webp 1x, /brand/viaara-logo-320.webp 2x"
+                    type="image/webp"
+                  />
+                  <img
+                    src="/brand/viaara-logo-160.png"
+                    alt="Viaara Tech"
+                    width={160}
+                    height={59}
+                    loading="lazy"
+                    decoding="async"
+                    className="brand-logo-img h-6 sm:h-7 w-auto object-contain"
+                  />
+                </picture>
+                <span className="text-muted-foreground/50" aria-hidden="true">
+                  ·
+                </span>
+                <p className={`text-[13px] font-semibold text-muted-foreground ${roleBadgeTypography}`}>
+                  {teamT.compactTitle}
+                </p>
+              </div>
 
               <div className="flex items-center gap-2 shrink-0">
                 <button
@@ -214,6 +234,29 @@ export const TeamSection: React.FC<TeamSectionProps> = React.memo(
       >
         <div className="viaara-container viaara-section">
           <Reveal className="max-w-2xl mx-auto text-center">
+            <div className="mb-4 flex items-center justify-center gap-3">
+              <span className="text-[12px] font-medium text-muted-foreground">
+                {t.about.developedByLabel}
+              </span>
+              <span className="text-muted-foreground/50" aria-hidden="true">
+                ·
+              </span>
+              <picture className="inline-flex items-center">
+                <source
+                  srcSet="/brand/viaara-logo-160.webp 1x, /brand/viaara-logo-320.webp 2x"
+                  type="image/webp"
+                />
+                <img
+                  src="/brand/viaara-logo-160.png"
+                  alt="Viaara Tech"
+                  width={160}
+                  height={59}
+                  loading="lazy"
+                  decoding="async"
+                  className="brand-logo-img h-7 w-auto object-contain"
+                />
+              </picture>
+            </div>
             <p className={`text-[13px] font-semibold text-primary ${roleBadgeTypography}`}>
               {teamT.kicker}
             </p>

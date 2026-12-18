@@ -1,0 +1,572 @@
+{
+  "real-estate": {
+    "slug": "real-estate",
+    "icon": "building2",
+    "name": {
+      "ar": "التطوير العقاري",
+      "en": "Real Estate",
+      "fr": "Immobilier",
+      "es": "Bienes Raíces"
+    },
+    "shortDesc": {
+      "ar": "مبيعات الوحدات، التسليمات، معاينات المواقع، وخدمة العملاء.",
+      "en": "Unit sales, handovers, site inspections, and customer care.",
+      "fr": "Ventes de lots, livraisons, inspections de chantier et relation client.",
+      "es": "Venta de unidades, entregas, inspecciones de obra y atención al cliente."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة إدارة المبيعات والتسليمات العقارية",
+        "en": "Viaara Tech — Real Estate Sales & Handover Operations Demo",
+        "fr": "Viaara Tech — Démo Gestion des Ventes & Livraisons Immobilières",
+        "es": "Viaara Tech — Demo de Ventas Inmobiliarias y Entregas"
+      },
+      "description": {
+        "ar": "تجربة تفاعلية لمنصة تشغيل فرق المبيعات العقارية، تسليم الفيلات، معاينة المواقع، ومتابعة العملاء لحظياً.",
+        "en": "Interactive operations workspace for real estate sales, villa handovers, site inspections, and client follow-up.",
+        "fr": "Espace de travail interactif pour les ventes immobilières, livraisons de villas, inspections de chantier et suivi client.",
+        "es": "Espacio operativo interactivo para ventas inmobiliarias, entrega de villas, inspecciones de obra y seguimiento a clientes."
+      },
+      "ogImage": "/og/real-estate.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "إدارة كل حجز ومعاينة وتسليم،",
+        "en": "Manage every booking, site visit & handover",
+        "fr": "Pilotez chaque réservation, visite et remise des clés",
+        "es": "Gestiona cada reserva, visita y entrega de llaves"
+      },
+      "highlight": {
+        "ar": "في تناغم لحظي كامل.",
+        "en": "in real-time sync.",
+        "fr": "en synchronisation temps réel.",
+        "es": "en sincronía total en tiempo real."
+      },
+      "description": {
+        "ar": "جرّب نسخة تفاعلية كاملة مصممة لشركات التطوير العقاري في مصر: افتح ملف تسليم فيلا في فيليت، نفّذ خطوات المعاينة، وأضف مهمة جديدة لتشاهد مؤشرات الإنجاز تتحدث فوراً.",
+        "en": "Explore a live workspace built for Egyptian real estate developers: inspect a Villette villa handover, check off delivery steps, create a new site task, and watch Team IQ update live.",
+        "fr": "Explorez un espace en direct conçu pour les promoteurs immobiliers : suivez la livraison d'une villa à Villette, validez les étapes de remise, créez une tâche terrain et observez le Team IQ se mettre à jour.",
+        "es": "Explora un espacio en vivo diseñado para desarrolladores inmobiliarios: revisa la entrega de una villa en Villette, marca pasos de inspección, crea una nueva tarea de obra y mira cómo se actualiza Team IQ."
+      }
+    }
+  },
+  "cafes": {
+    "slug": "cafes",
+    "icon": "coffee",
+    "name": {
+      "ar": "المقاهي وسلاسل القهوة",
+      "en": "Cafés & Coffee Chains",
+      "fr": "Cafés & Chaînes de Café",
+      "es": "Cafeterías y Cadenas de Café"
+    },
+    "shortDesc": {
+      "ar": "معايرة الإسبريسو، سلامة الغذاء HACCP، FIFO، وطلبات الشركات.",
+      "en": "Espresso calibration, HACCP hygiene, FIFO stock, and B2B orders.",
+      "fr": "Calibrage espresso, hygiène HACCP, stocks FIFO et commandes B2B.",
+      "es": "Calibración espresso, higiene HACCP, inventario FIFO y pedidos B2B."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة تشغيل المقاهي وسلاسل القهوة",
+        "en": "Viaara Tech — Cafés & Coffee Chains Operations Demo",
+        "fr": "Viaara Tech — Démo Opérations Cafés & Chaînes de Café",
+        "es": "Viaara Tech — Demo de Operaciones para Cafeterías y Cadenas"
+      },
+      "description": {
+        "ar": "نظام تشغيل يومي لفروع القهوة: قوائم HACCP وFIFO، معايرة ماكينات الإسبريسو، طلبات المتجر الإلكتروني، وتوريدات الشركات.",
+        "en": "Daily operations workspace for coffee chains: HACCP & FIFO audits, espresso calibration, e-store fulfillment, and corporate orders.",
+        "fr": "Espace opérationnel quotidien pour chaînes de café : audits HACCP et FIFO, calibrage espresso, boutique en ligne et commandes B2B.",
+        "es": "Operación diaria para cadenas de café: auditorías HACCP y FIFO, calibración de espresso, tienda en línea y pedidos B2B."
+      },
+      "ogImage": "/og/cafes.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "اضبط جودة كل كوب وفرع،",
+        "en": "Standardize every brew and branch",
+        "fr": "Uniformisez chaque extraction et chaque point de vente,",
+        "es": "Estandariza cada taza y cada sucursal"
+      },
+      "highlight": {
+        "ar": "من المعايرة حتى التسليم.",
+        "en": "from calibration to dispatch.",
+        "fr": "du calibrage à la livraison.",
+        "es": "de la calibración al envío."
+      },
+      "description": {
+        "ar": "جرّب إدارة سلسلة مقاهي كاملة عبر فروع الزمالك والمعادي والتجمع: راجع معايرة الإسبريسو الصباحية، نفّذ فحص HACCP وFIFO، وتابع طلبات الشركات لحظياً.",
+        "en": "Run a multi-branch coffee chain across Zamalek, Maadi, and Tagamoa: verify morning espresso calibration, run HACCP/FIFO checks, and track B2B orders live.",
+        "fr": "Pilotez une chaîne multi-sites à Zamalek, Maadi et Tagamoa : vérifiez le calibrage espresso du matin, réalisez les audits HACCP/FIFO et suivez les commandes B2B en direct.",
+        "es": "Opera una cadena multisucursal en Zamalek, Maadi y Tagamoa: valida la calibración matutina de espresso, ejecuta controles HACCP/FIFO y sigue pedidos B2B en tiempo real."
+      }
+    }
+  },
+  "clinics": {
+    "slug": "clinics",
+    "icon": "stethoscope",
+    "name": {
+      "ar": "المستشفيات والعيادات",
+      "en": "Hospitals & Clinics",
+      "fr": "Hôpitaux & Cliniques",
+      "es": "Hospitales y Clínicas"
+    },
+    "shortDesc": {
+      "ar": "تعقيم الأجهزة، متابعة المرضى، نتائج المعامل، ومكافحة العدوى.",
+      "en": "Equipment sterilization, patient follow-up, lab results, infection control.",
+      "fr": "Stérilisation, suivi des patients, résultats labo et hygiène clinique.",
+      "es": "Esterilización, seguimiento a pacientes, laboratorio y control sanitario."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة تشغيل المستشفيات وسلاسل العيادات",
+        "en": "Viaara Tech — Hospitals & Clinic Chains Operations Demo",
+        "fr": "Viaara Tech — Démo Opérations Hôpitaux & Cliniques",
+        "es": "Viaara Tech — Demo de Operaciones para Hospitales y Clínicas"
+      },
+      "description": {
+        "ar": "إدارة يومية لفرق التمريض ومكافحة العدوى والمعامل ومتابعة المرضى عبر فروع العيادات في مصر.",
+        "en": "Daily clinical operations for sterilization, infection control, lab turnaround, and patient follow-up across branches.",
+        "fr": "Opérations cliniques quotidiennes pour stérilisation, prévention des infections, délais de laboratoire et suivi patient multi-sites.",
+        "es": "Operación clínica diaria para esterilización, control de infecciones, tiempos de laboratorio y seguimiento por sucursal."
+      },
+      "ogImage": "/og/clinics.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "ارفع دقة الرعاية ومكافحة العدوى،",
+        "en": "Elevate clinical safety and care",
+        "fr": "Renforcez la sécurité clinique et la qualité des soins",
+        "es": "Eleva la seguridad clínica y la atención médica"
+      },
+      "highlight": {
+        "ar": "في كل عيادة وقسم.",
+        "en": "across every clinic branch.",
+        "fr": "dans chaque clinique et service.",
+        "es": "en cada clínica y departamento."
+      },
+      "description": {
+        "ar": "شاهد كيف تدير سلاسل العيادات والمستشفيات في المهندسين ومصر الجديدة والتجمع دورات تعقيم الأوتوكلاف، تسليم نتائج المعامل، ومتابعة المرضى بعد الإجراءات الطبية.",
+        "en": "See how clinic chains in Mohandessin, Heliopolis, and New Cairo manage autoclave sterilization cycles, lab turnaround, and post-visit patient care.",
+        "fr": "Découvrez comment les réseaux de cliniques gèrent les cycles d'autoclave, la remise des résultats de laboratoire et les appels post-opératoires à Mohandessin, Héliopolis et Tagamoa.",
+        "es": "Descubre cómo redes de clínicas en Mohandessin, Heliopolis y Tagamoa gestionan ciclos de autoclave, entrega de resultados de laboratorio y seguimiento posoperatorio."
+      }
+    }
+  },
+  "salons": {
+    "slug": "salons",
+    "icon": "sparkles",
+    "name": {
+      "ar": "الصالونات ومراكز التجميل",
+      "en": "Beauty Salons & Spas",
+      "fr": "Salons de Beauté & Spas",
+      "es": "Salones de Belleza y Spas"
+    },
+    "shortDesc": {
+      "ar": "تأكيد المواعيد، مخزون المستحضرات، التعقيم، وجداول الخبيرات.",
+      "en": "Appointment confirmations, product stock, hygiene checks, staff rosters.",
+      "fr": "Confirmation des RDV, stocks produits, hygiène et plannings.",
+      "es": "Confirmación de citas, stock de insumos, desinfección y turnos."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة إدارة الصالونات النسائية ومراكز التجميل",
+        "en": "Viaara Tech — Women’s Salons & Beauty Centers Operations Demo",
+        "fr": "Viaara Tech — Démo Gestion des Salons de Beauté & Spas",
+        "es": "Viaara Tech — Demo de Operaciones para Salones de Belleza y Spas"
+      },
+      "description": {
+        "ar": "نظم حجوزات العميلات، جرد صبغات ومنتجات العناية، تعقيم الأدوات، وجداول خبيرات التجميل عبر فروعك.",
+        "en": "Streamline client confirmations, hair & skincare stock, tool sanitization, and stylist schedules across salon branches.",
+        "fr": "Organisez les confirmations clients, stocks de soins capillaires, désinfection des outils et plannings de spécialistes.",
+        "es": "Organiza confirmaciones de clientas, inventario capilar y facial, desinfección de herramientas y horarios de especialistas."
+      },
+      "ogImage": "/og/salons.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "تنسيق مواعيد وجلسات كل فرع،",
+        "en": "Coordinate every appointment and beauty station",
+        "fr": "Coordonnez chaque rendez-vous et poste beauté",
+        "es": "Coordina cada cita y estación de belleza"
+      },
+      "highlight": {
+        "ar": "بدون تضارب مواعيد أو نقص خامات.",
+        "en": "with zero clashes or stockouts.",
+        "fr": "sans chevauchement ni rupture de stock.",
+        "es": "sin cruces ni quiebres de stock."
+      },
+      "description": {
+        "ar": "استكشف نظام تشغيل صالونات التجميل في الزمالك والشيخ زايد ومصر الجديدة: تأكيد حجوزات العرائس، جرد الصبغات والكيراتين، وفحص تعقيم أجهزة الباديكير يومياً.",
+        "en": "Explore salon operations across Zamalek, Sheikh Zayed, and Heliopolis: bridal appointment confirmations, color & keratin stock counts, and daily tool sterilization.",
+        "fr": "Explorez le pilotage de salons à Zamalek, Sheikh Zayed et Héliopolis : confirmations mariées VIP, inventaire colorations & kératine et stérilisation UV quotidienne.",
+        "es": "Explora la operación de salones en Zamalek, Sheikh Zayed y Heliopolis: confirmación VIP de novias, conteo de tintes y keratina y esterilización UV diaria."
+      }
+    }
+  },
+  "restaurants": {
+    "slug": "restaurants",
+    "icon": "utensils",
+    "name": {
+      "ar": "المطاعم والمطابخ السحابية",
+      "en": "Restaurants & Cloud Kitchens",
+      "fr": "Restaurants & Cuisines Cloud",
+      "es": "Restaurantes y Cocinas Ocultas"
+    },
+    "shortDesc": {
+      "ar": "نظافة المطبخ، تحضير الطلبات، استلام الموردين، وتقليل الهدر.",
+      "en": "Kitchen hygiene, prep lines, supplier receiving, and waste tracking.",
+      "fr": "Hygiène cuisine, postes de préparation, réceptions et pertes.",
+      "es": "Higiene en cocina, líneas de preparación, proveedores y merma."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة تشغيل المطاعم والمطابخ السحابية",
+        "en": "Viaara Tech — Restaurants & Cloud Kitchens Operations Demo",
+        "fr": "Viaara Tech — Démo Opérations Restaurants & Cuisines Cloud",
+        "es": "Viaara Tech — Demo para Restaurantes y Cocinas Ocultas"
+      },
+      "description": {
+        "ar": "نظم خطوط تحضير المطبخ، فحص سلامة الغذاء، استلام الموردين، ومراقبة الهدر عبر فروعك والمطابخ السحابية.",
+        "en": "Run kitchen hygiene checks, prep stations, supplier receiving, and food waste tracking across dine-in & cloud kitchens.",
+        "fr": "Pilotez l'hygiène cuisine, la mise en place, la réception fournisseurs et le suivi du gaspillage en salle et dark kitchens.",
+        "es": "Controla higiene en cocina, estaciones de preparación, recepción de proveedores y merma en salón y dark kitchens."
+      },
+      "ogImage": "/og/restaurants.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "سيطر على خط المطبخ والهدر،",
+        "en": "Control every prep line and kitchen shift",
+        "fr": "Maîtrisez chaque poste de cuisine et les pertes",
+        "es": "Controla cada línea de cocina y merma"
+      },
+      "highlight": {
+        "ar": "قبل ساعة الذروة.",
+        "en": "before peak rush hits.",
+        "fr": "avant le coup de feu.",
+        "es": "antes de la hora pico."
+      },
+      "description": {
+        "ar": "جرّب تشغيل مطاعم ومطابخ سحابية في المعادي ومدينة نصر والتجمع: استلام توريدات اللحوم، قوائم نظافة المطبخ، ومتابعة الهدر اليومي لحظة بلحظة.",
+        "en": "Test restaurant & cloud-kitchen ops across Maadi, Nasr City, and Tagamoa: protein receiving checks, kitchen hygiene audits, and daily waste logs.",
+        "fr": "Testez le pilotage de restaurants et cuisines cloud à Maadi, Nasr City et Tagamoa : contrôle réception protéines, audits d'hygiène et pesée quotidienne des pertes.",
+        "es": "Prueba la operación de restaurantes y cocinas ocultas en Maadi, Nasr City y Tagamoa: recepción de cárnicos, auditorías de higiene y registro diario de desperdicio."
+      }
+    }
+  },
+  "schools": {
+    "slug": "schools",
+    "icon": "graduationCap",
+    "name": {
+      "ar": "المدارس ومراكز التدريب",
+      "en": "Schools & Training",
+      "fr": "Écoles & Centres de Formation",
+      "es": "Escuelas y Centros de Formación"
+    },
+    "shortDesc": {
+      "ar": "القبول والتسجيل، الحضور، متابعة أولياء الأمور، والامتحانات.",
+      "en": "Admissions, attendance, parent follow-up, exams, and maintenance.",
+      "fr": "Admissions, présences, suivi parents, examens et maintenance.",
+      "es": "Admisiones, asistencia, contacto con familias, exámenes y planta física."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة تشغيل المدارس ومراكز التدريب",
+        "en": "Viaara Tech — Schools & Training Centers Operations Demo",
+        "fr": "Viaara Tech — Démo Gestion Écoles & Centres de Formation",
+        "es": "Viaara Tech — Demo para Escuelas y Centros de Formación"
+      },
+      "description": {
+        "ar": "تنسيق ملفات القبول، غياب الطلاب، تواصل أولياء الأمور، لجان الامتحانات، وطلبات الصيانة المدرسية.",
+        "en": "Coordinate student admissions, attendance alerts, parent follow-up, exam prep, and campus facility requests.",
+        "fr": "Coordonnez inscriptions, alertes d'assiduité, échanges avec les parents, préparation d'examens et maintenance du campus.",
+        "es": "Coordina admisiones, alertas de asistencia, seguimiento con padres, exámenes y solicitudes de mantenimiento escolar."
+      },
+      "ogImage": "/og/schools.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "اربط شؤون الطلاب بالصيانة والإدارة،",
+        "en": "Connect student affairs, faculty & campus ops",
+        "fr": "Reliez vie scolaire, équipes pédagogiques et intendance",
+        "es": "Conecta asuntos estudiantiles, docentes y campus"
+      },
+      "highlight": {
+        "ar": "في مساحة عمل واحدة.",
+        "en": "in one unified hub.",
+        "fr": "dans un seul espace unifié.",
+        "es": "en un solo centro operativo."
+      },
+      "description": {
+        "ar": "جرّب إدارة المدارس الدولية ومراكز التدريب في التجمع والشيخ زايد والمعادي: من مقابلات القبول ومتابعة أولياء الأمور حتى تجهيز لجان الامتحانات وصيانة المعامل.",
+        "en": "Test international school & training ops in Tagamoa, Sheikh Zayed, and Maadi: admissions interviews, parent outreach, exam hall readiness, and lab maintenance.",
+        "fr": "Testez la gestion d'écoles internationales et centres de formation à Tagamoa, Sheikh Zayed et Maadi : entretiens d'admission, relances parents, préparation des salles d'examen et maintenance informatique.",
+        "es": "Prueba la operación de colegios internacionales y centros de formación en Tagamoa, Sheikh Zayed y Maadi: entrevistas de admisión, contacto a familias, salas de examen y mantenimiento."
+      }
+    }
+  },
+  "hotels": {
+    "slug": "hotels",
+    "icon": "hotel",
+    "name": {
+      "ar": "الفنادق والمنتجعات",
+      "en": "Hotels & Resorts",
+      "fr": "Hôtels & Complexes",
+      "es": "Hoteles y Resorts"
+    },
+    "shortDesc": {
+      "ar": "تجهيز الغرف Housekeeping، فحص الغرف، طلبات النزلاء، والصيانة.",
+      "en": "Housekeeping, room inspection, guest requests, and maintenance.",
+      "fr": "Housekeeping, inspection des chambres, demandes clients et maintenance.",
+      "es": "Housekeeping, inspección de habitaciones, huéspedes y mantenimiento."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة تشغيل الفنادق والمنتجعات السياحية",
+        "en": "Viaara Tech — Hotels & Resorts Operations Demo",
+        "fr": "Viaara Tech — Démo Opérations Hôtels & Complexes Touristiques",
+        "es": "Viaara Tech — Demo de Operaciones para Hoteles y Resorts"
+      },
+      "description": {
+        "ar": "تنسيق فوري بين الاستقبال والإشراف الداخلي Housekeeping والصيانة وتنفيذ طلبات النزلاء في فنادق مصر.",
+        "en": "Instant sync between Front Desk, Housekeeping, Engineering, and Guest Services across Egyptian resorts.",
+        "fr": "Synchronisation instantanée entre Réception, Housekeeping, Maintenance et Conciergerie dans vos hôtels.",
+        "es": "Sincronización instantánea entre Recepción, Housekeeping, Ingeniería y Atención al Huésped en resorts y hoteles."
+      },
+      "ogImage": "/og/hotels.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "كل غرفة جاهزة قبل وصول النزيل،",
+        "en": "Every suite inspected before check-in",
+        "fr": "Chaque suite inspectée avant l'arrivée du client",
+        "es": "Cada suite inspeccionada antes del check-in"
+      },
+      "highlight": {
+        "ar": "بأعلى معايير الضيافة.",
+        "en": "at five-star speed.",
+        "fr": "au rythme d'un cinq étoiles.",
+        "es": "con estándar cinco estrellas."
+      },
+      "description": {
+        "ar": "استعرض عمليات التشغيل الفندقي بين أجنحة الزمالك ومنتجعات الجونة وشرم الشيخ: تسليم الغرف، التفتيش النهائي، تلبية طلبات النزلاء، وإغلاق أعطال التكييف في دقائق.",
+        "en": "Explore hospitality operations across Zamalek, El Gouna, and Sharm El Sheikh: housekeeping turnovers, supervisor inspections, VIP guest requests, and rapid engineering fixes.",
+        "fr": "Explorez les opérations hôtelières à Zamalek, El Gouna et Charm el-Cheikh : remise en état des chambres, contrôles gouvernante, demandes VIP et interventions techniques rapides.",
+        "es": "Explora la operación hotelera en Zamalek, El Gouna y Sharm El Sheikh: rotación de habitaciones, inspecciones de supervisión, pedidos VIP y soporte técnico ágil."
+      }
+    }
+  },
+  "facility-management": {
+    "slug": "facility-management",
+    "icon": "wrench",
+    "name": {
+      "ar": "إدارة المرافق والصيانة",
+      "en": "Facility & Maintenance",
+      "fr": "Facility Management & Maintenance",
+      "es": "Gestión de Instalaciones y Mantenimiento"
+    },
+    "shortDesc": {
+      "ar": "أوامر الشغل، الزيارات الميدانية، قطع الغيار، والالتزام بـ SLA.",
+      "en": "Work orders, field visits, spare parts, and SLA compliance.",
+      "fr": "Ordres de travail, visites terrain, pièces détachées et SLA.",
+      "es": "Órdenes de trabajo, visitas técnicas, repuestos y cumplimiento SLA."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة إدارة المرافق والصيانة الميدانية SLA",
+        "en": "Viaara Tech — Facility & Maintenance Companies Operations Demo",
+        "fr": "Viaara Tech — Démo Facility Management & Maintenance SLA",
+        "es": "Viaara Tech — Demo de Mantenimiento y Gestión de Instalaciones SLA"
+      },
+      "description": {
+        "ar": "توزيع أوامر الشغل للمهندسين والفنيين، تتبع الزيارات الميدانية، صرف قطع الغيار، وضمان الالتزام بعقود الصيانة SLA.",
+        "en": "Dispatch work orders, track field visits, manage spare parts, and enforce SLA compliance across commercial sites.",
+        "fr": "Répartissez les bons d'intervention, suivez les visites terrain, gérez les pièces et garantissez le respect des SLA.",
+        "es": "Asigna órdenes de trabajo, sigue visitas en campo, gestiona repuestos y asegura el cumplimiento de contratos SLA."
+      },
+      "ogImage": "/og/facility-management.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "أغلق كل أمر شغل قبل انتهاء الـ SLA،",
+        "en": "Close every work order before SLA breach",
+        "fr": "Clôturez chaque bon d'intervention avant rupture de SLA",
+        "es": "Cierra cada orden de trabajo antes de vencer el SLA"
+      },
+      "highlight": {
+        "ar": "بمتابعة ميدانية دقيقة.",
+        "en": "with full field visibility.",
+        "fr": "avec une traçabilité terrain totale.",
+        "es": "con visibilidad total en campo."
+      },
+      "description": {
+        "ar": "جرّب منصة شركات إدارة المرافق والصيانة في القرية الذكية والعاصمة الإدارية والتجمع الخامس: أوامر شغل HVAC، صرف قطع الغيار، وتوثيق الزيارات بالصور.",
+        "en": "Test facility management ops across Smart Village, New Capital, and New Cairo: HVAC work orders, spare parts issuance, and photo-verified field sign-offs.",
+        "fr": "Testez les opérations de maintenance à Smart Village, Nouvelle Capitale et Tagamoa : ordres de travail CVC, sorties de pièces détachées et validations photo sur site.",
+        "es": "Prueba la operación de mantenimiento en Smart Village, Nueva Capital y Tagamoa: órdenes HVAC, salida de refacciones y cierres verificados con fotografía."
+      }
+    }
+  },
+  "insurance": {
+    "slug": "insurance",
+    "icon": "shieldCheck",
+    "name": {
+      "ar": "شركات التأمين",
+      "en": "Insurance Companies",
+      "fr": "Compagnies d'assurance",
+      "es": "Compañías de seguros"
+    },
+    "shortDesc": {
+      "ar": "معالجة المطالبات، المعاينات الميدانية، تجديد الوثائق، وشكاوى المؤمّن عليهم.",
+      "en": "Claims review, field inspections, policy renewals, and policyholder care.",
+      "fr": "Gestion des sinistres, expertises terrain, renouvellements et réclamations.",
+      "es": "Gestión de siniestros, inspecciones, renovaciones de pólizas y reclamos."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة تشغيل شركات التأمين وإدارة المطالبات",
+        "en": "Viaara Tech — Insurance Companies Operations Demo",
+        "fr": "Viaara Tech — Démo Opérations Compagnies d'assurance",
+        "es": "Viaara Tech — Demo de Operaciones para Compañías de Seguros"
+      },
+      "description": {
+        "ar": "تنظيم معالجة المطالبات، المعاينات الميدانية، تجديد الوثائق الجماعية والفردية، ومتابعة شكاوى العملاء عبر فروع التأمين.",
+        "en": "Streamline insurance claims processing, field loss inspections, policy renewals, and policyholder complaint resolution across branches.",
+        "fr": "Fluidifiez gestion des sinistres, expertises sur site, renouvellements de polices et traitement des réclamations assurés.",
+        "es": "Agiliza siniestros, peritajes en campo, renovaciones de pólizas y resolución de quejas de asegurados por sucursal."
+      },
+      "ogImage": "/og/insurance.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "سرّع تسوية المطالبات وتجديد الوثائق،",
+        "en": "Speed up claims and policy renewals",
+        "fr": "Accélérez vos sinistres et renouvellements de polices",
+        "es": "Agiliza siniestros y renovaciones de pólizas"
+      },
+      "highlight": {
+        "ar": "بمتابعة دقيقة في كل فرع.",
+        "en": "with clear branch visibility.",
+        "fr": "avec une visibilité claire par agence.",
+        "es": "con visibilidad clara por sucursal."
+      },
+      "description": {
+        "ar": "اختبر سير عمل شركات التأمين عبر مدينة نصر والقرية الذكية والإسكندرية والكول سنتر: مراجعة مطالبات السيارات والطبي، المعاينات الميدانية، تجديد الوثائق، وإغلاق شكاوى المؤمّن عليهم.",
+        "en": "Explore insurance workflows across Nasr City, Smart Village, Alexandria, and Call Center: motor and medical claims review, field loss inspections, policy renewals, and complaint resolution.",
+        "fr": "Testez les flux d'assurance à Nasr City, Smart Village, Alexandrie et au Centre d'appels : sinistres auto et santé, expertises terrain, renouvellements et suivi des réclamations.",
+        "es": "Explora flujos aseguradores en Nasr City, Smart Village, Alejandría y Call Center: revisión de siniestros auto y médicos, peritajes en campo, renovaciones y atención a reclamos."
+      }
+    }
+  },
+  "banks": {
+    "slug": "banks",
+    "icon": "landmark",
+    "name": {
+      "ar": "البنوك",
+      "en": "Banks",
+      "fr": "Banques",
+      "es": "Bancos"
+    },
+    "shortDesc": {
+      "ar": "متابعة فتح الحسابات، ملفات التمويل، أعطال الـ ATM، والامتثال KYC.",
+      "en": "Account onboarding, loan files, ATM service, and KYC verification.",
+      "fr": "Ouvertures de comptes, dossiers de crédit, maintenance DAB et KYC.",
+      "es": "Apertura de cuentas, solicitudes de crédito, mantenimiento ATM y KYC."
+    },
+    "seo": {
+      "title": {
+        "ar": "فيارا تك — منصة تشغيل البنوك وإدارة الفروع",
+        "en": "Viaara Tech — Banks Operations Demo",
+        "fr": "Viaara Tech — Démo Opérations Banques & Agences",
+        "es": "Viaara Tech — Demo de Operaciones para Bancos y Sucursales"
+      },
+      "description": {
+        "ar": "تنظيم فتح حسابات العملاء، مراجعة مستندات التمويل، صيانة أجهزة ATM، إغلاق الشكاوى، ومهام الامتثال اليومية عبر الفروع.",
+        "en": "Coordinate branch account onboarding, loan document review, ATM field maintenance, customer complaints, and daily branch checklists.",
+        "fr": "Coordonnez ouvertures de comptes, revue de dossiers de crédit, maintenance des DAB, réclamations et contrôles d'agence.",
+        "es": "Coordina apertura de cuentas, revisión de expedientes de crédito, mantenimiento de cajeros ATM, quejas y rutinas de sucursal."
+      },
+      "ogImage": "/og/banks.svg"
+    },
+    "hero": {
+      "label": {
+        "ar": "التجربة التفاعلية الحية",
+        "en": "Live Interactive Experience",
+        "fr": "Expérience interactive en direct",
+        "es": "Experiencia interactiva en vivo"
+      },
+      "title": {
+        "ar": "نظّم عمليات الفروع وطلبات العملاء،",
+        "en": "Coordinate branch tasks and customer requests",
+        "fr": "Coordonnez opérations d'agence et demandes clients",
+        "es": "Coordina tareas de sucursal y solicitudes de clientes"
+      },
+      "highlight": {
+        "ar": "من الأوامر الصوتية حتى صيانة الـ ATM.",
+        "en": "from voice capture to ATM maintenance.",
+        "fr": "de la commande vocale jusqu'aux automates DAB.",
+        "es": "desde captura por voz hasta cajeros ATM."
+      },
+      "description": {
+        "ar": "جرّب مساحة عمل زيكي للبنوك عبر المعادي ومصر الجديدة والشيخ زايد وخدمة العملاء: أوامر صوتية، لوحة مهام وكانبان، تسجيل الاجتماعات بالذكاء الاصطناعي، ومحادثات الفرق.",
+        "en": "Explore Zeky’s banking workspace across Maadi, Heliopolis, Sheikh Zayed, and Customer Care: voice-to-task AI, list/board/calendar views, meeting recording, and live KPIs.",
+        "fr": "Explorez l'espace bancaire Zeky à Maadi, Héliopolis, Sheikh Zayed et au Service Client : capture vocale IA, tableaux Kanban, réunions enregistrées et indicateurs en direct.",
+        "es": "Explora el espacio bancario de Zeky en Maadi, Heliópolis, Sheikh Zayed y Atención al Cliente: voz a tareas con IA, tableros Kanban, reuniones grabadas y métricas en vivo."
+      }
+    }
+  }
+}

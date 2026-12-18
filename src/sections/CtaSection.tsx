@@ -101,7 +101,7 @@ export const CtaSection: React.FC<CtaSectionProps> = React.memo(
                       {!isLiteMode && (
                         <span
                           aria-hidden="true"
-                          className="cta-btn-glow pointer-events-none absolute -inset-1.5 rounded-[var(--radius-lg)] bg-primary blur-md"
+                          className="cta-btn-glow pointer-events-none absolute -inset-1.5 rounded-[var(--radius-lg)] bg-[var(--primary-solid)] blur-md"
                         />
                       )}
                       <a

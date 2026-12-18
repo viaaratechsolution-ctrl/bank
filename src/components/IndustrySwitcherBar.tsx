@@ -56,8 +56,8 @@ export const IndustrySwitcherBar: React.FC<IndustrySwitcherBarProps> = React.mem
                 className={`relative min-h-[44px] sm:min-h-[40px] shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-[var(--radius-md)] border px-3.5 py-2 text-[13px] transition-colors duration-150 cursor-pointer ${
                   isActive
                     ? isLiteMode
-                      ? 'border-transparent bg-primary text-primary-foreground font-bold'
-                      : 'border-transparent text-primary-foreground font-bold'
+                      ? 'border-transparent bg-[var(--primary-solid)] text-[var(--primary-solid-fg)] font-bold'
+                      : 'border-transparent text-[var(--primary-solid-fg)] font-bold'
                     : 'border-[var(--border)] bg-card text-muted-foreground font-semibold hover:text-foreground hover:border-[var(--border-hover)]'
                 }`}
               >
@@ -66,7 +66,7 @@ export const IndustrySwitcherBar: React.FC<IndustrySwitcherBarProps> = React.mem
                     layoutId="industry-switcher-active-pill"
                     aria-hidden="true"
                     transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 rounded-[var(--radius-md)] bg-primary shadow-2xs pointer-events-none"
+                    className="absolute inset-0 rounded-[var(--radius-md)] bg-[var(--primary-solid)] shadow-2xs pointer-events-none"
                   />
                 )}
                 <Icon className="relative z-10 size-4 shrink-0" />

@@ -32,6 +32,29 @@ export const AboutSection: React.FC<AboutSectionProps> = React.memo(({ altSurfac
       <div className="viaara-container viaara-section text-start">
         <div className="grid gap-12 lg:grid-cols-[1.05fr_1.35fr] lg:items-start">
           <Reveal>
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <span className="text-[12px] font-medium text-muted-foreground">
+                {about.developedByLabel}
+              </span>
+              <span className="text-muted-foreground/50" aria-hidden="true">
+                ·
+              </span>
+              <picture className="inline-flex items-center">
+                <source
+                  srcSet="/brand/viaara-logo-160.webp 1x, /brand/viaara-logo-320.webp 2x"
+                  type="image/webp"
+                />
+                <img
+                  src="/brand/viaara-logo-160.png"
+                  alt="Viaara Tech"
+                  width={160}
+                  height={59}
+                  loading="lazy"
+                  decoding="async"
+                  className="brand-logo-img h-7 w-auto object-contain"
+                />
+              </picture>
+            </div>
             <p className={`text-[13px] font-semibold text-primary ${labelStyle}`}>
               {about.kicker}
             </p>

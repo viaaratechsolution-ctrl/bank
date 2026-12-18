@@ -142,6 +142,51 @@ export interface IndustryNotificationConfig {
   unread: boolean;
 }
 
+export interface ZekyIndustryProjectDef {
+  id: string;
+  title: LocalizedText;
+  dueMonth: number;
+  dueDay: number;
+  stages: {
+    id: string;
+    title: LocalizedText;
+    doneCount: number;
+    totalCount: number;
+    startMonth: number;
+    startDay: number;
+    endDay: number;
+  }[];
+}
+
+export interface ZekyIndustryGoalDef {
+  id: string;
+  title: LocalizedText;
+  subtitleDays: number;
+  tab: 'mine' | 'team' | 'done';
+  tasksDone: number;
+  tasksTotal: number;
+  keyResults: {
+    id: string;
+    label: LocalizedText;
+    valueLabel: LocalizedText;
+  }[];
+}
+
+export interface ZekyIndustryExtras {
+  invitedMember?: {
+    name: LocalizedText;
+    role: LocalizedText;
+  };
+  listeningPrompt?: {
+    main: LocalizedText;
+    tail: LocalizedText;
+    when: LocalizedText;
+    person: LocalizedText;
+  };
+  projects?: ZekyIndustryProjectDef[];
+  goals?: ZekyIndustryGoalDef[];
+}
+
 export interface IndustryConfig {
   slug: string;
   name: BilingualText;
@@ -182,6 +227,7 @@ export interface IndustryConfig {
   scriptedReplies: { senderId: string; text: BilingualText }[];
   kpis: IndustryKpiConfig[];
   notifications: IndustryNotificationConfig[];
+  zeky?: ZekyIndustryExtras;
 }
 
 export interface RuntimeTask extends IndustryTaskConfig {

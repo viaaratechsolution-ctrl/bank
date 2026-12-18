@@ -8,7 +8,7 @@ export type TourActionKind =
   | 'hold'
   | 'wait';
 
-export type TourSpeed = 0.75 | 1 | 1.5 | 2 | 4;
+export type TourSpeed = 0.5 | 0.75 | 1 | 1.5 | 2 | 4;
 
 export type TourPlaybackStatus =
   | 'idle'
@@ -86,6 +86,23 @@ export interface TourUrlOptions {
   coverage: boolean;
   autoplay: boolean;
   isCueEditor: boolean;
+  debugAudio: boolean;
+}
+
+export interface AudioDebugSnapshot {
+  currentUrl: string;
+  httpStatus: string;
+  readyState: number;
+  duration: number | null;
+  currentTime: number;
+  muted: boolean;
+  volume: number;
+  playbackRate: number;
+  preservesPitch: boolean;
+  paused: boolean;
+  unlocked: boolean;
+  elementCreated: boolean;
+  lastError: string;
 }
 
 export interface CoverageRow {
@@ -115,10 +132,11 @@ export type ChapterCueMap = Record<1 | 2 | 3 | 4 | 5 | 6 | 7, ChapterCueSheet>;
 export interface TourUiCheckpoint {
   epoch: number;
   homePeriod: 'all' | 'today' | 'week' | 'month';
+  homeVoiceStage: 'closed' | 'listening' | 'result';
   showInviteModal: boolean;
   inviteRole: 'viewer' | 'member' | 'manager' | 'admin';
   inviteEmail: string;
-  tasksViewMode: 'list' | 'calendar';
+  tasksViewMode: 'list' | 'calendar' | 'board';
   detailCommentText: string;
   createForm: {
     taskType: 'task' | 'appointment' | 'todo';
@@ -132,7 +150,12 @@ export interface TourUiCheckpoint {
     details: string;
     error: string;
   };
+  myTaskSubView: 'execution' | 'meetings' | 'goals';
+  myTaskMeetingStage: 'idle' | 'recording' | 'summary' | 'tasks' | 'transcript';
   myTaskNoteInput: string;
+  chatViewMode: 'thread' | 'list';
+  chatShowCallOverlay: boolean;
+  chatExtractedAdded: boolean;
   chatInput: string;
   chatShowSecureBanner: boolean;
   chatShowSendSheet: boolean;

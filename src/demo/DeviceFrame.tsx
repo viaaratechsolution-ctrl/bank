@@ -24,13 +24,20 @@ interface DeviceFrameProps {
   onUserInteract?: (target: EventTarget | null) => void;
   phoneContainerRef?: React.RefObject<HTMLDivElement | null>;
   isFocusMode?: boolean;
+  isDarkScreen?: boolean;
   hideHomeIndicator?: boolean;
+  hideStatusBar?: boolean;
+  forceLtr?: boolean;
+  forceScaleOne?: boolean;
 }
 
-const BASE_PHONE_WIDTH = 380;
-const BASE_PHONE_HEIGHT = 740;
-const EXPANDED_PHONE_WIDTH = 408;
-const EXPANDED_PHONE_HEIGHT = 790;
+// Inner screen grid is exact 393 x 852 CSS px (matching iPhone / Zeky screenshots)
+// Outer shell includes 2px titanium rim + 8px bezel = +20px total on each axis
+const SCREEN_WIDTH = 393;
+const SCREEN_HEIGHT = 852;
+const BEZEL_TOTAL = 20;
+const FRAME_WIDTH = SCREEN_WIDTH + BEZEL_TOTAL;
+const FRAME_HEIGHT = SCREEN_HEIGHT + BEZEL_TOTAL;
 
 export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
   ({
@@ -46,7 +53,11 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
     onUserInteract,
     phoneContainerRef,
     isFocusMode = false,
+    isDarkScreen = false,
     hideHomeIndicator = false,
+    hideStatusBar = false,
+    forceLtr = false,
+    forceScaleOne = false,
   }) => {
     const { dir, isRtl } = useLanguage();
     const { isLiteMode, prefersReducedMotion } = useMotionProfile();
@@ -54,9 +65,6 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
 
     const touchStartX = useRef<number | null>(null);
     const measureRef = useRef<HTMLDivElement | null>(null);
-
-    const designWidth = isFocusMode ? EXPANDED_PHONE_WIDTH : BASE_PHONE_WIDTH;
-    const designHeight = isFocusMode ? EXPANDED_PHONE_HEIGHT : BASE_PHONE_HEIGHT;
 
     const [scale, setScale] = useState<number>(1);
     const [isInView, setIsInView] = useState<boolean>(true);
@@ -98,6 +106,10 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
     }, [minimalMotion, onInteract]);
 
     useEffect(() => {
+      if (forceScaleOne) {
+        setScale(1);
+        return;
+      }
       const el = measureRef.current;
       if (!el) return;
 
@@ -106,11 +118,11 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
       const updateScale = () => {
         const availableWidth = el.getBoundingClientRect().width;
         const viewportH = typeof window !== 'undefined' ? window.innerHeight : 900;
-        const reservedHeight = isFocusMode ? 96 : viewportH < 720 ? 120 : 170;
-        const availableHeight = Math.max(460, viewportH - reservedHeight);
+        const reservedHeight = isFocusMode ? 88 : viewportH < 720 ? 110 : 155;
+        const availableHeight = Math.max(520, viewportH - reservedHeight);
 
-        const widthScale = availableWidth > 0 ? availableWidth / designWidth : 1;
-        const heightScale = availableHeight / designHeight;
+        const widthScale = availableWidth > 0 ? availableWidth / FRAME_WIDTH : 1;
+        const heightScale = availableHeight / FRAME_HEIGHT;
         const nextScale = Math.max(0.62, Math.min(1, widthScale, heightScale));
         setScale((prev) => (Math.abs(prev - nextScale) < 0.002 ? prev : nextScale));
       };
@@ -137,7 +149,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
         observer.disconnect();
         window.removeEventListener('resize', scheduleScaleUpdate);
       };
-    }, [designWidth, designHeight, isFocusMode]);
+    }, [isFocusMode, forceScaleOne]);
 
     const handleTouchStart = useCallback(
       (e: React.TouchEvent) => {
@@ -165,15 +177,19 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
       [isRtl, onSwipeNext, onSwipePrev]
     );
 
-    const scaledWidth = Math.round(designWidth * scale);
-    const scaledHeight = Math.round(designHeight * scale);
-    const pauseFloat = !isInView || isInteracting;
+    const scaledWidth = Math.round(FRAME_WIDTH * scale);
+    const scaledHeight = Math.round(FRAME_HEIGHT * scale);
+    const pauseFloat = !isInView || isInteracting || forceScaleOne;
+
+    const screenBgClass = isDarkScreen ? 'bg-[#070720] text-white' : 'bg-white text-[#070720]';
+    const statusTextClass = isDarkScreen ? 'text-white' : 'text-[#070720]';
+    const indicatorClass = isDarkScreen ? 'bg-white/95' : 'bg-[#070720]';
 
     return (
       <div
         ref={measureRef}
         data-ambient-paused={pauseFloat ? 'true' : 'false'}
-        style={{ width: isFocusMode ? 'min(100%, 408px)' : 'min(100%, 380px)' }}
+        style={{ width: forceScaleOne ? `${FRAME_WIDTH}px` : `min(100%, ${FRAME_WIDTH}px)` }}
         className="mx-auto max-w-full min-w-0 flex justify-center touch-pan-y select-none"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -187,37 +203,40 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
             height: `${scaledHeight}px`,
           }}
         >
-          {/* Glow behind phone: static plain radial gradient on Mobile Lite, breathing blurred glow on Desktop */}
-          {minimalMotion ? (
-            <div
-              className="pointer-events-none absolute -inset-6 rounded-[4rem]"
-              style={{
-                background: 'radial-gradient(circle, var(--glow-color) 0%, transparent 70%)',
-                opacity: 'var(--glow-opacity-phone)',
-              }}
-              aria-hidden="true"
-            />
-          ) : (
-            <div
-              className="phone-glow-breathe pointer-events-none absolute -inset-6 sm:-inset-8 rounded-[4rem] blur-3xl"
-              style={{
-                background: 'radial-gradient(circle, var(--glow-color) 0%, transparent 72%)',
-              }}
-              aria-hidden="true"
-            />
-          )}
+          {/* Glow behind phone */}
+          {!forceScaleOne &&
+            (minimalMotion ? (
+              <div
+                className="pointer-events-none absolute -inset-6 rounded-[4rem]"
+                style={{
+                  background: 'radial-gradient(circle, var(--glow-color) 0%, transparent 70%)',
+                  opacity: 'var(--glow-opacity-phone)',
+                }}
+                aria-hidden="true"
+              />
+            ) : (
+              <div
+                className="phone-glow-breathe pointer-events-none absolute -inset-6 sm:-inset-8 rounded-[4rem] blur-3xl"
+                style={{
+                  background: 'radial-gradient(circle, var(--glow-color) 0%, transparent 72%)',
+                }}
+                aria-hidden="true"
+              />
+            ))}
 
           <div
             className="absolute left-0 top-0 origin-top-left transition-transform duration-200 motion-reduce:transition-none"
             style={{
-              width: `${designWidth}px`,
-              height: `${designHeight}px`,
+              width: `${FRAME_WIDTH}px`,
+              height: `${FRAME_HEIGHT}px`,
               transform: scale < 1 ? `scale(${scale})` : undefined,
             }}
           >
             <div
               className={`relative h-full w-full ${
-                minimalMotion ? '' : `phone-float ${pauseFloat ? 'phone-float-paused' : ''}`
+                minimalMotion || forceScaleOne
+                  ? ''
+                  : `phone-float ${pauseFloat ? 'phone-float-paused' : ''}`
               }`}
             >
               {/* Side physical buttons */}
@@ -242,19 +261,18 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
                 aria-hidden="true"
               />
 
-              {/* Thinner Outer Bezel with Theme-Adaptive Frame & Shadow */}
+              {/* Outer Bezel + Inner App Canvas (exact 393 x 852 interior) */}
               <div
-                className="relative h-full w-full rounded-[3.1rem] p-[2px] shadow-[var(--shadow-device)]"
+                className="relative h-full w-full rounded-[3.25rem] p-[2px] shadow-[var(--shadow-device)]"
                 style={{ background: 'var(--bezel-outer)' }}
               >
                 <div
-                  className="h-full w-full rounded-[3rem] p-[8px]"
+                  className="h-full w-full rounded-[3.12rem] p-[8px]"
                   style={{ backgroundColor: 'var(--bezel-inner)' }}
                 >
-                  {/* Light Native App Interior (Unchanged) */}
                   <div
                     ref={phoneContainerRef}
-                    dir={dir}
+                    dir={forceLtr ? 'ltr' : dir}
                     onPointerDownCapture={(e) => {
                       if (e.isTrusted) onUserInteract?.(e.target);
                     }}
@@ -264,43 +282,39 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
                     onKeyDownCapture={(e) => {
                       if (e.isTrusted) onUserInteract?.(e.target);
                     }}
-                    className="demo-phone relative flex h-full w-full flex-col overflow-hidden rounded-[2.45rem] bg-[var(--phone-bg)] text-[var(--phone-text)] shadow-inner [transform:translateZ(0)]"
+                    className={`demo-phone relative flex h-full w-full flex-col overflow-hidden rounded-[2.65rem] ${screenBgClass} shadow-inner [transform:translateZ(0)]`}
                   >
-                    {/* Status Bar (9:41 + realistic notch + icons) */}
-                    <div
-                      dir="ltr"
-                      className="relative z-30 flex h-10 shrink-0 items-center justify-between bg-[var(--phone-surface)] px-7 pt-1 text-[12px] font-bold text-slate-900 select-none"
-                    >
-                      <span className="tabular-nums">{currentTime}</span>
+                    {/* Status Bar (9:41 + Dynamic Island + Signal/Wifi/Battery) */}
+                    {!hideStatusBar && (
+                      <div
+                        dir="ltr"
+                        className={`relative z-30 flex h-[48px] shrink-0 items-center justify-between px-7 pt-1 text-[14px] font-bold tracking-[-0.02em] select-none ${statusTextClass}`}
+                      >
+                        <span className="tabular-nums">{currentTime}</span>
 
-                      <span
-                        className="absolute left-1/2 top-2 h-[20px] w-[84px] -translate-x-1/2 rounded-full"
-                        style={{
-                          backgroundColor: 'var(--bezel-inner)',
-                          boxShadow: 'inset 0 0 0 1px var(--bezel-notch-ring)',
-                        }}
-                        aria-hidden="true"
-                      />
+                        <span
+                          className="absolute left-1/2 top-[11px] h-[30px] w-[112px] -translate-x-1/2 rounded-full bg-black"
+                          aria-hidden="true"
+                        />
 
-                      <span className="flex items-center gap-1.5 text-slate-900" aria-hidden="true">
-                        <Signal className="size-3.5" />
-                        <Wifi className="size-3.5" />
-                        <BatteryMedium className="size-4" />
-                      </span>
-                    </div>
+                        <span className={`flex items-center gap-1.5 ${statusTextClass}`} aria-hidden="true">
+                          <Signal className="size-3.5" />
+                          <Wifi className="size-3.5" />
+                          <BatteryMedium className="size-[18px]" />
+                        </span>
+                      </div>
+                    )}
 
-                    {/* Zone 1: Pinned Header */}
                     {header}
 
-                    {/* Zone 2: Bounded Middle Area */}
                     <div
-                      dir={dir}
-                      className="relative min-h-0 flex-1 flex flex-col overflow-hidden bg-[var(--phone-bg)] select-text"
+                      dir={forceLtr ? 'ltr' : dir}
+                      className="relative min-h-0 flex-1 flex flex-col overflow-hidden select-text"
                     >
                       {children}
                     </div>
 
-                    {/* Toast positioned cleanly inside phone container above bottom nav */}
+                    {/* Toast positioned cleanly inside phone container */}
                     <AnimatePresence>
                       {toast && (
                         <motion.div
@@ -311,15 +325,15 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
                           animate={{ opacity: 1, y: 0 }}
                           exit={minimalMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
                           transition={{ duration: minimalMotion ? 0.15 : 0.18 }}
-                          className={`absolute inset-x-3 bottom-[76px] z-40 rounded-2xl border border-teal-500/30 text-white px-3.5 py-2.5 text-[12px] font-semibold flex items-center justify-between gap-2 ${
+                          className={`absolute inset-x-4 bottom-[74px] z-40 rounded-2xl border border-[#2B2FE3]/40 text-white px-3.5 py-2.5 text-[12px] font-semibold flex items-center justify-between gap-2 ${
                             isLiteMode
-                              ? 'bg-slate-900 shadow-lg'
-                              : 'bg-slate-900/95 shadow-xl backdrop-blur-md'
+                              ? 'bg-[#070720] shadow-lg'
+                              : 'bg-[#070720]/95 shadow-xl backdrop-blur-md'
                           }`}
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <span
-                              className="size-2.5 rounded-full bg-[var(--phone-accent)] shrink-0"
+                              className="size-2.5 rounded-full bg-[#2B2FE3] shrink-0"
                               aria-hidden="true"
                             />
                             <span className="leading-snug">{toast.message}</span>
@@ -329,7 +343,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
                               type="button"
                               data-tour-id="toast.action-btn"
                               onClick={toast.onAction}
-                              className="shrink-0 rounded-lg bg-[var(--phone-accent)] px-2.5 py-1 text-[12px] font-bold text-white transition cursor-pointer"
+                              className="shrink-0 rounded-lg bg-[#2B2FE3] px-2.5 py-1 text-[12px] font-bold text-white transition cursor-pointer"
                             >
                               {toast.actionLabel}
                             </button>
@@ -338,16 +352,17 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = React.memo(
                       )}
                     </AnimatePresence>
 
-                    {/* Zone 3: Pinned Bottom Navigation */}
                     {bottomNav}
 
-                    {/* Home Indicator Safe Area */}
+                    {/* Bottom Home Indicator Pill */}
                     {!hideHomeIndicator && (
                       <div
-                        className="z-30 flex h-5 shrink-0 items-start justify-center bg-[var(--phone-surface)] pb-[env(safe-area-inset-bottom)] select-none"
+                        className={`z-30 flex h-[22px] shrink-0 items-center justify-center ${
+                          isDarkScreen ? 'bg-[#070720]' : 'bg-white'
+                        } select-none`}
                         aria-hidden="true"
                       >
-                        <span className="mt-1.5 h-1 w-28 rounded-full bg-slate-300" />
+                        <span className={`h-[4.5px] w-[128px] rounded-full ${indicatorClass}`} />
                       </div>
                     )}
 

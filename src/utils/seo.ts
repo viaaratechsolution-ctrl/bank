@@ -65,13 +65,18 @@ function upsertJsonLd(payload: RouteSeoPayload, fullUrl: string, fullImageUrl: s
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: payload.industryName ? `Viaara Tech — ${payload.industryName}` : 'Viaara Tech Workspace',
+    name: payload.industryName ? `Zeky — ${payload.industryName}` : 'Zeky by Viaara Tech',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'iOS, Android, Web',
     inLanguage: getIntlLocale(payload.lang),
     url: fullUrl,
     image: fullImageUrl,
     description: payload.description,
+    creator: {
+      '@type': 'Organization',
+      name: 'Viaara Tech',
+      url: typeof window !== 'undefined' ? window.location.origin : '',
+    },
     publisher: {
       '@type': 'Organization',
       name: 'Viaara Tech',
@@ -114,6 +119,10 @@ function upsertZekyJsonLd(lang: Language) {
       'https://apps.apple.com/app/id6759226041',
       'https://zeky.viaara-tech.com/',
     ],
+    creator: {
+      '@type': 'Organization',
+      name: 'Viaara Tech',
+    },
     publisher: {
       '@type': 'Organization',
       name: 'Viaara Tech',

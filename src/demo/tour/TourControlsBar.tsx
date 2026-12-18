@@ -23,6 +23,7 @@ interface TourControlsBarProps {
   elapsedMs: number;
   totalDurationMs: number;
   isExpandedPhone?: boolean;
+  isAudioMode?: boolean;
   onSpeedChange: (speed: TourSpeed) => void;
   onToggleMute: () => void;
   onVolumeChange: (volume: number) => void;
@@ -109,7 +110,7 @@ const LABELS = {
   },
 } as const;
 
-const SPEED_OPTIONS: TourSpeed[] = [0.75, 1, 1.5, 2];
+const SPEED_OPTIONS: TourSpeed[] = [0.5, 0.75, 1, 1.5, 2];
 
 export const TourControlsBar: React.FC<TourControlsBarProps> = React.memo(
   ({
@@ -122,6 +123,7 @@ export const TourControlsBar: React.FC<TourControlsBarProps> = React.memo(
     elapsedMs,
     totalDurationMs,
     isExpandedPhone = false,
+    isAudioMode = true,
     onSpeedChange,
     onToggleMute,
     onVolumeChange,
@@ -229,37 +231,39 @@ export const TourControlsBar: React.FC<TourControlsBarProps> = React.memo(
             )}
           </div>
 
-          {/* Mute Toggle + Volume Slider */}
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={onToggleMute}
-              aria-label={effectivelyMuted ? copy.unmute : copy.mute}
-              title={effectivelyMuted ? copy.unmute : copy.mute}
-              className={`size-8 sm:size-9 rounded-[var(--radius-sm)] border flex items-center justify-center transition cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)] ${
-                effectivelyMuted
-                  ? 'bg-[var(--background)] border-[var(--border)] text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)]'
-                  : 'bg-[var(--background)] border-[var(--border)] text-foreground hover:border-[var(--border-hover)]'
-              }`}
-            >
-              {effectivelyMuted ? (
-                <VolumeX className="size-3.5" />
-              ) : (
-                <Volume2 className="size-3.5" />
-              )}
-            </button>
+          {/* Mute Toggle + Volume Slider (hidden in timed-only mode) */}
+          {isAudioMode && (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={onToggleMute}
+                aria-label={effectivelyMuted ? copy.unmute : copy.mute}
+                title={effectivelyMuted ? copy.unmute : copy.mute}
+                className={`size-8 sm:size-9 rounded-[var(--radius-sm)] border flex items-center justify-center transition cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ring)] ${
+                  effectivelyMuted
+                    ? 'bg-[var(--background)] border-[var(--border)] text-muted-foreground hover:text-foreground hover:border-[var(--border-hover)]'
+                    : 'bg-[var(--background)] border-[var(--border)] text-foreground hover:border-[var(--border-hover)]'
+                }`}
+              >
+                {effectivelyMuted ? (
+                  <VolumeX className="size-3.5" />
+                ) : (
+                  <Volume2 className="size-3.5" />
+                )}
+              </button>
 
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={5}
-              value={effectivelyMuted ? 0 : Math.round(volume * 100)}
-              onChange={(e) => onVolumeChange(Number(e.target.value) / 100)}
-              aria-label={copy.volume}
-              className="w-10 sm:w-14 h-1.5 accent-[var(--primary)] cursor-pointer"
-            />
-          </div>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={5}
+                value={effectivelyMuted ? 0 : Math.round(volume * 100)}
+                onChange={(e) => onVolumeChange(Number(e.target.value) / 100)}
+                aria-label={copy.volume}
+                className="w-10 sm:w-14 h-1.5 accent-[var(--primary)] cursor-pointer"
+              />
+            </div>
+          )}
 
           {/* Loop Toggle */}
           <button

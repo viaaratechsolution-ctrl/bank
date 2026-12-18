@@ -59,6 +59,7 @@ export function parseTourUrlOptions(search?: string): TourUrlOptions {
   const autoplayParam = params.get('autoplay');
   const autoplay = autoplayParam !== '0' && autoplayParam !== 'false';
   const isCueEditor = params.get('page') === 'cue-editor';
+  const debugAudio = params.get('debug') === 'audio';
 
   if (coverage && speed === null) {
     speed = 4;
@@ -76,6 +77,7 @@ export function parseTourUrlOptions(search?: string): TourUrlOptions {
     coverage,
     autoplay,
     isCueEditor,
+    debugAudio,
   };
 }
 

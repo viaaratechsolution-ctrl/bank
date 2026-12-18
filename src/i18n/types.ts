@@ -116,6 +116,15 @@ export interface IndustryTranslationOverlay {
   scriptedReplies: string[];
   kpis: Record<string, { label: string; trend: string }>;
   notifications: Record<string, { title: string; time: string }>;
+  zeky?: {
+    invitedMember?: { name: string; role: string };
+    listeningPrompt?: { main: string; tail: string; when: string; person: string };
+    projects?: Record<string, { title: string; stages: Record<string, string> }>;
+    goals?: Record<
+      string,
+      { title: string; keyResults: Record<string, { label: string; valueLabel: string }> }
+    >;
+  };
 }
 
 export interface SiteDictionary {
@@ -166,6 +175,7 @@ export interface SiteDictionary {
     readyWorkflows: string;
   };
   about: {
+    developedByLabel: string;
     kicker: string;
     titlePrefix: string;
     titleHighlight: string;
@@ -251,6 +261,7 @@ export interface SiteDictionary {
     bookBtn: string;
   };
   footer: {
+    developedByLabel: string;
     homeAria: string;
     tagline: string;
     industriesHeading: string;
@@ -328,6 +339,19 @@ export interface SiteDictionary {
       priorityTasks: string;
       allTasks: string;
       newTaskAria: string;
+      holdToTalk: string;
+      listeningLabel: string;
+      voicePromptSample: string;
+      gotItTwoTasks: string;
+      checkBeforeSave: string;
+      saveBoth: string;
+      savedBothToast: string;
+      shortcutsLabel: string;
+      tilePeople: string;
+      tileMeetings: string;
+      tileGoals: string;
+      tileProjects: string;
+      spaceProgressTemplate: string;
       inviteTitle: string;
       inviteSubtitle: string;
       closeAria: string;
@@ -348,10 +372,17 @@ export interface SiteDictionary {
     tasks: {
       list: string;
       calendar: string;
+      board: string;
       pending: string;
       active: string;
       done: string;
       today: string;
+      morning: string;
+      afternoon: string;
+      noTimeSet: string;
+      boardTodo: string;
+      boardDoing: string;
+      projectsProgressTitle: string;
       noMatchingTasks: string;
       showAllTasks: string;
       newTaskAria: string;
@@ -368,6 +399,12 @@ export interface SiteDictionary {
       milestoneStart: string;
       milestoneDone: string;
       created: string;
+      voiceMemoSaidAt: string;
+      whenLabel: string;
+      spaceLabel: string;
+      categoryFieldLabel: string;
+      repeatLabel: string;
+      repeatNever: string;
       checklistSteps: string;
       attachments: string;
       upload: string;
@@ -415,6 +452,9 @@ export interface SiteDictionary {
       timeSlots: string[];
     };
     myTask: {
+      tabExecution: string;
+      tabMeetings: string;
+      tabGoals: string;
       assignedExecution: string;
       stepsDoneTemplate: string;
       checklistSteps: string;
@@ -424,8 +464,34 @@ export interface SiteDictionary {
       completedCheck: string;
       completeTask: string;
       reports: string;
+      recordMeetingTitle: string;
+      recordMeetingDesc: string;
+      startRecording: string;
+      stopRecording: string;
+      recordingPeopleLabel: string;
+      zekyCaughtTasks: string;
+      summaryTab: string;
+      tasksTab: string;
+      transcriptTab: string;
+      keyPointsTitle: string;
+      decisionsTitle: string;
+      reviewTasksTitle: string;
+      addSelectedTasks: string;
+      meetingSampleTitle: string;
+      meetingPoints: string[];
+      meetingDecisions: string[];
+      goalsTitle: string;
+      goalTitleSample: string;
+      goalSubtitleSample: string;
+      goalOnTrack: string;
+      keyResultsTitle: string;
+      linkedTasksTitle: string;
     };
     teamChat: {
+      chatsTitle: string;
+      filterAll: string;
+      filterSpaces: string;
+      filterDirect: string;
       info: string;
       channelSuffix: string;
       membersCountSuffix: string;
@@ -435,12 +501,22 @@ export interface SiteDictionary {
       groupMembers: string;
       you: string;
       backAria: string;
+      callAria: string;
       channelInfoAria: string;
       secureChatTitle: string;
       secureChatDesc: string;
       hideAria: string;
       teamTaskAdded: string;
       view: string;
+      zekyHeardTask: string;
+      heardTaskSample: string;
+      addExtractedTask: string;
+      extractedAddedToast: string;
+      callRecordingTitle: string;
+      callRecordingSub: string;
+      callEnd: string;
+      callMute: string;
+      callSpeaker: string;
       typingAria: string;
       emojiAria: string;
       recordingTemplate: string;
@@ -468,6 +544,11 @@ export interface SiteDictionary {
       teamIqTitle: string;
       teamIqDesc: string;
       metricsTitle: string;
+      tasksDoneLabel: string;
+      finishedOnTimeLabel: string;
+      meetingsRecordedLabel: string;
+      donePerDayTitle: string;
+      weekdayLetters: string[];
       completion: string;
       done: string;
       open: string;

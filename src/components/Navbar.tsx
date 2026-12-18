@@ -170,28 +170,31 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentPath, onNaviga
       className={`vt-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ease-out ${headerScrolledClass}`}
     >
       <div className="viaara-container flex h-16 items-center justify-between gap-2 sm:gap-4">
-        {/* Brand Logo (above-the-fold priority image) */}
+        {/* Brand Logo (above-the-fold priority image — Zeky dark & light variants) */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
           aria-label={t.nav.homeAria}
-          className="flex items-center shrink-0 rounded-[var(--radius-sm)]"
+          className="flex items-center shrink-0 whitespace-nowrap rounded-[var(--radius-sm)]"
         >
-          <picture>
-            <source
-              srcSet="/brand/viaara-logo-160.webp 1x, /brand/viaara-logo-320.webp 2x"
-              type="image/webp"
-            />
-            <img
-              src="/brand/viaara-logo-160.png"
-              alt="Viaara Tech"
-              width={160}
-              height={59}
-              fetchPriority="high"
-              decoding="async"
-              className="brand-logo-img h-8 sm:h-9 w-auto object-contain"
-            />
-          </picture>
+          <img
+            src="/assets/aistudio/Group_5_2f7433d4.png"
+            alt="Zeky"
+            width={962}
+            height={254}
+            fetchPriority="high"
+            decoding="async"
+            className="zeky-logo-dark h-7 sm:h-8 w-auto object-contain"
+          />
+          <img
+            src="/assets/aistudio/Group_6_c3e1d147.png"
+            alt="Zeky"
+            width={962}
+            height={254}
+            fetchPriority="high"
+            decoding="async"
+            className="zeky-logo-light h-7 sm:h-8 w-auto object-contain"
+          />
         </a>
 
         {/* Primary Single-Line Text Navigation + Industry Switcher */}

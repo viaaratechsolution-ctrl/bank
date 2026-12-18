@@ -136,26 +136,28 @@ export const GetAppSection: React.FC<GetAppSectionProps> = React.memo(() => {
       <div className="mx-auto w-full max-w-[1000px] px-4 sm:px-6 viaara-section relative z-10 text-center">
         {/* Centered Single-Column Stack (max-w 760px) */}
         <div className="mx-auto flex w-full max-w-[760px] flex-col items-center text-center">
-          {/* 1. Centered Optimized Logo */}
+          {/* 1. Centered Theme-Aware Logo (Dark vs Light) */}
           <Reveal delayMs={0}>
-            <picture>
-              <source
-                srcSet="/assets/zeky-logo-240.webp 240w, /assets/zeky-logo-480.webp 480w"
-                sizes="(max-width: 639px) 200px, 228px"
-                type="image/webp"
-              />
+            <div className={isLiteMode ? '' : 'logo-float'}>
               <img
-                src="/assets/zeky-logo-480.png"
+                src="/assets/aistudio/Group_5_2f7433d4.png"
                 alt="Zeky"
-                width={480}
-                height={170}
+                width={962}
+                height={254}
                 loading="lazy"
                 decoding="async"
-                className={`${
-                  isLiteMode ? '' : 'logo-float '
-                }mx-auto w-[200px] sm:w-[228px] h-auto max-w-full object-contain`}
+                className="zeky-logo-dark mx-auto w-[204px] sm:w-[244px] h-auto max-w-full object-contain"
               />
-            </picture>
+              <img
+                src="/assets/aistudio/Group_6_c3e1d147.png"
+                alt="Zeky"
+                width={962}
+                height={254}
+                loading="lazy"
+                decoding="async"
+                className="zeky-logo-light mx-auto w-[204px] sm:w-[244px] h-auto max-w-full object-contain"
+              />
+            </div>
           </Reveal>
 
           {/* 2. Small Label (24px below logo) */}
