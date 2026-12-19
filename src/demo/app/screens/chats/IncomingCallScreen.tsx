@@ -7,7 +7,7 @@ import { useZekyStore } from '../../store';
 export const IncomingCallScreen: React.FC = () => {
   const { data, nav, locale, dict } = useZekyStore();
   const spaceName = data.spaces[0]?.name || dict.common.team;
-  const answerLabel = locale === 'ar' ? dict.chats.accept : 'Answer';
+  const answerLabel = locale === 'en' ? 'Answer' : dict.chats.accept;
 
   return (
     <div className="flex flex-1 min-h-0 flex-col bg-[#070720] text-white px-6 pt-6 pb-8">

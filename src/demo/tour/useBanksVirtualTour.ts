@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PackLocale } from '../../data/packs/packBuilder';
 import { ZekyScreenKey } from '../app/types';
 import { BanksCursorState } from './BanksCursorOverlay';
 import {
@@ -22,6 +23,7 @@ import { TourSpeed } from './tourTypes';
 interface UseBanksVirtualTourParams {
   enabled: boolean;
   audioLang: BanksAudioLang;
+  phoneLocale: PackLocale;
   phoneContainerRef: React.RefObject<HTMLDivElement | null>;
   isPlaying: boolean;
   setIsPlaying: React.Dispatch<React.SetStateAction<boolean>>;
@@ -161,6 +163,7 @@ function releaseAudioElement(audio: HTMLAudioElement | null) {
 export function useBanksVirtualTour({
   enabled,
   audioLang,
+  phoneLocale,
   phoneContainerRef,
   isPlaying,
   setIsPlaying,
@@ -181,6 +184,7 @@ export function useBanksVirtualTour({
   const durationsRef = useRef<BanksChapterDurationsMap>(durationsMap);
   const enabledRef = useRef(enabled);
   const langRef = useRef<BanksAudioLang>(audioLang);
+  const phoneLocaleRef = useRef<PackLocale>(phoneLocale);
   const speedRef = useRef<TourSpeed>(speed);
   const mutedRef = useRef(isMuted);
   const volumeRef = useRef(volume);
@@ -218,6 +222,9 @@ export function useBanksVirtualTour({
   useEffect(() => {
     langRef.current = audioLang;
   }, [audioLang]);
+  useEffect(() => {
+    phoneLocaleRef.current = phoneLocale;
+  }, [phoneLocale]);
   useEffect(() => {
     speedRef.current = speed;
     if (primaryAudioRef.current) {
@@ -457,7 +464,11 @@ export function useBanksVirtualTour({
         const btn = target.closest('button');
         if (btn) {
           const aria = (btn.getAttribute('aria-label') || '').toLowerCase();
-          if (aria.includes('pause') || aria.includes('إيقاف مؤقت')) {
+          if (
+            aria.includes('pause') ||
+            aria.includes('pausar') ||
+            aria.includes('إيقاف مؤقت')
+          ) {
             return;
           }
         }
@@ -681,7 +692,7 @@ export function useBanksVirtualTour({
         }
         let current = action.clearFirst ? '' : el.value;
         const textToType = action.valueByLocale
-          ? action.valueByLocale[langRef.current]
+          ? action.valueByLocale[phoneLocaleRef.current] ?? action.valueByLocale[langRef.current]
           : (action.value ?? '');
         const charDelay = Math.max(22, sched.charMs || action.charMs || 44);
         for (const ch of textToType) {

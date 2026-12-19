@@ -25,7 +25,7 @@ export const ChatEmptyScreen: React.FC = () => {
       </div>
 
       <h1 className="text-[28px] font-bold tracking-[-0.03em] text-[#0C0C1A] leading-tight mb-4">
-        {locale === 'ar' ? dict.chats.title : 'Chat'}
+        {locale === 'en' ? 'Chat' : dict.chats.title}
       </h1>
 
       <p className="text-[12.5px] font-semibold text-[#767B93] mb-2">{dict.chats.teamChannel}</p>

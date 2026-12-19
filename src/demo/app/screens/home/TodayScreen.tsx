@@ -56,7 +56,10 @@ export const TodayScreen: React.FC = () => {
         const peopleText =
           locale === 'ar'
             ? localizePeopleList(ev.people, locale)
-            : ev.people.replace(', ', ' and ');
+            : ev.people.replace(
+                ', ',
+                locale === 'fr' ? ' et ' : locale === 'es' ? ' y ' : ' and '
+              );
         list.push({
           id: ev.id,
           kind: 'event',

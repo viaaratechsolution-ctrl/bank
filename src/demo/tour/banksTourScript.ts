@@ -1,3 +1,4 @@
+import { PackLocale } from '../../data/packs/packBuilder';
 import { ZekyScreenKey } from '../app/types';
 
 export interface CursorTargetSelector {
@@ -20,7 +21,7 @@ export type BanksTourAction =
       type: 'type';
       target: CursorTargetSelector;
       value: string;
-      valueByLocale?: { en: string; ar: string };
+      valueByLocale?: Record<PackLocale, string>;
       clearFirst?: boolean;
       moveMs?: number;
       charMs?: number;
@@ -66,6 +67,8 @@ export const BANKS_TOUR_CHAPTERS: BanksTourChapterScript[] = [
         valueByLocale: {
           en: 'Approve SME credit #304',
           ar: 'اعتماد ائتمان الشركات الصغيرة والمتوسطة رقم 304',
+          fr: 'Valider crédit PME #304',
+          es: 'Aprobar crédito PyME #304',
         },
         clearFirst: true,
         charMs: 42,
@@ -96,6 +99,8 @@ export const BANKS_TOUR_CHAPTERS: BanksTourChapterScript[] = [
         valueByLocale: {
           en: 'Regional branch sync',
           ar: 'التنسيق الإقليمي للفروع',
+          fr: 'Point agences régional',
+          es: 'Sincro regional de sucursales',
         },
         clearFirst: true,
         charMs: 44,
@@ -128,6 +133,8 @@ export const BANKS_TOUR_CHAPTERS: BanksTourChapterScript[] = [
         valueByLocale: {
           en: 'Please confirm by 2 PM',
           ar: 'يرجى التأكيد قبل الساعة 2 م',
+          fr: 'Merci de confirmer avant 14 h',
+          es: 'Por favor confirma antes de las 2 PM',
         },
         clearFirst: true,
         charMs: 44,
@@ -222,6 +229,8 @@ export const BANKS_TOUR_CHAPTERS: BanksTourChapterScript[] = [
         valueByLocale: {
           en: 'Mona',
           ar: 'منى',
+          fr: 'Mona',
+          es: 'Mona',
         },
         clearFirst: true,
         charMs: 65,

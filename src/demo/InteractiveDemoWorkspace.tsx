@@ -121,6 +121,7 @@ const WorkspaceInner: React.FC<{
   const banksTour = useBanksVirtualTour({
     enabled: isBanks,
     audioLang,
+    phoneLocale: lang,
     phoneContainerRef,
     isPlaying,
     setIsPlaying,
@@ -784,7 +785,7 @@ export const InteractiveDemoWorkspace: React.FC<InteractiveDemoWorkspaceProps> =
     return (
       <ZekyStoreProvider
         packId={industry.slug}
-        locale={lang === 'ar' ? 'ar' : 'en'}
+        locale={lang}
         onUserInteract={isBanks ? undefined : pauseFromUserTap}
       >
         <WorkspaceInner

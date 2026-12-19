@@ -1648,7 +1648,8 @@ export const ZekyStoreProvider: React.FC<{
       onUserInteract?.();
       const tplStages = dict.projects.templateStages;
       const names = tplStages[draft.template];
-      const decLbl = locale === 'ar' ? 'ديسمبر' : 'Dec';
+      const decLbl =
+        locale === 'ar' ? 'ديسمبر' : locale === 'fr' ? 'déc.' : locale === 'es' ? 'dic' : 'Dec';
       const p: PackProject = {
         id: `p-${Date.now()}`,
         title: draft.title.trim(),
@@ -2020,6 +2021,7 @@ export const ZekyStoreProvider: React.FC<{
       createTask,
       currentScreenKey,
       data,
+      dict,
       endCall,
       finishRecording,
       getDashboardStats,
@@ -2031,8 +2033,10 @@ export const ZekyStoreProvider: React.FC<{
       getSpaceStats,
       getStageStats,
       incrementKeyResult,
+      isRtl,
       joinPreviewSpace,
       linkTasksToGoal,
+      locale,
       nav,
       openChat,
       openEventDetail,
