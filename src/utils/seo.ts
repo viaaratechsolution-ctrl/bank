@@ -138,7 +138,7 @@ export function applyRouteSeo(payload: RouteSeoPayload) {
   const origin =
     typeof window !== 'undefined' && window.location.origin
       ? window.location.origin
-      : 'https://zeky-workspace-by-viaara-tech.vercel.app';
+      : 'https://zeky-ai-global.vercel.app';
   const normalizedPath = payload.path.startsWith('/') ? payload.path : `/${payload.path}`;
   const canonicalUrl = `${origin}${normalizedPath}?lang=${payload.lang}`;
   const fullImageUrl = payload.ogImage.startsWith('http')

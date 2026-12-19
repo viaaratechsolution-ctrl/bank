@@ -306,7 +306,7 @@ export default function App() {
         title: t.seo.homeTitle,
         description: t.seo.homeDescription,
         path: '/',
-        ogImage: '/og/home.svg',
+        ogImage: 'https://zeky-ai-global.vercel.app/zeky-social-preview.png',
         lang,
       });
     }
